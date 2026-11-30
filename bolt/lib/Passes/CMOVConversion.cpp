@@ -38,6 +38,22 @@ static cl::opt<int> MispredictionThreshold(
              "-1 to not account misprediction rate"),
     cl::ReallyHidden, cl::init(5), cl::cat(BoltOptCategory));
 
+static cl::opt<bool> ConvertDiamond(
+    "cmov-conversion-diamond",
+    cl::desc("extend --cmov-conversion to profiled register-only diamonds"),
+    cl::Hidden, cl::cat(BoltOptCategory));
+
+static cl::opt<unsigned> DiamondMinBranchCount(
+    "cmov-conversion-diamond-min-branch-count",
+    cl::desc("minimum combined edge count for diamond conversion"),
+    cl::Hidden, cl::init(1000), cl::cat(BoltOptCategory));
+
+static cl::opt<unsigned> DiamondMispredictionThreshold(
+    "cmov-conversion-diamond-misprediction-threshold",
+    cl::desc("minimum observed mispredictions as a percentage of diamond edge "
+             "counts"),
+    cl::Hidden, cl::init(15), cl::cat(BoltOptCategory));
+
 static cl::opt<bool> ConvertStackMemOperand(
     "cmov-conversion-convert-stack-mem-operand",
     cl::desc("convert moves with stack memory operand (potentially unsafe)"),
@@ -177,11 +193,210 @@ void CMOVConversion::Stats::dumpTo(raw_ostream &OS) {
      << "mispredictions\n";
 }
 
+static const MCInst *getDiamondMove(const BinaryBasicBlock &Arm) {
+  const BinaryContext &BC = Arm.getFunction()->getBinaryContext();
+  const MCPlusBuilder &MIB = *BC.MIB;
+  if (Arm.empty() || !Arm.isValid() || Arm.isEntryPoint() ||
+      Arm.isLandingPad() || !Arm.lp_empty() || Arm.pred_size() != 1 ||
+      Arm.succ_size() != 1)
+    return nullptr;
+
+  const MCInst &Move = *Arm.begin();
+  if (!BC.MII->get(Move.getOpcode()).isMoveReg() ||
+      MCPlus::getNumPrimeOperands(Move) != 2 || !Move.getOperand(0).isReg() ||
+      !Move.getOperand(1).isReg())
+    return nullptr;
+
+  const MCPhysReg Dst = Move.getOperand(0).getReg();
+  const unsigned Size = MIB.getRegSize(Dst);
+  if ((Size != 4 && Size != 8) || MIB.getAliases(MIB.getStackPointer())[Dst])
+    return nullptr;
+
+  auto Next = std::next(Arm.begin());
+  if (Next != Arm.end() &&
+      (std::next(Next) != Arm.end() || !MIB.isUnconditionalBranch(*Next) ||
+       MIB.isTailCall(*Next) ||
+       MIB.isDynamicBranch(*Next) ||
+       MIB.getTargetSymbol(*Next) != Arm.getSuccessor()->getLabel()))
+    return nullptr;
+
+  return &Move;
+}
+
+// With two output instructions an asynchronous unwinder could observe the
+// default value before CMOV selects the final value. Consider every CFI rule
+// in the function so that remembered, restored and initial rules are covered.
+static bool mayClobberUnwindRegister(const BinaryFunction &BF, MCPhysReg Dst) {
+  const BinaryContext &BC = BF.getBinaryContext();
+  if (BC.MIB->getAliases(BC.MIB->getFramePointer())[Dst])
+    return true;
+  if (!BF.hasCFI())
+    return false;
+
+  BitVector Preserved(BC.MRI->getNumRegs());
+  BC.MIB->getCalleeSavedRegs(Preserved);
+  if (Preserved[Dst])
+    return true;
+
+  // x86-64 EH registers describe the full GPR, including for a 32-bit write.
+  const int Reg = BC.MRI->getDwarfRegNum(BC.MIB->getAliasSized(Dst, 8),
+                                         /*isEH=*/true);
+  if (Reg < 0)
+    return true;
+  const unsigned DwarfReg = static_cast<unsigned>(Reg);
+  const auto ReadsDst = [DwarfReg](const MCCFIInstruction &CFI) {
+    switch (CFI.getOperation()) {
+    case MCCFIInstruction::OpDefCfa:
+    case MCCFIInstruction::OpDefCfaRegister:
+    case MCCFIInstruction::OpSameValue:
+      return CFI.getRegister() == DwarfReg;
+    case MCCFIInstruction::OpRegister:
+      return CFI.getRegister2() == DwarfReg;
+    case MCCFIInstruction::OpDefCfaOffset:
+    case MCCFIInstruction::OpAdjustCfaOffset:
+    case MCCFIInstruction::OpOffset:
+    case MCCFIInstruction::OpRelOffset:
+    case MCCFIInstruction::OpValOffset:
+    case MCCFIInstruction::OpRestore:
+    case MCCFIInstruction::OpUndefined:
+    case MCCFIInstruction::OpRememberState:
+    case MCCFIInstruction::OpRestoreState:
+    case MCCFIInstruction::OpGnuArgsSize:
+      return false;
+    default:
+      // Expressions and target-specific rules may read arbitrary registers.
+      return true;
+    }
+  };
+  return llvm::any_of(BF.cie(), ReadsDst) ||
+         llvm::any_of(BF.getFDEProgram(), ReadsDst);
+}
+
+bool CMOVConversion::tryConvertDiamond(BinaryBasicBlock &BB, Stats &Local) {
+  BinaryFunction &Function = *BB.getFunction();
+  const MCPlusBuilder &MIB = *Function.getBinaryContext().MIB;
+  BinaryBasicBlock *Taken = BB.getConditionalSuccessor(true);
+  BinaryBasicBlock *Fallthrough = BB.getConditionalSuccessor(false);
+  const FragmentNum Fragment = BB.getFragmentNum();
+  if (Taken == Fallthrough || Taken == &BB || Fallthrough == &BB ||
+      Taken->getFragmentNum() != Fragment ||
+      Fallthrough->getFragmentNum() != Fragment)
+    return false;
+
+  const MCInst *ConditionalMove = getDiamondMove(*Taken);
+  const MCInst *DefaultMove = getDiamondMove(*Fallthrough);
+  if (!ConditionalMove || !DefaultMove ||
+      ConditionalMove->getOpcode() != DefaultMove->getOpcode() ||
+      ConditionalMove->getOperand(0).getReg() !=
+          DefaultMove->getOperand(0).getReg())
+    return false;
+
+  BinaryBasicBlock *Join = Taken->getSuccessor();
+  if (Join != Fallthrough->getSuccessor() || Join == &BB || Join == Taken ||
+      Join == Fallthrough || !Join->isValid() || Join->isLandingPad() ||
+      Join->getFragmentNum() != Fragment)
+    return false;
+
+  const MCSymbol *TrueLabel = nullptr, *FalseLabel = nullptr;
+  MCInst *CondBranch = nullptr, *UncondBranch = nullptr;
+  if (!BB.analyzeBranch(TrueLabel, FalseLabel, CondBranch, UncondBranch) ||
+      !CondBranch || TrueLabel != Taken->getLabel() ||
+      (UncondBranch && FalseLabel != Fallthrough->getLabel()) ||
+      MIB.isDynamicBranch(*CondBranch) ||
+      (UncondBranch && MIB.isDynamicBranch(*UncondBranch)))
+    return false;
+
+  if (Function.hasCFI()) {
+    const int32_t State = BB.getCFIStateAtExit();
+    if (Taken->getCFIState() != State || Fallthrough->getCFIState() != State ||
+        Join->getCFIState() != State)
+      return false;
+  }
+
+  uint64_t Count = 0;
+  uint64_t Mispredictions = 0;
+  for (const auto &Edge : BB.branch_info()) {
+    if (Edge.Count == 0 ||
+        Edge.Count >= BinaryBasicBlock::COUNT_NO_PROFILE - Count)
+      return false;
+    Count += Edge.Count;
+    // A fall-through trace can contribute to the denominator even when it
+    // has no observed misprediction count.
+    if (Edge.MispredictedCount != BinaryBasicBlock::COUNT_INFERRED) {
+      if (Edge.MispredictedCount > Edge.Count)
+        return false;
+      Mispredictions += Edge.MispredictedCount;
+    }
+  }
+
+  // A taken self-copy needs the original destination. Keep that value and
+  // predicate the other arm on the inverse condition.
+  const MCPhysReg Dst = ConditionalMove->getOperand(0).getReg();
+  unsigned CC = MIB.getCondCode(*CondBranch);
+  if (ConditionalMove->getOperand(1).getReg() == Dst) {
+    std::swap(ConditionalMove, DefaultMove);
+    CC = MIB.getInvertedCondCode(CC);
+  }
+  // Both moves have the same opcode, so this check also validates the
+  // unconditional arm, including when both arms pick the same source.
+  MCInst Cmov(*ConditionalMove);
+  if (!MIB.convertMoveToConditionalMove(Cmov, CC, /*AllowStackMemOp=*/false,
+                                        /*AllowBasePtrStackMemOp=*/false))
+    return false;
+
+  ++Local.StaticPossible;
+  Local.DynamicPossible += Count;
+  Local.PossibleMP += Mispredictions;
+  if (Count < opts::DiamondMinBranchCount || Mispredictions == 0 ||
+      100.0 * Mispredictions / Count < opts::DiamondMispredictionThreshold)
+    return false;
+
+  const MCPhysReg DefaultSrc = DefaultMove->getOperand(1).getReg();
+  const bool SameSource = DefaultSrc == ConditionalMove->getOperand(1).getReg();
+  if (!SameSource && DefaultSrc != Dst &&
+      mayClobberUnwindRegister(Function, Dst))
+    return false;
+
+  // Erase from the end so the pointer to the conditional branch stays valid.
+  if (UncondBranch)
+    BB.eraseInstruction(BB.findInstruction(UncondBranch));
+  BB.eraseInstruction(BB.findInstruction(CondBranch));
+  if (SameSource) {
+    // A 64-bit self-copy is a no-op. Its 32-bit counterpart zero-extends.
+    if (DefaultSrc != Dst || MIB.getRegSize(Dst) == 4)
+      BB.addInstruction(*DefaultMove);
+  } else {
+    // CMOV32rr zeroes the high half even if its condition is false, matching
+    // the original MOV32rr on both paths (including a 32-bit self-copy).
+    if (DefaultSrc != Dst)
+      BB.addInstruction(*DefaultMove);
+    BB.addInstruction(Cmov);
+  }
+  BB.removeAllSuccessors();
+  BB.addSuccessor(Join, Count, BinaryBasicBlock::COUNT_INFERRED);
+  Taken->markValid(false);
+  Fallthrough->markValid(false);
+
+  ++Local.StaticPerformed;
+  Local.DynamicPerformed += Count;
+  Local.RemovedMP += Mispredictions;
+  return true;
+}
+
 void CMOVConversion::runOnFunction(BinaryFunction &Function) {
   BinaryContext &BC = Function.getBinaryContext();
   bool Modified = false;
+  // The kernel rewriter tracks instruction-level patch sites and unwind data.
+  const bool TryDiamonds =
+      opts::ConvertDiamond && !BC.IsLinuxKernel && BC.HasRelocations &&
+      Function.hasValidProfile() &&
+      (Function.getProfileFlags() & BinaryFunction::PF_BRANCH) &&
+      !Function.hasInferredProfile() && !Function.hasEHRanges() &&
+      Function.getInternalRefDataRelocations().empty() &&
+      !Function.hasJumpTables() && !Function.hasUnknownControlFlow();
   // Function-local stats
   Stats Local;
+  Stats LocalDiamond;
   // Traverse blocks in RPO, merging block with a converted cmov with its
   // successor.
   for (BinaryBasicBlock *BB : post_order(&Function)) {
@@ -193,6 +408,11 @@ void CMOVConversion::runOnFunction(BinaryFunction &Function) {
       continue;
 
     assert(BB->isValid() && "traversal internal error");
+
+    if (TryDiamonds && tryConvertDiamond(*BB, LocalDiamond)) {
+      Modified = true;
+      continue;
+    }
 
     // Check branch instruction
     auto BranchInstrIter = BB->getLastNonPseudo();
@@ -266,8 +486,13 @@ void CMOVConversion::runOnFunction(BinaryFunction &Function) {
   if (opts::Verbosity > 1) {
     BC.outs() << "BOLT-INFO: CMOVConversion: " << Function << ", ";
     Local.dumpTo(BC.outs());
+    if (opts::ConvertDiamond && LocalDiamond.StaticPossible) {
+      BC.outs() << "BOLT-INFO: CMOVDiamond: " << Function << ", ";
+      LocalDiamond.dumpTo(BC.outs());
+    }
   }
   Global = Global + Local;
+  GlobalDiamond = GlobalDiamond + LocalDiamond;
 }
 
 Error CMOVConversion::runOnFunctions(BinaryContext &BC) {
@@ -285,6 +510,10 @@ Error CMOVConversion::runOnFunctions(BinaryContext &BC) {
 
   BC.outs() << "BOLT-INFO: CMOVConversion total: ";
   Global.dumpTo(BC.outs());
+  if (opts::ConvertDiamond) {
+    BC.outs() << "BOLT-INFO: CMOVDiamond total: ";
+    GlobalDiamond.dumpTo(BC.outs());
+  }
   return Error::success();
 }
 

@@ -16,6 +16,10 @@
 //
 //   cmovcc src, dst
 //
+// Optionally convert full diamonds of 32- or 64-bit register moves using
+// MOV followed by CMOV. Shared sources and self-copies can reduce the
+// replacement to a single instruction or eliminate both 64-bit copies.
+//
 // The advantage of performing this conversion in BOLT (compared to compiler
 // heuristic driven instruction selection) is that BOLT can use LBR
 // misprediction information and only convert poorly predictable branches.
@@ -68,7 +72,9 @@ class CMOVConversion : public BinaryFunctionPass {
   };
   // BinaryContext-wide stats
   Stats Global;
+  Stats GlobalDiamond;
 
+  bool tryConvertDiamond(BinaryBasicBlock &BB, Stats &Local);
   void runOnFunction(BinaryFunction &Function);
 
 public:
