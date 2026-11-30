@@ -1,0 +1,576 @@
+ninja: Entering directory `ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86'
+[1/410] Building OMP.h.inc...
+[2/410] Building OMP.inc...
+[3/410] Building CXX object lib/Frontend/Directive/CMakeFiles/LLVMFrontendDirective.dir/Spelling.cpp.o
+[4/410] Linking CXX static library lib/libLLVMFrontendDirective.a
+[5/410] Building CXX object lib/Extensions/CMakeFiles/LLVMExtensions.dir/Extensions.cpp.o
+[6/410] Linking CXX static library lib/libLLVMExtensions.a
+[7/410] Building CXX object lib/CodeGen/MIRParser/CMakeFiles/LLVMMIRParser.dir/MILexer.cpp.o
+[8/410] Building CXX object lib/Frontend/Offloading/CMakeFiles/LLVMFrontendOffloading.dir/PropertySet.cpp.o
+[9/410] Building CXX object lib/Frontend/OpenMP/CMakeFiles/LLVMFrontendOpenMP.dir/DirectiveNameParser.cpp.o
+[10/410] Building CXX object lib/Frontend/Atomic/CMakeFiles/LLVMFrontendAtomic.dir/Atomic.cpp.o
+[11/410] Linking CXX static library lib/libLLVMFrontendAtomic.a
+[12/410] Building CXX object lib/Frontend/OpenMP/CMakeFiles/LLVMFrontendOpenMP.dir/OMPContext.cpp.o
+[13/410] Building CXX object lib/Frontend/Offloading/CMakeFiles/LLVMFrontendOffloading.dir/OffloadWrapper.cpp.o
+[14/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/Passes/RegionsFromMetadata.cpp.o
+[15/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/Annotation2Metadata.cpp.o
+[16/410] Building CXX object lib/Frontend/Offloading/CMakeFiles/LLVMFrontendOffloading.dir/Utility.cpp.o
+[17/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/Interval.cpp.o
+[18/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/Passes/RegionsFromBBs.cpp.o
+[19/410] Building CXX object lib/Frontend/OpenMP/CMakeFiles/LLVMFrontendOpenMP.dir/OMP.cpp.o
+[20/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/BarrierNoopPass.cpp.o
+[21/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/InstrMaps.cpp.o
+[22/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/Passes/PackReuse.cpp.o
+[23/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/Passes/LoadStoreVec.cpp.o
+[24/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/Legality.cpp.o
+[25/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/LoopIdiomVectorize.cpp.o
+[26/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/ConstantMerge.cpp.o
+[27/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/AlwaysInliner.cpp.o
+[28/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/LoopVectorizationPlanner.cpp.o
+[29/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/DependencyGraph.cpp.o
+[30/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/Passes/BottomUpVec.cpp.o
+[31/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/CrossDSOCFI.cpp.o
+[32/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/ExtractGV.cpp.o
+[33/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/BlockExtractor.cpp.o
+[34/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/IPO.cpp.o
+[35/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/CalledValuePropagation.cpp.o
+[36/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/ForceFunctionAttrs.cpp.o
+[37/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/FatLTOCleanup.cpp.o
+[38/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/ElimAvailExtern.cpp.o
+[39/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/EmbedBitcodePass.cpp.o
+[40/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/GlobalSplit.cpp.o
+[41/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/ArgumentPromotion.cpp.o
+[42/410] Building CXX object lib/CodeGen/MIRParser/CMakeFiles/LLVMMIRParser.dir/MIParser.cpp.o
+[43/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/LoadStoreVectorizer.cpp.o
+[44/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/LoopVectorizationLegality.cpp.o
+[45/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/InferFunctionAttrs.cpp.o
+[46/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/DeadArgumentElimination.cpp.o
+[47/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/ExpandVariadics.cpp.o
+[48/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/GlobalDCE.cpp.o
+[49/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/LoopExtractor.cpp.o
+[50/410] Building CXX object lib/CodeGen/MIRParser/CMakeFiles/LLVMMIRParser.dir/MIRParser.cpp.o
+[51/410] Linking CXX static library lib/libLLVMMIRParser.a
+[52/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/Internalize.cpp.o
+[53/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/InstrumentorStubPrinter.cpp.o
+[54/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/InstrumentorUtils.cpp.o
+[55/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/HotColdSplitting.cpp.o
+[56/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/InstrumentorConfigFile.cpp.o
+[57/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/FunctionSpecialization.cpp.o
+[58/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/StripDeadPrototypes.cpp.o
+[59/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/ModuleInliner.cpp.o
+[60/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/MergeFunctions.cpp.o
+[61/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/Inliner.cpp.o
+[62/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/GlobalOpt.cpp.o
+[63/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/FunctionAttrs.cpp.o
+[64/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/SampleContextTracker.cpp.o
+[65/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/FunctionImport.cpp.o
+[66/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/StripSymbols.cpp.o
+[67/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/SCCP.cpp.o
+[68/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/Instrumentor.cpp.o
+[69/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/Passes/TransactionSave.cpp.o
+[70/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/Passes/TransactionAcceptOrRevert.cpp.o
+[71/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/IROutliner.cpp.o
+[72/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/PartialInlining.cpp.o
+[73/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/Vectorize.cpp.o
+[74/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/SampleProfileProbe.cpp.o
+[75/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/RegionWithScore.cpp.o
+[76/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/Attributor.cpp.o
+[77/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/Passes/SeedCollection.cpp.o
+[78/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/SandboxVectorizer.cpp.o
+[79/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SLPVectorizer/SLPUtils.cpp.o
+[80/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/SampleProfileMatcher.cpp.o
+[81/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/ThinLTOBitcodeWriter.cpp.o
+[82/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/SandboxVectorizerIR.cpp.o
+[83/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/SandboxVectorizerPassBuilder.cpp.o
+[84/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/VecUtils.cpp.o
+[85/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/Scheduler.cpp.o
+[86/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SandboxVectorizer/SeedCollector.cpp.o
+[87/410] Building CXX object lib/Frontend/OpenMP/CMakeFiles/LLVMFrontendOpenMP.dir/OMPIRBuilder.cpp.o
+[88/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/LowerTypeTests.cpp.o
+[89/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/LoopVectorize.cpp.o
+[90/410] Building CXX object lib/Transforms/Coroutines/CMakeFiles/LLVMCoroutines.dir/CoroAnnotationElide.cpp.o
+[91/410] Building CXX object lib/Transforms/Coroutines/CMakeFiles/LLVMCoroutines.dir/Coroutines.cpp.o
+[92/410] Building CXX object lib/Transforms/Coroutines/CMakeFiles/LLVMCoroutines.dir/CoroConditionalWrapper.cpp.o
+[93/410] Building CXX object lib/Transforms/Coroutines/CMakeFiles/LLVMCoroutines.dir/CoroCleanup.cpp.o
+[94/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/VPlanAnalysis.cpp.o
+[95/410] Building CXX object lib/Transforms/Coroutines/CMakeFiles/LLVMCoroutines.dir/CoroEarly.cpp.o
+[96/410] Building CXX object lib/Transforms/Coroutines/CMakeFiles/LLVMCoroutines.dir/CoroElide.cpp.o
+[97/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/VPlanVerifier.cpp.o
+[98/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/VPlanPredicator.cpp.o
+[99/410] Building CXX object lib/Transforms/Coroutines/CMakeFiles/LLVMCoroutines.dir/SuspendCrossingInfo.cpp.o
+[100/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/SampleProfile.cpp.o
+[101/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/OpenMPOpt.cpp.o
+[102/410] Building CXX object lib/Linker/CMakeFiles/LLVMLinker.dir/LinkModules.cpp.o
+[103/410] Building CXX object lib/Transforms/HipStdPar/CMakeFiles/LLVMHipStdPar.dir/HipStdPar.cpp.o
+[104/410] Linking CXX static library lib/libLLVMHipStdPar.a
+[105/410] Building CXX object lib/Transforms/Coroutines/CMakeFiles/LLVMCoroutines.dir/MaterializationUtils.cpp.o
+[106/410] Building CXX object lib/Transforms/Coroutines/CMakeFiles/LLVMCoroutines.dir/SpillUtils.cpp.o
+[107/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/WholeProgramDevirt.cpp.o
+[108/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/VPlanUtils.cpp.o
+[109/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/VPlanUnroll.cpp.o
+[110/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/ArchiveEmitter.cpp.o
+[111/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/ArchiveYAML.cpp.o
+[112/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/VPlan.cpp.o
+[113/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/VPlanConstruction.cpp.o
+[114/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/BBAddrMapYAML.cpp.o
+[115/410] Building CXX object lib/Transforms/Coroutines/CMakeFiles/LLVMCoroutines.dir/CoroFrame.cpp.o
+[116/410] Building CXX object lib/Linker/CMakeFiles/LLVMLinker.dir/IRMover.cpp.o
+[117/410] Linking CXX static library lib/libLLVMLinker.a
+[118/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/CodeViewYAMLTypeHashing.cpp.o
+[119/410] Building CXX object lib/Transforms/Coroutines/CMakeFiles/LLVMCoroutines.dir/CoroSplit.cpp.o
+[120/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/VectorCombine.cpp.o
+[121/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/ContiguousBlobAccumulator.cpp.o
+[122/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/VPlanRecipes.cpp.o
+[123/410] Building CXX object lib/LTO/CMakeFiles/LLVMLTO.dir/UpdateCompilerUsed.cpp.o
+[124/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/COFFYAML.cpp.o
+[125/410] Building CXX object lib/DTLTO/CMakeFiles/LLVMDTLTO.dir/DTLTODistributionDriver.cpp.o
+[126/410] Building CXX object lib/DTLTO/CMakeFiles/LLVMDTLTO.dir/DTLTOInputFiles.cpp.o
+[127/410] Building CXX object tools/llvm-dwarfdump/CMakeFiles/llvm-dwarfdump.dir/llvm-dwarfdump.cpp.o
+[128/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/AttributorAttributes.cpp.o
+In file included from /usr/include/c++/12/string:40,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/streambuf:41,
+                 from /usr/include/c++/12/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/12/iterator:66,
+                 from /home/sza/llvm-bolt/llvm/include/llvm/ADT/ADL.h:13,
+                 from /home/sza/llvm-bolt/llvm/include/llvm/ADT/DenseSet.h:17,
+                 from /home/sza/llvm-bolt/llvm/include/llvm/Transforms/IPO/Attributor.h:100,
+                 from /home/sza/llvm-bolt/llvm/lib/Transforms/IPO/AttributorAttributes.cpp:14:
+In static member function ‘static std::char_traits<char>::char_type* std::char_traits<char>::copy(char_type*, const char_type*, std::size_t)’,
+    inlined from ‘static void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_S_copy(_CharT*, const _CharT*, size_type) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ at /usr/include/c++/12/bits/basic_string.h:431:21,
+    inlined from ‘std::__cxx11::basic_string<_CharT, _Traits, _Allocator>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_replace(size_type, size_type, const _CharT*, size_type) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ at /usr/include/c++/12/bits/basic_string.tcc:532:22,
+    inlined from ‘std::__cxx11::basic_string<_CharT, _Traits, _Alloc>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::replace(size_type, size_type, const _CharT*, size_type) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ at /usr/include/c++/12/bits/basic_string.h:2179:19,
+    inlined from ‘std::__cxx11::basic_string<_CharT, _Traits, _Alloc>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::insert(size_type, const _CharT*) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ at /usr/include/c++/12/bits/basic_string.h:1936:22,
+    inlined from ‘std::__cxx11::basic_string<_CharT, _Traits, _Allocator> std::operator+(const _CharT*, __cxx11::basic_string<_CharT, _Traits, _Allocator>&&) [with _CharT = char; _Traits = char_traits<char>; _Alloc = allocator<char>]’ at /usr/include/c++/12/bits/basic_string.h:3549:36,
+    inlined from ‘virtual const std::string {anonymous}::AAGlobalValueInfoFloating::getAsStr(llvm::Attributor*) const’ at /home/sza/llvm-bolt/llvm/lib/Transforms/IPO/AttributorAttributes.cpp:12363:16:
+/usr/include/c++/12/bits/char_traits.h:435:56: warning: ‘void* __builtin_memcpy(void*, const void*, long unsigned int)’ accessing 9223372036854775810 or more bytes at offsets [2, 9223372036854775807] and 1 may overlap up to 9223372036854775813 bytes at offset -3 [-Wrestrict]
+  435 |         return static_cast<char_type*>(__builtin_memcpy(__s1, __s2, __n));
+      |                                        ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[129/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/COFFEmitter.cpp.o
+[130/410] Building CXX object lib/Transforms/IPO/CMakeFiles/LLVMipo.dir/MemProfContextDisambiguation.cpp.o
+[131/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/CodeViewYAMLDebugSections.cpp.o
+[132/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/DXContainerEmitter.cpp.o
+[133/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/GOFFYAML.cpp.o
+[134/410] Building CXX object lib/DTLTO/CMakeFiles/LLVMDTLTO.dir/DTLTO.cpp.o
+[135/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/DWARFEmitter.cpp.o
+[136/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/OffloadEmitter.cpp.o
+[137/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/MinidumpEmitter.cpp.o
+[138/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/CodeViewYAMLTypes.cpp.o
+[139/410] Building CXX object lib/LTO/CMakeFiles/LLVMLTO.dir/LTOModule.cpp.o
+[140/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/OffloadYAML.cpp.o
+[141/410] Building Options.inc...
+[142/410] Building CXX object lib/DWP/CMakeFiles/LLVMDWP.dir/DWPError.cpp.o
+[143/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/YAML.cpp.o
+[144/410] Building Opts.inc...
+[145/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/GOFFEmitter.cpp.o
+[146/410] Building CXX object lib/LTO/CMakeFiles/LLVMLTO.dir/LTOCodeGenerator.cpp.o
+[147/410] Building CXX object lib/DWP/CMakeFiles/LLVMDWP.dir/ELFWriter.cpp.o
+[148/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/CodeViewYAMLSymbols.cpp.o
+[149/410] Building CXX object lib/SandboxIR/CMakeFiles/LLVMSandboxIR.dir/Argument.cpp.o
+[150/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/MinidumpYAML.cpp.o
+[151/410] Building CXX object lib/LTO/CMakeFiles/LLVMLTO.dir/LTOBackend.cpp.o
+[152/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/XCOFFYAML.cpp.o
+[153/410] Building CXX object tools/llvm-strings/CMakeFiles/llvm-strings.dir/llvm-strings.cpp.o
+[154/410] Linking CXX executable bin/llvm-strings
+[155/410] Building CXX object lib/SandboxIR/CMakeFiles/LLVMSandboxIR.dir/Pass.cpp.o
+[156/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/MachOEmitter.cpp.o
+[157/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/ObjectYAML.cpp.o
+[158/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/DXContainerYAML.cpp.o
+[159/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/DWARFYAML.cpp.o
+[160/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/WasmEmitter.cpp.o
+[161/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/MachOYAML.cpp.o
+[162/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/WasmYAML.cpp.o
+[163/410] Building CXX object lib/SandboxIR/CMakeFiles/LLVMSandboxIR.dir/PassManager.cpp.o
+[164/410] Building CXX object lib/LTO/CMakeFiles/LLVMLTO.dir/ThinLTOCodeGenerator.cpp.o
+[165/410] Building CXX object lib/SandboxIR/CMakeFiles/LLVMSandboxIR.dir/Function.cpp.o
+[166/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/XCOFFEmitter.cpp.o
+[167/410] Building CXX object lib/SandboxIR/CMakeFiles/LLVMSandboxIR.dir/Module.cpp.o
+[168/410] Building Options.inc...
+[169/410] Building CXX object lib/SandboxIR/CMakeFiles/LLVMSandboxIR.dir/BasicBlock.cpp.o
+[170/410] Building CXX object lib/Plugins/CMakeFiles/LLVMPlugins.dir/PassPlugin.cpp.o
+[171/410] Building CXX object lib/SandboxIR/CMakeFiles/LLVMSandboxIR.dir/Constant.cpp.o
+[172/410] Building CXX object lib/SandboxIR/CMakeFiles/LLVMSandboxIR.dir/User.cpp.o
+[173/410] Building CXX object lib/SandboxIR/CMakeFiles/LLVMSandboxIR.dir/Use.cpp.o
+[174/410] Linking CXX static library lib/libLLVMPlugins.a
+[175/410] Building CXX object lib/DWP/CMakeFiles/LLVMDWP.dir/DWP.cpp.o
+[176/410] Building C object utils/count/CMakeFiles/count.dir/count.c.o
+[177/410] Linking CXX static library lib/libLLVMDWP.a
+[178/410] Linking CXX executable bin/count
+[179/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/yaml2obj.cpp.o
+[180/410] Building CXX object lib/SandboxIR/CMakeFiles/LLVMSandboxIR.dir/Value.cpp.o
+[181/410] Building CXX object lib/SandboxIR/CMakeFiles/LLVMSandboxIR.dir/Type.cpp.o
+[182/410] Building Opts.inc...
+[183/410] Building CXX object utils/not/CMakeFiles/not.dir/not.cpp.o
+[184/410] Linking CXX executable bin/not
+[185/410] Building CXX object lib/WindowsManifest/CMakeFiles/LLVMWindowsManifest.dir/WindowsManifestMerger.cpp.o
+[186/410] Linking CXX static library lib/libLLVMWindowsManifest.a
+[187/410] Building Opts.inc...
+[188/410] Building CXX object utils/split-file/CMakeFiles/split-file.dir/split-file.cpp.o
+[189/410] Building CXX object tools/llvm-nm/CMakeFiles/llvm-nm.dir/llvm-nm-driver.cpp.o
+[190/410] Linking CXX executable bin/split-file
+[191/410] Building CXX object lib/WindowsDriver/CMakeFiles/LLVMWindowsDriver.dir/MSVCPaths.cpp.o
+[192/410] Linking CXX static library lib/libLLVMWindowsDriver.a
+[193/410] Building CXX object third-party/unittest/CMakeFiles/llvm_gtest_main.dir/UnitTestMain/TestMain.cpp.o
+[194/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/ELFEmitter.cpp.o
+[195/410] Building CXX object lib/SandboxIR/CMakeFiles/LLVMSandboxIR.dir/Region.cpp.o
+[196/410] Building CXX object lib/ToolDrivers/llvm-lib/CMakeFiles/LLVMLibDriver.dir/LibDriver.cpp.o
+[197/410] Linking CXX static library lib/libLLVMLibDriver.a
+[198/410] Building CXX object tools/llvm-config/CMakeFiles/llvm-config.dir/llvm-config.cpp.o
+[199/410] Building CXX object lib/SandboxIR/CMakeFiles/LLVMSandboxIR.dir/Tracker.cpp.o
+[200/410] Linking CXX executable bin/llvm-config
+[201/410] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/COFFImportDumper.cpp.o
+[202/410] Building CXX object lib/LTO/CMakeFiles/LLVMLTO.dir/LTO.cpp.o
+[203/410] Building CXX object lib/SandboxIR/CMakeFiles/LLVMSandboxIR.dir/Context.cpp.o
+[204/410] Generating VCSVersion.inc
+[205/410] Building CXX object third-party/unittest/CMakeFiles/llvm_gtest.dir/googlemock/src/gmock-all.cc.o
+[206/410] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/llvm-readobj-driver.cpp.o
+[207/410] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/WindowsResourceDumper.cpp.o
+[208/410] Building CXX object tools/lld/Common/CMakeFiles/lldCommon.dir/Args.cpp.o
+[209/410] Building CXX object tools/lld/Common/CMakeFiles/lldCommon.dir/CommonLinkerContext.cpp.o
+[210/410] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/WasmDumper.cpp.o
+[211/410] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/ObjDumper.cpp.o
+[212/410] Building CXX object lib/ObjectYAML/CMakeFiles/LLVMObjectYAML.dir/ELFYAML.cpp.o
+[213/410] Linking CXX static library lib/libLLVMObjectYAML.a
+[214/410] Linking CXX static library lib/libLLVMFrontendOffloading.a
+[215/410] Building CXX object tools/lld/Common/CMakeFiles/lldCommon.dir/DriverDispatcher.cpp.o
+[216/410] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/ARMWinEHPrinter.cpp.o
+[217/410] Linking CXX static library lib/libLLVMFrontendOpenMP.a
+[218/410] Building CXX object lib/Passes/CMakeFiles/LLVMPasses.dir/PassBuilderBindings.cpp.o
+[219/410] Building CXX object lib/SandboxIR/CMakeFiles/LLVMSandboxIR.dir/Instruction.cpp.o
+[220/410] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/Win64EHDumper.cpp.o
+[221/410] Linking CXX static library lib/libLLVMSandboxIR.a
+[222/410] Generating ../../bin/llvm-strip
+[223/410] Building Options.inc...
+[224/410] Building CXX object tools/lld/Common/CMakeFiles/lldCommon.dir/Utils.cpp.o
+[225/410] Building CXX object tools/lld/Common/CMakeFiles/lldCommon.dir/Filesystem.cpp.o
+[226/410] Building CXX object tools/lld/Common/CMakeFiles/lldCommon.dir/Memory.cpp.o
+[227/410] Building CXX object tools/lld/Common/CMakeFiles/lldCommon.dir/TargetOptionsCommandFlags.cpp.o
+[228/410] Building CXX object tools/lld/Common/CMakeFiles/lldCommon.dir/Reproduce.cpp.o
+[229/410] Building CXX object tools/lld/Common/CMakeFiles/lldCommon.dir/Version.cpp.o
+[230/410] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/XCOFFDumper.cpp.o
+[231/410] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/llvm-readobj.cpp.o
+[232/410] Building CXX object tools/lld/Common/CMakeFiles/lldCommon.dir/DWARF.cpp.o
+[233/410] Building CXX object tools/lld/Common/CMakeFiles/lldCommon.dir/Timer.cpp.o
+[234/410] Building CXX object tools/lld/Common/CMakeFiles/lldCommon.dir/Strings.cpp.o
+[235/410] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/MachODumper.cpp.o
+[236/410] Building CXX object lib/Passes/CMakeFiles/LLVMPasses.dir/CodeGenPassBuilder.cpp.o
+[237/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/COFFLinkerContext.cpp.o
+[238/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/CallGraphSort.cpp.o
+[239/410] Building CXX object tools/llvm-nm/CMakeFiles/llvm-nm.dir/llvm-nm.cpp.o
+[240/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/ICF.cpp.o
+[241/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/VPlanTransforms.cpp.o
+[242/410] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/COFFDumper.cpp.o
+[243/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/MarkLive.cpp.o
+[244/410] Building Options.inc...
+[245/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/LLDMapFile.cpp.o
+[246/410] Building CXX object tools/lld/Common/CMakeFiles/lldCommon.dir/ErrorHandler.cpp.o
+[247/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/Chunks.cpp.o
+In file included from /home/sza/llvm-bolt/llvm/include/llvm/Object/CVDebugRecord.h:12,
+                 from /home/sza/llvm-bolt/llvm/include/llvm/Object/COFF.h:19,
+                 from /home/sza/llvm-bolt/lld/COFF/Config.h:19,
+                 from /home/sza/llvm-bolt/lld/COFF/Chunks.h:12,
+                 from /home/sza/llvm-bolt/lld/COFF/Chunks.cpp:9:
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h: In member function ‘virtual void lld::coff::AbsolutePointerChunk::writeTo(uint8_t*) const’:
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:98:9: warning: writing 8 bytes into a region of size 4 [-Wstringop-overflow=]
+   98 |   memcpy(LLVM_ASSUME_ALIGNED(
+      |         ^
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:262:25: note: destination object ‘llvm::support::detail::packed_endian_specific_integral<unsigned int, llvm::endianness::little, 1>::<unnamed struct>::buffer’ of size 4
+  262 |     alignas(ALIGN) char buffer[sizeof(value_type)];
+      |                         ^~~~~~
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h: In member function ‘virtual void lld::coff::LocalImportChunk::writeTo(uint8_t*) const’:
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:98:9: warning: writing 8 bytes into a region of size 4 [-Wstringop-overflow=]
+   98 |   memcpy(LLVM_ASSUME_ALIGNED(
+      |         ^
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:262:25: note: destination object ‘llvm::support::detail::packed_endian_specific_integral<unsigned int, llvm::endianness::little, 1>::<unnamed struct>::buffer’ of size 4
+  262 |     alignas(ALIGN) char buffer[sizeof(value_type)];
+      |                         ^~~~~~
+[248/410] Linking CXX executable bin/llvm-nm
+[249/410] Building CXX object third-party/unittest/CMakeFiles/llvm_gtest.dir/googletest/src/gtest-all.cc.o
+[250/410] Linking CXX static library lib/liblldCommon.a
+[251/410] Linking CXX static library lib/libllvm_gtest.a
+[252/410] Linking CXX static library lib/libllvm_gtest_main.a
+[253/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/MapFile.cpp.o
+[254/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/DLL.cpp.o
+In file included from /home/sza/llvm-bolt/llvm/include/llvm/Object/CVDebugRecord.h:12,
+                 from /home/sza/llvm-bolt/llvm/include/llvm/Object/COFF.h:19,
+                 from /home/sza/llvm-bolt/lld/COFF/Config.h:19,
+                 from /home/sza/llvm-bolt/lld/COFF/Chunks.h:12,
+                 from /home/sza/llvm-bolt/lld/COFF/DLL.h:12,
+                 from /home/sza/llvm-bolt/lld/COFF/DLL.cpp:20:
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h: In member function ‘virtual void lld::coff::{anonymous}::DelayAddressChunk::writeTo(uint8_t*) const’:
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:98:9: warning: writing 8 bytes into a region of size 4 [-Wstringop-overflow=]
+   98 |   memcpy(LLVM_ASSUME_ALIGNED(
+      |         ^
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:262:25: note: destination object ‘llvm::support::detail::packed_endian_specific_integral<unsigned int, llvm::endianness::little, 1>::<unnamed struct>::buffer’ of size 4
+  262 |     alignas(ALIGN) char buffer[sizeof(value_type)];
+      |                         ^~~~~~
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h: In member function ‘virtual void lld::coff::{anonymous}::LookupChunk::writeTo(uint8_t*) const’:
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:98:9: warning: writing 8 bytes into a region of size 4 [-Wstringop-overflow=]
+   98 |   memcpy(LLVM_ASSUME_ALIGNED(
+      |         ^
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:262:25: note: destination object ‘llvm::support::detail::packed_endian_specific_integral<unsigned int, llvm::endianness::little, 1>::<unnamed struct>::buffer’ of size 4
+  262 |     alignas(ALIGN) char buffer[sizeof(value_type)];
+      |                         ^~~~~~
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h: In member function ‘virtual void lld::coff::{anonymous}::OrdinalOnlyChunk::writeTo(uint8_t*) const’:
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:98:9: warning: writing 8 bytes into a region of size 4 [-Wstringop-overflow=]
+   98 |   memcpy(LLVM_ASSUME_ALIGNED(
+      |         ^
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:262:25: note: destination object ‘llvm::support::detail::packed_endian_specific_integral<unsigned int, llvm::endianness::little, 1>::<unnamed struct>::buffer’ of size 4
+  262 |     alignas(ALIGN) char buffer[sizeof(value_type)];
+      |                         ^~~~~~
+[255/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/MinGW.cpp.o
+[256/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/DriverUtils.cpp.o
+[257/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/Arch/ARM64.cpp.o
+[258/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/DebugTypes.cpp.o
+[259/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/Symbols.cpp.o
+[260/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/AVR.cpp.o
+[261/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/AMDGPU.cpp.o
+[262/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/MSP430.cpp.o
+[263/410] Building CXX object lib/Passes/CMakeFiles/LLVMPasses.dir/StandardInstrumentations.cpp.o
+[264/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/AArch64ErrataFix.cpp.o
+[265/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/MipsArchTree.cpp.o
+[266/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/Hexagon.cpp.o
+[267/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/AArch64.cpp.o
+[268/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/SPARCV9.cpp.o
+[269/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/PPC.cpp.o
+[270/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/PDB.cpp.o
+[271/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/SystemZ.cpp.o
+[272/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/Mips.cpp.o
+[273/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/X86.cpp.o
+[274/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/LTO.cpp.o
+[275/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/ARM.cpp.o
+[276/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/LoongArch.cpp.o
+In file included from /home/sza/llvm-bolt/lld/ELF/Config.h:28,
+                 from /home/sza/llvm-bolt/lld/ELF/InputFiles.h:12,
+                 from /home/sza/llvm-bolt/lld/ELF/Arch/LoongArch.cpp:9:
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h: In member function ‘virtual void {anonymous}::LoongArch::writeGotPlt(uint8_t*, const lld::elf::Symbol&) const’:
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:98:9: warning: writing 8 bytes into a region of size 4 [-Wstringop-overflow=]
+   98 |   memcpy(LLVM_ASSUME_ALIGNED(
+      |         ^
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:262:25: note: destination object ‘llvm::support::detail::packed_endian_specific_integral<unsigned int, llvm::endianness::little, 1>::<unnamed struct>::buffer’ of size 4
+  262 |     alignas(ALIGN) char buffer[sizeof(value_type)];
+      |                         ^~~~~~
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h: In member function ‘virtual void {anonymous}::LoongArch::writeIgotPlt(uint8_t*, const lld::elf::Symbol&) const’:
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:98:9: warning: writing 8 bytes into a region of size 4 [-Wstringop-overflow=]
+   98 |   memcpy(LLVM_ASSUME_ALIGNED(
+      |         ^
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:262:25: note: destination object ‘llvm::support::detail::packed_endian_specific_integral<unsigned int, llvm::endianness::little, 1>::<unnamed struct>::buffer’ of size 4
+  262 |     alignas(ALIGN) char buffer[sizeof(value_type)];
+      |                         ^~~~~~
+[277/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/PPC64.cpp.o
+[278/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/ARMErrataFix.cpp.o
+[279/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/DriverUtils.cpp.o
+[280/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/CallGraphSort.cpp.o
+[281/410] Building CXX object lib/Passes/CMakeFiles/LLVMPasses.dir/PassBuilderPipelines.cpp.o
+[282/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/DWARF.cpp.o
+[283/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/EhFrame.cpp.o
+[284/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/RISCV.cpp.o
+In file included from /home/sza/llvm-bolt/lld/ELF/Config.h:28,
+                 from /home/sza/llvm-bolt/lld/ELF/InputFiles.h:12,
+                 from /home/sza/llvm-bolt/lld/ELF/Arch/RISCV.cpp:9:
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h: In member function ‘virtual void {anonymous}::RISCV::writeGotHeader(uint8_t*) const’:
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:98:9: warning: writing 8 bytes into a region of size 4 [-Wstringop-overflow=]
+   98 |   memcpy(LLVM_ASSUME_ALIGNED(
+      |         ^
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:262:25: note: destination object ‘llvm::support::detail::packed_endian_specific_integral<unsigned int, llvm::endianness::little, 1>::<unnamed struct>::buffer’ of size 4
+  262 |     alignas(ALIGN) char buffer[sizeof(value_type)];
+      |                         ^~~~~~
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h: In member function ‘virtual void {anonymous}::RISCV::writeGotPlt(uint8_t*, const lld::elf::Symbol&) const’:
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:98:9: warning: writing 8 bytes into a region of size 4 [-Wstringop-overflow=]
+   98 |   memcpy(LLVM_ASSUME_ALIGNED(
+      |         ^
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:262:25: note: destination object ‘llvm::support::detail::packed_endian_specific_integral<unsigned int, llvm::endianness::little, 1>::<unnamed struct>::buffer’ of size 4
+  262 |     alignas(ALIGN) char buffer[sizeof(value_type)];
+      |                         ^~~~~~
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h: In member function ‘virtual void {anonymous}::RISCV::writeIgotPlt(uint8_t*, const lld::elf::Symbol&) const’:
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:98:9: warning: writing 8 bytes into a region of size 4 [-Wstringop-overflow=]
+   98 |   memcpy(LLVM_ASSUME_ALIGNED(
+      |         ^
+/home/sza/llvm-bolt/llvm/include/llvm/Support/Endian.h:262:25: note: destination object ‘llvm::support::detail::packed_endian_specific_integral<unsigned int, llvm::endianness::little, 1>::<unnamed struct>::buffer’ of size 4
+  262 |     alignas(ALIGN) char buffer[sizeof(value_type)];
+      |                         ^~~~~~
+[285/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Arch/X86_64.cpp.o
+[286/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/InputFiles.cpp.o
+[287/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/ScriptLexer.cpp.o
+[288/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/Writer.cpp.o
+[289/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/MapFile.cpp.o
+[290/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/SymbolTable.cpp.o
+[291/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/Driver.cpp.o
+[292/410] Building CXX object tools/lld/COFF/CMakeFiles/lldCOFF.dir/SymbolTable.cpp.o
+[293/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/BPSectionOrderer.cpp.o
+[294/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/ICF.cpp.o
+[295/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Target.cpp.o
+[296/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Symbols.cpp.o
+[297/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/Arch/ARM64Common.cpp.o
+[298/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/Arch/ARM64_32.cpp.o
+[299/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/Arch/X86_64.cpp.o
+[300/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/Dwarf.cpp.o
+[301/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/EhFrame.cpp.o
+[302/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/MarkLive.cpp.o
+[303/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/OutputSections.cpp.o
+[304/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/ExportTrie.cpp.o
+[305/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Thunks.cpp.o
+[306/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/ConcatOutputSection.cpp.o
+[307/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/LinkerScript.cpp.o
+[308/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/ScriptParser.cpp.o
+[309/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/ICF.cpp.o
+[310/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/LinkerOptimizationHints.cpp.o
+[311/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/InputSection.cpp.o
+[312/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Relocations.cpp.o
+[313/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/OutputSection.cpp.o
+[314/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/InputSection.cpp.o
+[315/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/MarkLive.cpp.o
+[316/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/MapFile.cpp.o
+[317/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/Relocations.cpp.o
+[318/410] Building Options.inc...
+[319/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/Target.cpp.o
+[320/410] Building Options.inc...
+[321/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/Sections.cpp.o
+[322/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/LTO.cpp.o
+[323/410] Building CXX object tools/lld/tools/lld/CMakeFiles/lld.dir/lld-driver.cpp.o
+[324/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/OutputSegment.cpp.o
+[325/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/Symbols.cpp.o
+[326/410] Building CXX object tools/lld/tools/lld/CMakeFiles/lld.dir/lld.cpp.o
+[327/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/ObjC.cpp.o
+[328/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/SectionPriorities.cpp.o
+[329/410] Building CXX object tools/lld/MinGW/CMakeFiles/lldMinGW.dir/Driver.cpp.o
+[330/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/SymbolTable.cpp.o
+[331/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/DriverUtils.cpp.o
+[332/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/UnwindInfoSection.cpp.o
+[333/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Writer.cpp.o
+[334/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/BPSectionOrderer.cpp.o
+[335/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/Writer.cpp.o
+[336/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/InputFiles.cpp.o
+[337/410] Performing build step for 'bolt_rt'
+ninja: no work to do.
+[338/410] No install step for 'bolt_rt'
+[339/410] Completed 'bolt_rt'
+[340/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/LTO.cpp.o
+[341/410] Building CXX object tools/lld/wasm/CMakeFiles/lldWasm.dir/WriterUtils.cpp.o
+[342/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/SyntheticSections.cpp.o
+[343/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/Driver.cpp.o
+[344/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/Driver.cpp.o
+[345/410] Building CXX object tools/bolt/tools/bat-dump/CMakeFiles/llvm-bat-dump.dir/bat-dump.cpp.o
+[346/410] Building CXX object tools/lld/wasm/CMakeFiles/lldWasm.dir/InputChunks.cpp.o
+[347/410] Building CXX object tools/lld/wasm/CMakeFiles/lldWasm.dir/MarkLive.cpp.o
+[348/410] Building CXX object tools/lld/wasm/CMakeFiles/lldWasm.dir/OutputSegment.cpp.o
+[349/410] Building CXX object tools/lld/wasm/CMakeFiles/lldWasm.dir/MapFile.cpp.o
+[350/410] Building CXX object tools/lld/wasm/CMakeFiles/lldWasm.dir/OutputSections.cpp.o
+[351/410] Building CXX object tools/bolt/unittests/Profile/CMakeFiles/ProfileTests.dir/PerfSpeEvents.cpp.o
+[352/410] Linking CXX executable bin/llvm-bat-dump
+[353/410] Building CXX object tools/lld/MachO/CMakeFiles/lldMachO.dir/InputFiles.cpp.o
+[354/410] Building CXX object tools/lld/wasm/CMakeFiles/lldWasm.dir/LTO.cpp.o
+[355/410] Building CXX object tools/lld/wasm/CMakeFiles/lldWasm.dir/Relocations.cpp.o
+[356/410] Building CXX object tools/lld/wasm/CMakeFiles/lldWasm.dir/Driver.cpp.o
+[357/410] Building CXX object tools/bolt/tools/heatmap/CMakeFiles/llvm-bolt-heatmap.dir/heatmap.cpp.o
+In file included from /usr/include/c++/12/string:40,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/streambuf:41,
+                 from /usr/include/c++/12/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/12/iterator:66,
+                 from /home/sza/llvm-bolt/llvm/include/llvm/ADT/ADL.h:13,
+                 from /home/sza/llvm-bolt/llvm/include/llvm/ADT/iterator_range.h:21,
+                 from /home/sza/llvm-bolt/llvm/include/llvm/ADT/StringRef.h:14,
+                 from /home/sza/llvm-bolt/llvm/include/llvm/ADT/StringMapEntry.h:19,
+                 from /home/sza/llvm-bolt/llvm/include/llvm/MC/MCSymbol.h:16,
+                 from /home/sza/llvm-bolt/bolt/include/bolt/Core/AddressMap.h:17,
+                 from /home/sza/llvm-bolt/bolt/include/bolt/Core/BinaryContext.h:16,
+                 from /home/sza/llvm-bolt/bolt/include/bolt/Rewrite/RewriteInstance.h:16,
+                 from /home/sza/llvm-bolt/bolt/tools/heatmap/heatmap.cpp:9:
+In static member function ‘static std::char_traits<char>::char_type* std::char_traits<char>::copy(char_type*, const char_type*, std::size_t)’,
+    inlined from ‘static void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_S_copy(_CharT*, const _CharT*, size_type) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ at /usr/include/c++/12/bits/basic_string.h:431:21,
+    inlined from ‘std::__cxx11::basic_string<_CharT, _Traits, _Allocator>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_replace(size_type, size_type, const _CharT*, size_type) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ at /usr/include/c++/12/bits/basic_string.tcc:532:22,
+    inlined from ‘std::__cxx11::basic_string<_CharT, _Traits, _Alloc>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::assign(const _CharT*) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ at /usr/include/c++/12/bits/basic_string.h:1655:19,
+    inlined from ‘std::__cxx11::basic_string<_CharT, _Traits, _Alloc>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator=(const _CharT*) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ at /usr/include/c++/12/bits/basic_string.h:823:28,
+    inlined from ‘void llvm::cl::opt_storage<DataType, false, true>::setValue(const T&, bool) [with T = char [2]; DataType = std::__cxx11::basic_string<char>]’ at /home/sza/llvm-bolt/llvm/include/llvm/Support/CommandLine.h:1425:24,
+    inlined from ‘DataType& llvm::cl::opt<DataType, ExternalStorage, ParserClass>::operator=(const T&) [with T = char [2]; DataType = std::__cxx11::basic_string<char>; bool ExternalStorage = false; ParserClass = llvm::cl::parser<std::__cxx11::basic_string<char> >]’ at /home/sza/llvm-bolt/llvm/include/llvm/Support/CommandLine.h:1538:19,
+    inlined from ‘int main(int, char**)’ at /home/sza/llvm-bolt/bolt/tools/heatmap/heatmap.cpp:96:28:
+/usr/include/c++/12/bits/char_traits.h:435:56: warning: ‘void* __builtin_memcpy(void*, const void*, long unsigned int)’ accessing 9223372036854775810 or more bytes at offsets [2, 9223372036854775807] and 1 may overlap up to 9223372036854775813 bytes at offset -3 [-Wrestrict]
+  435 |         return static_cast<char_type*>(__builtin_memcpy(__s1, __s2, __n));
+      |                                        ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[358/410] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/ClusteredRows.cpp.o
+[359/410] Building CXX object tools/lld/wasm/CMakeFiles/lldWasm.dir/InputFiles.cpp.o
+[360/410] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/home/sza/llvm-bolt/llvm/lib/Testing/Support/Error.cpp.o
+[361/410] Building CXX object tools/lld/wasm/CMakeFiles/lldWasm.dir/Symbols.cpp.o
+[362/410] Building Opts.inc...
+[363/410] Building CXX object tools/bolt/unittests/Profile/CMakeFiles/ProfileTests.dir/home/sza/llvm-bolt/llvm/lib/Testing/Support/Error.cpp.o
+[364/410] Building CXX object tools/llvm-dwp/CMakeFiles/llvm-dwp.dir/llvm-dwp-driver.cpp.o
+[365/410] Building CXX object tools/bolt/tools/binary-analysis/CMakeFiles/llvm-bolt-binary-analysis.dir/binary-analysis.cpp.o
+[366/410] Building CXX object tools/llvm-dwarfdump/CMakeFiles/llvm-dwarfdump.dir/SectionSizes.cpp.o
+[367/410] Building CXX object tools/lld/ELF/CMakeFiles/lldELF.dir/SyntheticSections.cpp.o
+[368/410] Building CXX object tools/lld/wasm/CMakeFiles/lldWasm.dir/SymbolTable.cpp.o
+[369/410] Linking CXX executable bin/llvm-bolt-heatmap
+[370/410] Building CXX object tools/llvm-dwp/CMakeFiles/llvm-dwp.dir/llvm-dwp.cpp.o
+[371/410] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/BinaryContext.cpp.o
+[372/410] Building CXX object tools/lld/wasm/CMakeFiles/lldWasm.dir/SyntheticSections.cpp.o
+[373/410] Building CXX object tools/llvm-dwarfdump/CMakeFiles/llvm-dwarfdump.dir/Statistics.cpp.o
+In file included from /usr/include/c++/12/string:40,
+                 from /usr/include/c++/12/bits/locale_classes.h:40,
+                 from /usr/include/c++/12/bits/ios_base.h:41,
+                 from /usr/include/c++/12/streambuf:41,
+                 from /usr/include/c++/12/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/12/iterator:66,
+                 from /home/sza/llvm-bolt/llvm/include/llvm/ADT/ADL.h:13,
+                 from /home/sza/llvm-bolt/llvm/include/llvm/ADT/DenseMap.h:24,
+                 from /home/sza/llvm-bolt/llvm/include/llvm/ADT/MapVector.h:20,
+                 from /home/sza/llvm-bolt/llvm/tools/llvm-dwarfdump/llvm-dwarfdump.h:12,
+                 from /home/sza/llvm-bolt/llvm/tools/llvm-dwarfdump/Statistics.cpp:9:
+In static member function ‘static std::char_traits<char>::char_type* std::char_traits<char>::copy(char_type*, const char_type*, std::size_t)’,
+    inlined from ‘static void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_S_copy(_CharT*, const _CharT*, size_type) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ at /usr/include/c++/12/bits/basic_string.h:431:21,
+    inlined from ‘std::__cxx11::basic_string<_CharT, _Traits, _Allocator>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_replace(size_type, size_type, const _CharT*, size_type) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ at /usr/include/c++/12/bits/basic_string.tcc:532:22,
+    inlined from ‘std::__cxx11::basic_string<_CharT, _Traits, _Alloc>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::assign(const _CharT*) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ at /usr/include/c++/12/bits/basic_string.h:1655:19,
+    inlined from ‘std::__cxx11::basic_string<_CharT, _Traits, _Alloc>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator=(const _CharT*) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ at /usr/include/c++/12/bits/basic_string.h:823:28,
+    inlined from ‘void collectStatsRecursive(llvm::DWARFDie, std::string, std::string, uint64_t, uint32_t, llvm::StringMap<{anonymous}::PerFunctionStats>&, {anonymous}::GlobalStats&, {anonymous}::LocationStats&, {anonymous}::FunctionDIECUTyMap&, {anonymous}::AbstractOriginVarsTyMap&, {anonymous}::AbstractOriginVarsTyMap&, {anonymous}::FunctionsWithAbstractOriginTy&, {anonymous}::AbstractOriginVarsTy*)’ at /home/sza/llvm-bolt/llvm/tools/llvm-dwarfdump/Statistics.cpp:548:19:
+/usr/include/c++/12/bits/char_traits.h:435:56: warning: ‘void* __builtin_memcpy(void*, const void*, long unsigned int)’ accessing 9223372036854775810 or more bytes at offsets -4611686018427387902 and [-4611686018427387903, 4611686018427387904] may overlap up to 9223372036854775813 bytes at offset -3 [-Wrestrict]
+  435 |         return static_cast<char_type*>(__builtin_memcpy(__s1, __s2, __n));
+      |                                        ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[374/410] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/DynoStats.cpp.o
+[375/410] Building CXX object tools/bolt/unittests/Passes/CMakeFiles/PassTests.dir/PointerAuthCFIFixup.cpp.o
+[376/410] Building CXX object tools/yaml2obj/CMakeFiles/yaml2obj.dir/yaml2obj.cpp.o
+[377/410] Linking CXX executable bin/llvm-bolt-binary-analysis
+[378/410] Building CXX object tools/bolt/unittests/Passes/CMakeFiles/PassTests.dir/LivenessAnalysis.cpp.o
+[379/410] Building CXX object tools/lld/wasm/CMakeFiles/lldWasm.dir/Writer.cpp.o
+[380/410] Linking CXX executable bin/llvm-dwp
+[381/410] Linking CXX executable tools/bolt/unittests/Passes/PassTests
+[382/410] Building CXX object tools/llvm-dwarfdump/CMakeFiles/llvm-dwarfdump.dir/Coverage.cpp.o
+[383/410] Building CXX object tools/llc/CMakeFiles/llc.dir/llc.cpp.o
+[384/410] Linking CXX executable bin/yaml2obj
+[385/410] Building CXX object tools/bolt/unittests/Profile/CMakeFiles/ProfileTests.dir/PerfScripts.cpp.o
+[386/410] Building CXX object tools/bolt/unittests/Profile/CMakeFiles/ProfileTests.dir/DataAggregator.cpp.o
+[387/410] Linking CXX executable bin/llvm-dwarfdump
+[388/410] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/MemoryMaps.cpp.o
+[389/410] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/ELFDumper.cpp.o
+[390/410] Building CXX object tools/llc/CMakeFiles/llc.dir/NewPMDriver.cpp.o
+[391/410] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/MCPlusBuilder.cpp.o
+[392/410] Linking CXX executable tools/bolt/unittests/Profile/ProfileTests
+[393/410] Linking CXX executable bin/llvm-readobj
+[394/410] Generating ../../bin/llvm-readelf
+[395/410] Linking CXX executable tools/bolt/unittests/Core/CoreTests
+[396/410] Building CXX object lib/Transforms/Vectorize/CMakeFiles/LLVMVectorize.dir/SLPVectorizer.cpp.o
+[397/410] Linking CXX static library lib/libLLVMVectorize.a
+[398/410] Linking CXX static library lib/libLLVMipo.a
+[399/410] Linking CXX static library lib/libLLVMCoroutines.a
+[400/410] Building CXX object lib/Passes/CMakeFiles/LLVMPasses.dir/PassBuilder.cpp.o
+In file included from /home/sza/llvm-bolt/llvm/lib/Passes/PassBuilder.cpp:41:
+/home/sza/llvm-bolt/llvm/include/llvm/Analysis/DominanceFrontier.h:130:5: warning: type attributes ignored after type is already defined [-Wattributes]
+  130 |     DominanceFrontierBase<BasicBlock, false>;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/sza/llvm-bolt/llvm/lib/Passes/PassBuilder.cpp:69:
+/home/sza/llvm-bolt/llvm/include/llvm/Analysis/RegionInfo.h:898:41: warning: type attributes ignored after type is already defined [-Wattributes]
+  898 | extern template class LLVM_TEMPLATE_ABI RegionBase<RegionTraits<Function>>;
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sza/llvm-bolt/llvm/include/llvm/Analysis/RegionInfo.h:899:41: warning: type attributes ignored after type is already defined [-Wattributes]
+  899 | extern template class LLVM_TEMPLATE_ABI RegionNodeBase<RegionTraits<Function>>;
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[401/410] Linking CXX static library lib/libLLVMPasses.a
+[402/410] Linking CXX static library lib/libLLVMLTO.a
+[403/410] Linking CXX executable bin/llc
+[404/410] Linking CXX static library lib/libLLVMDTLTO.a
+[405/410] Linking CXX static library lib/liblldMachO.a
+[406/410] Linking CXX static library lib/liblldCOFF.a
+[407/410] Linking CXX static library lib/liblldELF.a
+[408/410] Linking CXX static library lib/liblldMinGW.a
+[409/410] Linking CXX static library lib/liblldWasm.a
+[410/410] Linking CXX executable bin/lld

@@ -1,0 +1,8 @@
+LLVM (http://llvm.org/):
+  LLVM version 24.0.0git
+  Optimized build with assertions.
+BOLT revision 8967b2cf0f306f1cbcc6fe22223fd40447972fc3
+
+  Registered Targets:
+    x86    - 32-bit X86: Pentium-Pro and above
+    x86-64 - 64-bit X86: EM64T and AMD64

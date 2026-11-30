@@ -1,0 +1,86 @@
+These four PNGs are the unmodified scikit-image 0.25.0 sample files used by the Paeth experiment. The notes below are the upstream data-function documentation supplied by that package.
+
+grass.png
+Grass.
+
+Returns
+-------
+grass : (512, 512) uint8 image
+    Some grass.
+
+Notes
+-----
+The original image was downloaded from
+`DeviantArt <https://www.deviantart.com/linolafett/art/Grass-01-434853879>`__
+and licensed under the Creative Commons CC0 License.
+
+The downloaded image was cropped to include a region of ``(512, 512)``
+pixels around the top left corner, converted to grayscale, then to uint8
+prior to saving the result in PNG format.
+
+
+
+camera.png
+Gray-level "camera" image.
+
+Can be used for segmentation and denoising examples.
+
+Returns
+-------
+camera : (512, 512) uint8 ndarray
+    Camera image.
+
+Notes
+-----
+No copyright restrictions. CC0 by the photographer (Lav Varshney).
+
+.. versionchanged:: 0.18
+    This image was replaced due to copyright restrictions. For more
+    information, please see [1]_.
+
+References
+----------
+.. [1] https://github.com/scikit-image/scikit-image/issues/3927
+
+
+coins.png
+Greek coins from Pompeii.
+
+This image shows several coins outlined against a gray background.
+It is especially useful in, e.g. segmentation tests, where
+individual objects need to be identified against a background.
+The background shares enough grey levels with the coins that a
+simple segmentation is not sufficient.
+
+Notes
+-----
+This image was downloaded from the
+`Brooklyn Museum Collection
+<https://www.brooklynmuseum.org/opencollection/archives/image/51611>`__.
+
+No known copyright restrictions.
+
+Returns
+-------
+coins : (303, 384) uint8 ndarray
+    Coins image.
+
+
+brick.png
+Brick wall.
+
+Returns
+-------
+brick : (512, 512) uint8 image
+    A small section of a brick wall.
+
+Notes
+-----
+The original image was downloaded from
+`CC0Textures <https://cc0textures.com/view.php?tex=Bricks25>`_ and licensed
+under the Creative Commons CC0 License.
+
+A perspective transform was then applied to the image, prior to
+rotating it by 90 degrees, cropping and scaling it to obtain the final
+image.
+

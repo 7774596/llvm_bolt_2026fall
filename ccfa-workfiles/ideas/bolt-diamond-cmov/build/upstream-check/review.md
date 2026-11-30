@@ -1,0 +1,18 @@
+# Upstream BOLT source comparison
+
+On 2026-11-30 at 07:32 UTC GitHub advertised `8967b2cf0f306f1cbcc6fe22223fd40447972fc3` for `refs/heads/main`. The official commit patch reported the same SHA. The development and measurement baseline is `llvmorg-23.1.6` at `5b10d2d74929eae78912771222c9855af97496f4`. [Git ref](refs-main.txt) · [LLVM commit](https://github.com/llvm/llvm-project/commit/8967b2cf0f306f1cbcc6fe22223fd40447972fc3)
+
+The upstream BOLT pass at this SHA accepts a triangle. Its matcher requires one successor to also be a predecessor of the other. Its conversion path moves instructions from a single arm. A full diamond with two distinct register-writing arms and a separate shared join fails that predecessor test in both directions. The SHA-256 of the upstream implementation, `6701ad95f9bf7845062865d26bda938abe063e1797e71e5351790b195c7c902d`, also matches the unmodified implementation at the development baseline. [LLVM matcher, lines 64–91](https://github.com/llvm/llvm-project/blob/8967b2cf0f306f1cbcc6fe22223fd40447972fc3/bolt/lib/Passes/CMOVConversion.cpp#L64-L91) · [LLVM rewrite, lines 246–257](https://github.com/llvm/llvm-project/blob/8967b2cf0f306f1cbcc6fe22223fd40447972fc3/bolt/lib/Passes/CMOVConversion.cpp#L246-L257)
+
+The x86 builder can already construct 32- and 64-bit conditional moves. It takes an individual move and a condition code. The addition in this project recognizes the full CFG, chooses a safe assignment order for aliases and uses branch profile evidence to decide whether to rewrite. [LLVM x86 builder](https://github.com/llvm/llvm-project/blob/8967b2cf0f306f1cbcc6fe22223fd40447972fc3/bolt/lib/Target/X86/X86MCPlusBuilder.cpp#L1752-L1817)
+
+The BOLT pass manager registers `cmov-conversion`. The 51 C++ sources in `LLVMBOLTPasses` were searched for CMOV, conditional move, if-conversion, diamond, and hammock. The other pass with a conditional-move reference was tail duplication, which examines existing CMOVs during copy propagation. The manager, source list, header, X86 builder, and 51 pass sources are archived at this SHA. The review found no equivalent full-diamond register-select feature in this BOLT snapshot. It covers the registered pass sources and the specified integration points. It does not adjudicate unrelated LLVM IR or compiler backends, unmerged branches, or subsequent commits. [BOLT pass registration](https://github.com/llvm/llvm-project/blob/8967b2cf0f306f1cbcc6fe22223fd40447972fc3/bolt/lib/Rewrite/BinaryPassManager.cpp#L477-L478) · [BOLT pass library](https://github.com/llvm/llvm-project/blob/8967b2cf0f306f1cbcc6fe22223fd40447972fc3/bolt/lib/Passes/CMakeLists.txt) · [Tail duplication](https://github.com/llvm/llvm-project/blob/8967b2cf0f306f1cbcc6fe22223fd40447972fc3/bolt/lib/Passes/TailDuplication.cpp#L163-L180) · [Exact search hits](matches.txt)
+
+To repeat the source and patch checks in this directory, use the following commands. `git ls-remote` reports the ref at the time of invocation. The scripts request the archived SHA explicitly. The submitted patch (SHA-256 `5a4cea7605a49f0b2ed349e554cd722887415282f1b6b4baf3da8b41e1168349`) passed `git apply --check` against the affected paths in an isolated tree of the pinned upstream SHA. A separate assertions-enabled build of the patched commit reports LLVM 24.0.0git and passed the execution oracle and recorded-profile replays. [Main build and runtime evidence](../main-8967b2c/evidence/summary.json). [Patch check](apply-check.txt)
+
+```sh
+git ls-remote https://github.com/llvm/llvm-project.git refs/heads/main
+python3 snapshot.py
+sha256sum --check SHA256SUMS
+LC_ALL=C python3 check_patch.py
+```

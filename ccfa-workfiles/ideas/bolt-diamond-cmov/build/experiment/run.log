@@ -1,0 +1,10 @@
+Verified rewrites for scalar trained on shuffled
+Verified rewrites for scalar trained on runs
+Verified rewrites for projection trained on shuffled
+Verified rewrites for projection trained on runs
+Measured scalar:shuffled:shuffled
+Measured scalar:runs:runs
+Measured scalar:shuffled:runs
+Measured projection:shuffled:shuffled
+Measured projection:runs:runs
+Measured projection:shuffled:runs

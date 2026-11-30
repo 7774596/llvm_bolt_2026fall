@@ -1,0 +1,25 @@
+{
+  "functions": 160,
+  "cases_per_binary": 10240,
+  "flags_at_join": [
+    "CF",
+    "PF",
+    "AF",
+    "ZF",
+    "SF",
+    "OF"
+  ],
+  "original": {
+    "output_sha256": "d1cc482af4d66e2d3a2d8ff43e6656e5981599092314deaf926234a1693b3884"
+  },
+  "off": {
+    "converted_functions": 0,
+    "bolt_sha256": "d9dc9abcc7a257e84c35c217f8b74636229f47fb8a11fb91fbceca56a131992e",
+    "output_sha256": "d1cc482af4d66e2d3a2d8ff43e6656e5981599092314deaf926234a1693b3884"
+  },
+  "v2": {
+    "converted_functions": 160,
+    "bolt_sha256": "d9dc9abcc7a257e84c35c217f8b74636229f47fb8a11fb91fbceca56a131992e",
+    "output_sha256": "d1cc482af4d66e2d3a2d8ff43e6656e5981599092314deaf926234a1693b3884"
+  }
+}

@@ -1,0 +1,13 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: 5b10d2d74929eae78912771222c9855af97496f4
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: enabling relocation mode
+BOLT-WARNING: ignoring symbol __bss_start at 0x404030, which lies outside .bss
+BOLT-INFO: pre-processing profile using branch profile reader
+BOLT-INFO: 2 out of 11 functions in the binary (18.2%) have non-empty execution profile
+BOLT-INFO: profile quality metrics for the hottest 2 functions (reporting top 5% values): function CFG discontinuity 100.00%; call graph flow conservation gap 1.18%; CFG flow conservation gap 4.14% (weighted) 5.95% (worst); exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+BOLT-INFO: removed 2 empty blocks
+BOLT-INFO: CMOVConversion total: converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: patched build-id (flipped last bit)
+BOLT-INFO: setting _end to 0x800304

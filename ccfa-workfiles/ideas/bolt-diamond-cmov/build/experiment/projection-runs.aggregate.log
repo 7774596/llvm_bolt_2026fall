@@ -1,0 +1,36 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: 5b10d2d74929eae78912771222c9855af97496f4
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0xc00000, offset 0x800000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: enabling strict relocation mode for aggregation purposes
+BOLT-INFO: pre-processing profile using perf data aggregator
+PERF2BOLT: Starting data aggregation job for /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/experiment/projection-runs.perf.data
+PERF2BOLT: spawning perf job to read branch events
+PERF2BOLT: spawning perf job to read mem events
+PERF2BOLT: spawning perf job to read process events
+PERF2BOLT: spawning perf job to read task events
+PERF2BOLT: spawning perf job to read buildid list
+BOLT-INFO: binary build-id is:     1d2b7889a0210a037b1a82d0b2289efef0888dbf
+PERF2BOLT: waiting for perf buildid collection to finish...
+PERF2BOLT: matched build-id and file name
+PERF2BOLT: waiting for perf mmap events collection to finish...
+PERF2BOLT: parsing perf-script mmap events output
+PERF2BOLT: waiting for perf task events collection to finish...
+PERF2BOLT: parsing perf-script task events output
+PERF2BOLT: input binary is associated with 1 PID(s)
+PERF2BOLT: waiting for perf events collection to finish...
+PERF2BOLT: parse branch events...
+PERF2BOLT: read 358 samples and 11413 brstack entries
+PERF2BOLT: ignored samples: 0 (0.0%)
+PERF2BOLT: waiting for perf mem events collection to finish...
+PERF2BOLT: parsing memory events...
+PERF2BOLT: processing branch events...
+PERF2BOLT: traces mismatching disassembled function contents: 0 (0.0%)
+PERF2BOLT: out of range traces involving unknown regions: 143 (1.3%)
+PERF2BOLT: wrote 8 objects and 0 memory objects to /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/experiment/projection-runs.fdata
+BOLT-INFO: 3 out of 12 functions in the binary (25.0%) have non-empty execution profile
+BOLT-INFO: profile for 3 objects was ignored
+BOLT-INFO: Functions with density >= 14.0 account for 99.00% total sample counts.
+BOLT-WARNING: ignoring symbol __bss_start at 0x404050, which lies outside .bss
+BOLT-WARNING: BOLT is estimated to optimize better with 4.3x more samples. Please consider increasing sampling rate or profiling for longer duration to get more samples.

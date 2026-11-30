@@ -1,0 +1,26 @@
+Ubuntu Jammy amd64 LLVM 20 packages
+Signed index at https://apt.llvm.org/jammy/dists/llvm-toolchain-jammy-20/InRelease
+Signing key at https://apt.llvm.org/llvm-snapshot.gpg.key
+Signature checked with gpgv using key 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
+Each package was verified against the signed Packages.gz index and extracted with dpkg-deb -x under sysroot/.
+Upstream test sources and the original BOLT build configuration are unchanged.
+
+clang-20 1:20.1.8~++20250708082409+6fb913d3e2ec-1~exp1~20250708202428.132
+51bdb50d21a3ef8589afc777f94d7c24331ee4d646e13dcff7b1dbad00113dc4  https://apt.llvm.org/jammy/pool/main/l/llvm-toolchain-20/clang-20_20.1.8~++20250708082409+6fb913d3e2ec-1~exp1~20250708202428.132_amd64.deb
+
+libclang-common-20-dev 1:20.1.8~++20250708082409+6fb913d3e2ec-1~exp1~20250708202428.132
+5ee802ea28796d838714ecfcb0d42a64e88a313eb364fe408a7d3857e6157327  https://apt.llvm.org/jammy/pool/main/l/llvm-toolchain-20/libclang-common-20-dev_20.1.8~++20250708082409+6fb913d3e2ec-1~exp1~20250708202428.132_amd64.deb
+
+libclang-cpp20 1:20.1.8~++20250708082409+6fb913d3e2ec-1~exp1~20250708202428.132
+d7e30ff245dee201f2ad974e98a626685183743afe36a2eaba41670c47dc013a  https://apt.llvm.org/jammy/pool/main/l/llvm-toolchain-20/libclang-cpp20_20.1.8~++20250708082409+6fb913d3e2ec-1~exp1~20250708202428.132_amd64.deb
+
+libllvm20 1:20.1.8~++20250708082409+6fb913d3e2ec-1~exp1~20250708202428.132
+115548ed7c4d2fc69eebdd18f361a5edc1bd0bb37777792554bfa4675ba51bd6  https://apt.llvm.org/jammy/pool/main/l/llvm-toolchain-20/libllvm20_20.1.8~++20250708082409+6fb913d3e2ec-1~exp1~20250708202428.132_amd64.deb
+
+Run from the LLVM checkout on this host
+
+B="$PWD/ccfa-workfiles/ideas/bolt-diamond-cmov/build"
+LD_LIBRARY_PATH="$B/clang20-lit/sysroot/usr/lib/x86_64-linux-gnu" "$B/llvm-x86/bin/llvm-lit" -v -j4 --filter='^BOLT :: X86/' "$B/clang20-lit/obj/test"
+
+To run only the DWARF test, replace the filter with '^BOLT :: X86/dwarf4-dwp-x86.s$'.
+The separate lit.site.cfg.py selects the local Clang and a separate execution directory. Its linker, BOLT and remaining LLVM tools come from the existing build.

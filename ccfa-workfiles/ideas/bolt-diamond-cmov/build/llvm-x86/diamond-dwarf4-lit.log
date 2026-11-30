@@ -1,0 +1,48 @@
+llvm-lit: /data/sza/llvm-bolt/llvm/utils/lit/lit/llvm/config.py:569: note: using clang: /usr/bin/clang
+llvm-lit: /data/sza/llvm-bolt/llvm/utils/lit/lit/llvm/config.py:569: note: using ld.lld: /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/bin/ld.lld
+-- Testing: 1 of 678 tests, 1 workers --
+FAIL: BOLT :: X86/dwarf4-dwp-x86.s (1 of 1)
+******************** TEST 'BOLT :: X86/dwarf4-dwp-x86.s' FAILED ********************
+Exit Code: 1
+
+Command Output (stdout):
+--
+# RUN: at line 2
+rm -rf /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp && mkdir -p /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp && cd /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp
+# executed command: rm -rf /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp
+# note: command had no output on stdout or stderr
+# executed command: mkdir -p /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp
+# note: command had no output on stdout or stderr
+# executed command: cd /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp
+# note: command had no output on stdout or stderr
+# RUN: at line 3
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/bin/split-file /data/sza/llvm-bolt/bolt/test/X86/dwarf4-dwp-x86.s /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp
+# executed command: /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/bin/split-file /data/sza/llvm-bolt/bolt/test/X86/dwarf4-dwp-x86.s /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp
+# note: command had no output on stdout or stderr
+# RUN: at line 4
+/usr/bin/clang --driver-mode=g++  --target=x86_64-unknown-linux-gnu -fPIE -fuse-ld=lld -Wl,--unresolved-symbols=ignore-all -Wl,--build-id=none -pie -mllvm -x86-asm-syntax=att --target=x86_64-unknown-linux-gnu -nostdlib -g -gdwarf-4 -gsplit-dwarf /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp/main.s /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp/callee.s -o main.exe
+# executed command: /usr/bin/clang --driver-mode=g++ --target=x86_64-unknown-linux-gnu -fPIE -fuse-ld=lld -Wl,--unresolved-symbols=ignore-all -Wl,--build-id=none -pie -mllvm -x86-asm-syntax=att --target=x86_64-unknown-linux-gnu -nostdlib -g -gdwarf-4 -gsplit-dwarf /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp/main.s /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp/callee.s -o main.exe
+# .---command stderr------------
+# | ld.lld: warning: cannot find entry symbol _start; not setting start address
+# `-----------------------------
+# RUN: at line 5
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/bin/llvm-dwp -e /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp/main.exe -o /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp/main.exe.dwp
+# executed command: /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/bin/llvm-dwp -e /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp/main.exe -o /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/tools/bolt/test/X86/Output/dwarf4-dwp-x86.s.tmp/main.exe.dwp
+# .---command stderr------------
+# | error: './main.exe-main.dwo': No such file or directory
+# `-----------------------------
+# error: command failed with exit status: 1
+
+--
+
+********************
+********************
+Failed Tests (1):
+  BOLT :: X86/dwarf4-dwp-x86.s
+
+
+Testing Time: 0.11s
+
+Total Discovered Tests: 641
+  Excluded: 640 (99.84%)
+  Failed  :   1 (0.16%)

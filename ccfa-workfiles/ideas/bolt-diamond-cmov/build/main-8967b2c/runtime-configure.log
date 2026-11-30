@@ -1,0 +1,25 @@
+CMake Warning (dev) at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/cmake331/cmake/data/share/cmake-3.31/Modules/GNUInstallDirs.cmake:253 (message):
+  Unable to determine default CMAKE_INSTALL_LIBDIR directory because no
+  target architecture is known.  Please enable at least one language before
+  including GNUInstallDirs.
+Call Stack (most recent call first):
+  CMakeLists.txt:4 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- The C compiler identification is Clang 20.1.8
+-- The CXX compiler identification is Clang 20.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/clang20-lit/sysroot/usr/lib/llvm-20/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/clang20-lit/sysroot/usr/lib/llvm-20/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for include file elf.h
+-- Looking for include file elf.h - found
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/runtime

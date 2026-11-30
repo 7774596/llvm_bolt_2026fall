@@ -1,0 +1,10 @@
+{
+  "train": {
+    "lines": 94008,
+    "sha256": "f1312dc93e4a7371dc8c269f1879a06a35dc34548aacd78dea788ab96b40f098"
+  },
+  "test": {
+    "lines": 20000,
+    "sha256": "f11b3d6e74afbe662f6c10de4b6482ba3f26020b8002352bf545f84971071da8"
+  }
+}

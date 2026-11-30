@@ -1,0 +1,27 @@
+{
+    "created": "1970-01-01T00:00:00Z",
+    "architecture": "amd64",
+    "os": "linux",
+    "config": {
+        "Env": [
+            "PATH=/usr/bin:/bin",
+            "LC_ALL=C"
+        ],
+        "Cmd": [
+            "/opt/bolt/replay.sh"
+        ],
+        "WorkingDir": "/opt/bolt"
+    },
+    "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+            "sha256:1e090c60a39031f0251839e52b270ab075a097078f3b06a258aac4a70ff4a62d"
+        ]
+    },
+    "history": [
+        {
+            "created": "1970-01-01T00:00:00Z",
+            "created_by": "Copy BOLT, recorded inputs and runtime libraries"
+        }
+    ]
+}

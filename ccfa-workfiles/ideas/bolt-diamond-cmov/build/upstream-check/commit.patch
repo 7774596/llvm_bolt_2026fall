@@ -1,0 +1,54 @@
+From 8967b2cf0f306f1cbcc6fe22223fd40447972fc3 Mon Sep 17 00:00:00 2001
+From: Thrrreeee <shijinrui@bytedance.com>
+Date: Mon, 30 Nov 2026 15:09:24 +0800
+Subject: [PATCH] [BOLT][RISCV] Symbolize RV32 C.JAL call targets (#246334)
+
+Symbolize RV32 C.JAL call targets.
+---
+ bolt/lib/Target/RISCV/RISCVMCPlusBuilder.cpp |  1 +
+ bolt/test/RISCV/reloc-rvc-call-rv32.s        | 24 ++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 bolt/test/RISCV/reloc-rvc-call-rv32.s
+
+diff --git a/bolt/lib/Target/RISCV/RISCVMCPlusBuilder.cpp b/bolt/lib/Target/RISCV/RISCVMCPlusBuilder.cpp
+index 0c5a42d2528409..6bad19b82ced9f 100644
+--- a/bolt/lib/Target/RISCV/RISCVMCPlusBuilder.cpp
++++ b/bolt/lib/Target/RISCV/RISCVMCPlusBuilder.cpp
+@@ -536,6 +536,7 @@ class RISCVMCPlusBuilder : public MCPlusBuilder {
+     default:
+       return false;
+     case RISCV::C_J:
++    case RISCV::C_JAL:
+     case RISCV::PseudoCALL:
+     case RISCV::PseudoTAIL:
+       OpNum = 0;
+diff --git a/bolt/test/RISCV/reloc-rvc-call-rv32.s b/bolt/test/RISCV/reloc-rvc-call-rv32.s
+new file mode 100644
+index 00000000000000..14163f46874d16
+--- /dev/null
++++ b/bolt/test/RISCV/reloc-rvc-call-rv32.s
+@@ -0,0 +1,24 @@
++## Verify that RV32C c.jal direct calls are symbolized during disassembly.
++
++# RUN: llvm-mc -triple=riscv32 -mattr=+c -filetype=obj %s -o %t.o
++# RUN: ld.lld --emit-relocs %t.o -o %t.exe
++# RUN: llvm-bolt %t.exe --print-disasm --print-only=_start -o %t.bolt | FileCheck %s
++
++# CHECK-LABEL: Binary Function "_start" after disassembly {
++# CHECK:      00000000: {{.*}}jal callee
++# CHECK-NEXT: 00000002:
++
++  .option exact
++  .text
++  .globl _start, callee
++  .type _start, @function
++_start:
++  c.jal callee
++  li a7, 93
++  ecall
++  .size _start, .-_start
++
++  .type callee, @function
++callee:
++  ret
++  .size callee, .-callee

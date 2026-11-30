@@ -1,0 +1,556 @@
+{
+  "bolt_version": "LLVM (http://llvm.org/):\n  LLVM version 23.1.6\n  Optimized build with assertions.\nBOLT revision 5b10d2d74929eae78912771222c9855af97496f4\n\n  Registered Targets:\n    x86    - 32-bit X86: Pentium-Pro and above\n    x86-64 - 64-bit X86: EM64T and AMD64",
+  "bolt_sha256": "91bc7777305448ddc2e04d19bc7ca994c2be66ee0c33524e739d06afed7a1c67",
+  "perf_version": "perf version 6.8.12",
+  "host": "Linux 6.8.0-65-generic x86_64",
+  "cpu_topology": [
+    "# The following is the parsable format, which can be fed to other",
+    "# programs. Each different item in every column has an unique ID",
+    "# starting usually from zero.",
+    "# CPU,Core,Socket",
+    "0,0,0",
+    "1,1,0",
+    "2,2,0",
+    "3,3,0",
+    "4,4,0",
+    "5,5,0",
+    "6,6,0",
+    "7,7,0",
+    "8,8,0",
+    "9,9,0",
+    "10,10,0",
+    "11,11,0",
+    "12,12,0",
+    "13,13,0",
+    "14,14,0",
+    "15,15,0",
+    "16,16,0",
+    "17,17,0",
+    "18,18,0",
+    "19,19,0",
+    "20,20,0",
+    "21,21,0",
+    "22,22,0",
+    "23,23,0",
+    "24,24,0",
+    "25,25,0",
+    "26,26,0",
+    "27,27,0",
+    "28,28,0",
+    "29,29,0",
+    "30,30,0",
+    "31,31,0",
+    "32,32,0",
+    "33,33,0",
+    "34,34,0",
+    "35,35,0",
+    "36,36,0",
+    "37,37,0",
+    "38,38,0",
+    "39,39,0",
+    "40,40,0",
+    "41,41,0",
+    "42,42,0",
+    "43,43,0",
+    "44,44,0",
+    "45,45,0",
+    "46,46,0",
+    "47,47,0",
+    "48,48,1",
+    "49,49,1",
+    "50,50,1",
+    "51,51,1",
+    "52,52,1",
+    "53,53,1",
+    "54,54,1",
+    "55,55,1",
+    "56,56,1",
+    "57,57,1",
+    "58,58,1",
+    "59,59,1",
+    "60,60,1",
+    "61,61,1",
+    "62,62,1",
+    "63,63,1",
+    "64,64,1",
+    "65,65,1",
+    "66,66,1",
+    "67,67,1",
+    "68,68,1",
+    "69,69,1",
+    "70,70,1",
+    "71,71,1",
+    "72,72,1",
+    "73,73,1",
+    "74,74,1",
+    "75,75,1",
+    "76,76,1",
+    "77,77,1",
+    "78,78,1",
+    "79,79,1",
+    "80,80,1",
+    "81,81,1",
+    "82,82,1",
+    "83,83,1",
+    "84,84,1",
+    "85,85,1",
+    "86,86,1",
+    "87,87,1",
+    "88,88,1",
+    "89,89,1",
+    "90,90,1",
+    "91,91,1",
+    "92,92,1",
+    "93,93,1",
+    "94,94,1",
+    "95,95,1",
+    "96,0,0",
+    "97,1,0",
+    "98,2,0",
+    "99,3,0",
+    "100,4,0",
+    "101,5,0",
+    "102,6,0",
+    "103,7,0",
+    "104,8,0",
+    "105,9,0",
+    "106,10,0",
+    "107,11,0",
+    "108,12,0",
+    "109,13,0",
+    "110,14,0",
+    "111,15,0",
+    "112,16,0",
+    "113,17,0",
+    "114,18,0",
+    "115,19,0",
+    "116,20,0",
+    "117,21,0",
+    "118,22,0",
+    "119,23,0",
+    "120,24,0",
+    "121,25,0",
+    "122,26,0",
+    "123,27,0",
+    "124,28,0",
+    "125,29,0",
+    "126,30,0",
+    "127,31,0",
+    "128,32,0",
+    "129,33,0",
+    "130,34,0",
+    "131,35,0",
+    "132,36,0",
+    "133,37,0",
+    "134,38,0",
+    "135,39,0",
+    "136,40,0",
+    "137,41,0",
+    "138,42,0",
+    "139,43,0",
+    "140,44,0",
+    "141,45,0",
+    "142,46,0",
+    "143,47,0",
+    "144,48,1",
+    "145,49,1",
+    "146,50,1",
+    "147,51,1",
+    "148,52,1",
+    "149,53,1",
+    "150,54,1",
+    "151,55,1",
+    "152,56,1",
+    "153,57,1",
+    "154,58,1",
+    "155,59,1",
+    "156,60,1",
+    "157,61,1",
+    "158,62,1",
+    "159,63,1",
+    "160,64,1",
+    "161,65,1",
+    "162,66,1",
+    "163,67,1",
+    "164,68,1",
+    "165,69,1",
+    "166,70,1",
+    "167,71,1",
+    "168,72,1",
+    "169,73,1",
+    "170,74,1",
+    "171,75,1",
+    "172,76,1",
+    "173,77,1",
+    "174,78,1",
+    "175,79,1",
+    "176,80,1",
+    "177,81,1",
+    "178,82,1",
+    "179,83,1",
+    "180,84,1",
+    "181,85,1",
+    "182,86,1",
+    "183,87,1",
+    "184,88,1",
+    "185,89,1",
+    "186,90,1",
+    "187,91,1",
+    "188,92,1",
+    "189,93,1",
+    "190,94,1",
+    "191,95,1"
+  ],
+  "cpu": 8,
+  "pairs": 24,
+  "rounds": 128,
+  "train_rounds": 512,
+  "train_seed": 314159265,
+  "test_seed_first": 271828183,
+  "sample_period": 4099,
+  "input_sha256": "b9e3b76444ef5b0d37456505a16eac0eb06ae77d711f0c474e195c456060a5b6",
+  "comparisons": {
+    "scalar:shuffled:shuffled": {
+      "elf_sha256": {
+        "base": "85442cd9652fa09372a15eba93cf52173fcfb7721b87fae25d0fb63187f25caa",
+        "diamond": "72543173ebe230c8b7b2f69ccf1e57f1dcc1f3510a2b04ddc9226cd2db4f3572"
+      },
+      "training_branch": {
+        "combined_edges": 11541,
+        "observed_mispredictions": 3369
+      },
+      "metrics": {
+        "duration_time": {
+          "base_median": 195170108.5,
+          "diamond_median": 49144188.0,
+          "paired_change_pct": -74.78779290820617,
+          "ci95_change_pct": [
+            -74.87814531263085,
+            -74.65322059816866
+          ]
+        },
+        "cycles:u": {
+          "base_median": 578647744.5,
+          "diamond_median": 142402146.0,
+          "paired_change_pct": -75.37129307360453,
+          "ci95_change_pct": [
+            -75.42860937777401,
+            -75.29791378559611
+          ]
+        },
+        "instructions:u": {
+          "base_median": 432710282.0,
+          "diamond_median": 415932920.0,
+          "paired_change_pct": -3.8772738200414825,
+          "ci95_change_pct": [
+            -3.877273949032889,
+            -3.8772737000104973
+          ]
+        },
+        "branches:u": {
+          "base_median": 151566099.0,
+          "diamond_median": 101234305.0,
+          "paired_change_pct": -33.20781779835872,
+          "ci95_change_pct": [
+            -33.207818677234805,
+            -33.20781735767849
+          ]
+        },
+        "branch-misses:u": {
+          "base_median": 16505188.5,
+          "diamond_median": 2274.0,
+          "paired_change_pct": -99.98621738056259,
+          "ci95_change_pct": [
+            -99.98627905263443,
+            -99.98607168676841
+          ]
+        }
+      }
+    },
+    "scalar:runs:runs": {
+      "elf_sha256": {
+        "base": "85442cd9652fa09372a15eba93cf52173fcfb7721b87fae25d0fb63187f25caa",
+        "diamond": "85442cd9652fa09372a15eba93cf52173fcfb7721b87fae25d0fb63187f25caa"
+      },
+      "training_branch": {
+        "combined_edges": 2944,
+        "observed_mispredictions": 2
+      },
+      "metrics": {
+        "duration_time": {
+          "base_median": 59842190.5,
+          "diamond_median": 59677841.5,
+          "paired_change_pct": -0.45141700156337006,
+          "ci95_change_pct": [
+            -0.928257849562597,
+            0.22060876333958035
+          ]
+        },
+        "cycles:u": {
+          "base_median": 173660281.0,
+          "diamond_median": 173735014.0,
+          "paired_change_pct": 0.03148604566760582,
+          "ci95_change_pct": [
+            -0.006826778405144562,
+            0.06868851190311442
+          ]
+        },
+        "instructions:u": {
+          "base_median": 427729457.0,
+          "diamond_median": 427729458.0,
+          "paired_change_pct": 2.3379265190470733e-07,
+          "ci95_change_pct": [
+            0.0,
+            2.3379265190470733e-07
+          ]
+        },
+        "branches:u": {
+          "base_median": 151303827.0,
+          "diamond_median": 151303828.0,
+          "paired_change_pct": 6.609218061726096e-07,
+          "ci95_change_pct": [
+            -3.304609030863048e-07,
+            6.609218283770701e-07
+          ]
+        },
+        "branch-misses:u": {
+          "base_median": 35150.0,
+          "diamond_median": 35150.5,
+          "paired_change_pct": -0.027041818012230046,
+          "ci95_change_pct": [
+            -0.23257926523594374,
+            0.11656668467290299
+          ]
+        }
+      }
+    },
+    "scalar:shuffled:runs": {
+      "elf_sha256": {
+        "base": "85442cd9652fa09372a15eba93cf52173fcfb7721b87fae25d0fb63187f25caa",
+        "diamond": "72543173ebe230c8b7b2f69ccf1e57f1dcc1f3510a2b04ddc9226cd2db4f3572"
+      },
+      "training_branch": {
+        "combined_edges": 11541,
+        "observed_mispredictions": 3369
+      },
+      "metrics": {
+        "duration_time": {
+          "base_median": 59660440.5,
+          "diamond_median": 48187264.0,
+          "paired_change_pct": -19.17893930742858,
+          "ci95_change_pct": [
+            -19.919076165104045,
+            -18.33881296049048
+          ]
+        },
+        "cycles:u": {
+          "base_median": 173749486.5,
+          "diamond_median": 139989435.5,
+          "paired_change_pct": -19.491916966747524,
+          "ci95_change_pct": [
+            -19.670273964486295,
+            -19.086263182769514
+          ]
+        },
+        "instructions:u": {
+          "base_median": 427729452.5,
+          "diamond_median": 410952225.5,
+          "paired_change_pct": -3.9223923820808304,
+          "ci95_change_pct": [
+            -3.922392746525205,
+            -3.9223920451472716
+          ]
+        },
+        "branches:u": {
+          "base_median": 151303826.5,
+          "diamond_median": 100972167.5,
+          "paired_change_pct": -33.26529165298214,
+          "ci95_change_pct": [
+            -33.26529275564274,
+            -33.26529099138577
+          ]
+        },
+        "branch-misses:u": {
+          "base_median": 35145.5,
+          "diamond_median": 2277.5,
+          "paired_change_pct": -93.5220022352234,
+          "ci95_change_pct": [
+            -93.58495940749181,
+            -93.46247660105507
+          ]
+        }
+      }
+    },
+    "projection:shuffled:shuffled": {
+      "elf_sha256": {
+        "base": "abd54d6576e2ece926eb016e2e27204345b2c035be11170193e07f961f314361",
+        "diamond": "2b929450f24fdb360a67eb6809c55b78f13ea50f4c2eb070ad5ef84e43d7eba9"
+      },
+      "training_branch": {
+        "combined_edges": 23578,
+        "observed_mispredictions": 6176
+      },
+      "metrics": {
+        "duration_time": {
+          "base_median": 176756112.5,
+          "diamond_median": 34955220.0,
+          "paired_change_pct": -80.1317399448129,
+          "ci95_change_pct": [
+            -80.29988882184497,
+            -80.05694175090137
+          ]
+        },
+        "cycles:u": {
+          "base_median": 521917327.5,
+          "diamond_median": 98762179.0,
+          "paired_change_pct": -81.06351274085219,
+          "ci95_change_pct": [
+            -81.08979439773385,
+            -81.0336030865006
+          ]
+        },
+        "instructions:u": {
+          "base_median": 334801162.5,
+          "diamond_median": 318023817.0,
+          "paired_change_pct": -5.011137162626889,
+          "ci95_change_pct": [
+            -5.011137341904259,
+            -5.011136744534761
+          ]
+        },
+        "branches:u": {
+          "base_median": 85375625.5,
+          "diamond_median": 35043840.0,
+          "paired_change_pct": -58.95334284283901,
+          "ci95_change_pct": [
+            -58.95334390926348,
+            -58.95334204745176
+          ]
+        },
+        "branch-misses:u": {
+          "base_median": 16908152.0,
+          "diamond_median": 133641.5,
+          "paired_change_pct": -99.20934380424839,
+          "ci95_change_pct": [
+            -99.2102555689163,
+            -99.20871397545245
+          ]
+        }
+      }
+    },
+    "projection:runs:runs": {
+      "elf_sha256": {
+        "base": "4c16366f67423615c3f7293b494acc0152e46631cb5b0231301cadcced1bfdcd",
+        "diamond": "4c16366f67423615c3f7293b494acc0152e46631cb5b0231301cadcced1bfdcd"
+      },
+      "training_branch": {
+        "combined_edges": 5421,
+        "observed_mispredictions": 3
+      },
+      "metrics": {
+        "duration_time": {
+          "base_median": 33008510.5,
+          "diamond_median": 32939994.0,
+          "paired_change_pct": -0.39944834078448066,
+          "ci95_change_pct": [
+            -1.5212126073233523,
+            0.7188224477779892
+          ]
+        },
+        "cycles:u": {
+          "base_median": 92854112.0,
+          "diamond_median": 92848849.0,
+          "paired_change_pct": -0.0012379457115740955,
+          "ci95_change_pct": [
+            -0.05550921803108011,
+            0.09426925248257056
+          ]
+        },
+        "instructions:u": {
+          "base_median": 329820325.0,
+          "diamond_median": 329820325.0,
+          "paired_change_pct": 3.0319537991374546e-07,
+          "ci95_change_pct": [
+            -3.0319537991374546e-07,
+            3.0319537991374546e-07
+          ]
+        },
+        "branches:u": {
+          "base_median": 85113345.0,
+          "diamond_median": 85113345.0,
+          "paired_change_pct": 1.174903885292622e-06,
+          "ci95_change_pct": [
+            -1.174903885292622e-06,
+            1.1749039074970824e-06
+          ]
+        },
+        "branch-misses:u": {
+          "base_median": 36153.5,
+          "diamond_median": 36177.0,
+          "paired_change_pct": 0.06366020092072322,
+          "ci95_change_pct": [
+            -0.013832789243628518,
+            0.1355725866696078
+          ]
+        }
+      }
+    },
+    "projection:shuffled:runs": {
+      "elf_sha256": {
+        "base": "abd54d6576e2ece926eb016e2e27204345b2c035be11170193e07f961f314361",
+        "diamond": "2b929450f24fdb360a67eb6809c55b78f13ea50f4c2eb070ad5ef84e43d7eba9"
+      },
+      "training_branch": {
+        "combined_edges": 23578,
+        "observed_mispredictions": 6176
+      },
+      "metrics": {
+        "duration_time": {
+          "base_median": 32743262.5,
+          "diamond_median": 32984886.0,
+          "paired_change_pct": 0.17791191830693887,
+          "ci95_change_pct": [
+            -0.4175413773008563,
+            1.1177721075504854
+          ]
+        },
+        "cycles:u": {
+          "base_median": 92860696.0,
+          "diamond_median": 92897444.0,
+          "paired_change_pct": 0.042607128239069425,
+          "ci95_change_pct": [
+            0.015496893086086594,
+            0.054324164952790355
+          ]
+        },
+        "instructions:u": {
+          "base_median": 329820325.0,
+          "diamond_median": 313043109.0,
+          "paired_change_pct": -5.086774738508348,
+          "ci95_change_pct": [
+            -5.086774874683164,
+            -5.0867744430243995
+          ]
+        },
+        "branches:u": {
+          "base_median": 85113345.0,
+          "diamond_median": 34781697.0,
+          "paired_change_pct": -59.13484942772664,
+          "ci95_change_pct": [
+            -59.1348503879791,
+            -59.1348489476004
+          ]
+        },
+        "branch-misses:u": {
+          "base_median": 36218.5,
+          "diamond_median": 3180.0,
+          "paired_change_pct": -91.22609558537293,
+          "ci95_change_pct": [
+            -91.27162867344137,
+            -91.1876018674549
+          ]
+        }
+      }
+    }
+  }
+}

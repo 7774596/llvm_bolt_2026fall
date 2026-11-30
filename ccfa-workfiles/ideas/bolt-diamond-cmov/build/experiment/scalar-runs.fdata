@@ -1,0 +1,7 @@
+1 main 336 1 main 2e0 0 253
+1 main 423 1 select_scalar 0 0 2992
+1 main 432 1 main 408 0 2992
+1 select_scalar 2 1 select_scalar 4 0 1452
+1 select_scalar 2 1 select_scalar 9 2 1492
+1 select_scalar 7 1 select_scalar c 0 1500
+1 select_scalar 9 1 select_scalar c 0 1448

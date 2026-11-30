@@ -1,0 +1,58 @@
+bolt/include/bolt/Passes/CMOVConversion.h:1://===- bolt/Passes/CMOVConversion.h ----------------------------*- C++ -*-===//
+bolt/include/bolt/Passes/CMOVConversion.h:17://   cmovcc src, dst
+bolt/include/bolt/Passes/CMOVConversion.h:24:// from microarchitectural perspective to avoid unneeded dependencies (CMOV
+bolt/include/bolt/Passes/CMOVConversion.h:29:#ifndef BOLT_PASSES_CMOVCONVERSION_H
+bolt/include/bolt/Passes/CMOVConversion.h:30:#define BOLT_PASSES_CMOVCONVERSION_H
+bolt/include/bolt/Passes/CMOVConversion.h:37:/// Pass for folding eligible hammocks into CMOV's if profitable.
+bolt/include/bolt/Passes/CMOVConversion.h:38:class CMOVConversion : public BinaryFunctionPass {
+bolt/include/bolt/Passes/CMOVConversion.h:75:  explicit CMOVConversion() : BinaryFunctionPass(false) {}
+bolt/include/bolt/Passes/CMOVConversion.h:77:  const char *getName() const override { return "CMOV conversion"; }
+bolt/lib/Passes/CMOVConversion.cpp:1://===- bolt/Passes/CMOVConversion.cpp ------------------------------------===//
+bolt/lib/Passes/CMOVConversion.cpp:9:// This file implements the CMOV conversion pass.
+bolt/lib/Passes/CMOVConversion.cpp:13:#include "bolt/Passes/CMOVConversion.h"
+bolt/lib/Passes/CMOVConversion.cpp:21:#define DEBUG_TYPE "cmov"
+bolt/lib/Passes/CMOVConversion.cpp:30:    "cmov-conversion-bias-threshold",
+bolt/lib/Passes/CMOVConversion.cpp:31:    cl::desc("minimum condition bias (pct) to perform a CMOV conversion, "
+bolt/lib/Passes/CMOVConversion.cpp:36:    "cmov-conversion-misprediction-threshold",
+bolt/lib/Passes/CMOVConversion.cpp:37:    cl::desc("minimum misprediction rate (pct) to perform a CMOV conversion, "
+bolt/lib/Passes/CMOVConversion.cpp:42:    "cmov-conversion-convert-stack-mem-operand",
+bolt/lib/Passes/CMOVConversion.cpp:47:    "cmov-conversion-convert-rbp-stack-mem-operand",
+bolt/lib/Passes/CMOVConversion.cpp:64:bool isIfThenSubgraph(const BinaryBasicBlock &LHS,
+bolt/lib/Passes/CMOVConversion.cpp:86:  bool IsIfThenTaken = isIfThenSubgraph(*FallthroughSucc, *TakenSucc);
+bolt/lib/Passes/CMOVConversion.cpp:87:  bool IsIfThenFallthrough = isIfThenSubgraph(*TakenSucc, *FallthroughSucc);
+bolt/lib/Passes/CMOVConversion.cpp:99:// Return true if basic block instructions can be converted into cmov(s).
+bolt/lib/Passes/CMOVConversion.cpp:105:  // Only pseudo instructions, can't be converted into CMOV
+bolt/lib/Passes/CMOVConversion.cpp:114:    MCInst Cmov(Inst);
+bolt/lib/Passes/CMOVConversion.cpp:116:    if (!BC.MIB->convertMoveToConditionalMove(
+bolt/lib/Passes/CMOVConversion.cpp:117:            Cmov, CC, opts::ConvertStackMemOperand,
+bolt/lib/Passes/CMOVConversion.cpp:121:        BC.printInstruction(dbgs(), Cmov);
+bolt/lib/Passes/CMOVConversion.cpp:138:    bool Result = BC.MIB->convertMoveToConditionalMove(
+bolt/lib/Passes/CMOVConversion.cpp:170:void CMOVConversion::Stats::dumpTo(raw_ostream &OS) {
+bolt/lib/Passes/CMOVConversion.cpp:173:     << "hammock(s) into CMOV sequences, with dynamic execution count "
+bolt/lib/Passes/CMOVConversion.cpp:180:void CMOVConversion::runOnFunction(BinaryFunction &Function) {
+bolt/lib/Passes/CMOVConversion.cpp:185:  // Traverse blocks in RPO, merging block with a converted cmov with its
+bolt/lib/Passes/CMOVConversion.cpp:208:      LLVM_DEBUG(dbgs() << BB->getName() << ": couldn't match hammock\n");
+bolt/lib/Passes/CMOVConversion.cpp:249:    // Convert instructions from the conditional successor into cmov's in BB.
+bolt/lib/Passes/CMOVConversion.cpp:267:    BC.outs() << "BOLT-INFO: CMOVConversion: " << Function << ", ";
+bolt/lib/Passes/CMOVConversion.cpp:273:Error CMOVConversion::runOnFunctions(BinaryContext &BC) {
+bolt/lib/Passes/CMOVConversion.cpp:286:  BC.outs() << "BOLT-INFO: CMOVConversion total: ";
+bolt/lib/Passes/CMakeLists.txt:8:  CMOVConversion.cpp
+bolt/lib/Passes/TailDuplication.cpp:113:          !BC.MIB->isConditionalMove(Inst));
+bolt/lib/Passes/TailDuplication.cpp:173:    if (BC.MIB->isConditionalMove(OriginalInst)) {
+bolt/lib/Rewrite/BinaryPassManager.cpp:14:#include "bolt/Passes/CMOVConversion.h"
+bolt/lib/Rewrite/BinaryPassManager.cpp:283:static cl::opt<bool> CMOVConversionFlag("cmov-conversion",
+bolt/lib/Rewrite/BinaryPassManager.cpp:284:                                        cl::desc("fold jcc+mov into cmov"),
+bolt/lib/Rewrite/BinaryPassManager.cpp:477:  Manager.registerPass(std::make_unique<CMOVConversion>(),
+bolt/lib/Rewrite/BinaryPassManager.cpp:478:                       opts::CMOVConversionFlag);
+bolt/lib/Target/X86/X86MCPlusBuilder.cpp:1752:  convertMoveToConditionalMove(MCInst &Inst, unsigned CC, bool AllowStackMemOp,
+bolt/lib/Target/X86/X86MCPlusBuilder.cpp:1755:    // - Stores are filtered out by opcode (no store CMOV)
+bolt/lib/Target/X86/X86MCPlusBuilder.cpp:1786:      NewOpcode = X86::CMOV16rr;
+bolt/lib/Target/X86/X86MCPlusBuilder.cpp:1789:      NewOpcode = X86::CMOV16rm;
+bolt/lib/Target/X86/X86MCPlusBuilder.cpp:1792:      NewOpcode = X86::CMOV32rr;
+bolt/lib/Target/X86/X86MCPlusBuilder.cpp:1795:      NewOpcode = X86::CMOV32rm;
+bolt/lib/Target/X86/X86MCPlusBuilder.cpp:1798:      NewOpcode = X86::CMOV64rr;
+bolt/lib/Target/X86/X86MCPlusBuilder.cpp:1801:      NewOpcode = X86::CMOV64rm;
+bolt/lib/Target/X86/X86MCPlusBuilder.cpp:1810:    // CMOV is a 3-operand MCInst, so duplicate the destination as src1
+bolt/lib/Target/X86/X86MCPlusBuilder.cpp:2957:  bool isConditionalMove(const MCInst &Inst) const override {
+bolt/lib/Target/X86/X86MCPlusBuilder.cpp:2959:    return (OpCode == X86::CMOV16rr || OpCode == X86::CMOV32rr ||
+bolt/lib/Target/X86/X86MCPlusBuilder.cpp:2960:            OpCode == X86::CMOV64rr);

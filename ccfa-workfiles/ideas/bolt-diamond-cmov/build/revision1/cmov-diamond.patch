@@ -1,0 +1,339 @@
+diff --git a/bolt/include/bolt/Passes/CMOVConversion.h b/bolt/include/bolt/Passes/CMOVConversion.h
+index 4046266fa..5be8463d6 100644
+--- a/bolt/include/bolt/Passes/CMOVConversion.h
++++ b/bolt/include/bolt/Passes/CMOVConversion.h
+@@ -16,6 +16,9 @@
+ //
+ //   cmovcc src, dst
+ //
++// Optionally convert full diamonds that select between two registers using
++// a MOV followed by a CMOV.
++//
+ // The advantage of performing this conversion in BOLT (compared to compiler
+ // heuristic driven instruction selection) is that BOLT can use LBR
+ // misprediction information and only convert poorly predictable branches.
+@@ -68,7 +71,9 @@ class CMOVConversion : public BinaryFunctionPass {
+   };
+   // BinaryContext-wide stats
+   Stats Global;
++  Stats GlobalDiamond;
+ 
++  bool tryConvertDiamond(BinaryBasicBlock &BB, Stats &Local);
+   void runOnFunction(BinaryFunction &Function);
+ 
+ public:
+diff --git a/bolt/lib/Passes/CMOVConversion.cpp b/bolt/lib/Passes/CMOVConversion.cpp
+index e3f8f3c78..c2d145312 100644
+--- a/bolt/lib/Passes/CMOVConversion.cpp
++++ b/bolt/lib/Passes/CMOVConversion.cpp
+@@ -38,6 +38,22 @@ static cl::opt<int> MispredictionThreshold(
+              "-1 to not account misprediction rate"),
+     cl::ReallyHidden, cl::init(5), cl::cat(BoltOptCategory));
+ 
++static cl::opt<bool> ConvertDiamond(
++    "cmov-conversion-diamond",
++    cl::desc("extend --cmov-conversion to profiled register-only diamonds"),
++    cl::Hidden, cl::cat(BoltOptCategory));
++
++static cl::opt<unsigned> DiamondMinBranchCount(
++    "cmov-conversion-diamond-min-branch-count",
++    cl::desc("minimum combined edge count for diamond conversion"),
++    cl::Hidden, cl::init(1000), cl::cat(BoltOptCategory));
++
++static cl::opt<unsigned> DiamondMispredictionThreshold(
++    "cmov-conversion-diamond-misprediction-threshold",
++    cl::desc("minimum observed mispredictions as a percentage of diamond edge "
++             "counts"),
++    cl::Hidden, cl::init(15), cl::cat(BoltOptCategory));
++
+ static cl::opt<bool> ConvertStackMemOperand(
+     "cmov-conversion-convert-stack-mem-operand",
+     cl::desc("convert moves with stack memory operand (potentially unsafe)"),
+@@ -177,11 +193,130 @@ void CMOVConversion::Stats::dumpTo(raw_ostream &OS) {
+      << "mispredictions\n";
+ }
+ 
++static const MCInst *getDiamondMove(const BinaryBasicBlock &Arm,
++                                    MCPhysReg &Dst) {
++  const MCPlusBuilder &MIB = *Arm.getFunction()->getBinaryContext().MIB;
++  if (Arm.empty() || !Arm.isValid() || Arm.isEntryPoint() ||
++      Arm.isLandingPad() || !Arm.lp_empty() || Arm.pred_size() != 1 ||
++      Arm.succ_size() != 1)
++    return nullptr;
++
++  const MCInst &Move = *Arm.begin();
++  MCPhysReg Src;
++  // On X86 isRegToRegMove recognizes MOV64rr and LEAVE. The stack
++  // pointer check also excludes LEAVE.
++  if (!MIB.isRegToRegMove(Move, Src, Dst) || Dst == MIB.getStackPointer() ||
++      Src == Dst)
++    return nullptr;
++
++  auto Next = std::next(Arm.begin());
++  if (Next != Arm.end() &&
++      (std::next(Next) != Arm.end() || !MIB.isUnconditionalBranch(*Next) ||
++       MIB.isTailCall(*Next) ||
++       MIB.isDynamicBranch(*Next) ||
++       MIB.getTargetSymbol(*Next) != Arm.getSuccessor()->getLabel()))
++    return nullptr;
++
++  return &Move;
++}
++
++bool CMOVConversion::tryConvertDiamond(BinaryBasicBlock &BB, Stats &Local) {
++  BinaryFunction &Function = *BB.getFunction();
++  const MCPlusBuilder &MIB = *Function.getBinaryContext().MIB;
++  BinaryBasicBlock *Taken = BB.getConditionalSuccessor(true);
++  BinaryBasicBlock *Fallthrough = BB.getConditionalSuccessor(false);
++  const FragmentNum Fragment = BB.getFragmentNum();
++  if (Taken == Fallthrough || Taken == &BB || Fallthrough == &BB ||
++      Taken->getFragmentNum() != Fragment ||
++      Fallthrough->getFragmentNum() != Fragment)
++    return false;
++
++  MCPhysReg TakenDst, FallthroughDst;
++  const MCInst *TakenMove = getDiamondMove(*Taken, TakenDst);
++  const MCInst *FallthroughMove = getDiamondMove(*Fallthrough, FallthroughDst);
++  if (!TakenMove || !FallthroughMove || TakenDst != FallthroughDst)
++    return false;
++
++  BinaryBasicBlock *Join = Taken->getSuccessor();
++  if (Join != Fallthrough->getSuccessor() || Join == &BB || Join == Taken ||
++      Join == Fallthrough || !Join->isValid() || Join->isLandingPad() ||
++      Join->getFragmentNum() != Fragment)
++    return false;
++
++  const MCSymbol *TrueLabel = nullptr, *FalseLabel = nullptr;
++  MCInst *CondBranch = nullptr, *UncondBranch = nullptr;
++  if (!BB.analyzeBranch(TrueLabel, FalseLabel, CondBranch, UncondBranch) ||
++      !CondBranch || TrueLabel != Taken->getLabel() ||
++      (UncondBranch && FalseLabel != Fallthrough->getLabel()) ||
++      MIB.isDynamicBranch(*CondBranch) ||
++      (UncondBranch && MIB.isDynamicBranch(*UncondBranch)))
++    return false;
++
++  if (Function.hasCFI()) {
++    const int32_t State = BB.getCFIStateAtExit();
++    if (Taken->getCFIState() != State || Fallthrough->getCFIState() != State ||
++        Join->getCFIState() != State)
++      return false;
++  }
++
++  uint64_t Count = 0;
++  uint64_t Mispredictions = 0;
++  for (const auto &Edge : BB.branch_info()) {
++    if (Edge.Count == 0 ||
++        Edge.Count >= BinaryBasicBlock::COUNT_NO_PROFILE - Count)
++      return false;
++    Count += Edge.Count;
++    // A fall-through trace can contribute to the denominator even when it
++    // has no observed misprediction count.
++    if (Edge.MispredictedCount != BinaryBasicBlock::COUNT_INFERRED) {
++      if (Edge.MispredictedCount > Edge.Count)
++        return false;
++      Mispredictions += Edge.MispredictedCount;
++    }
++  }
++
++  ++Local.StaticPossible;
++  Local.DynamicPossible += Count;
++  Local.PossibleMP += Mispredictions;
++  if (Count < opts::DiamondMinBranchCount || Mispredictions == 0 ||
++      100.0 * Mispredictions / Count < opts::DiamondMispredictionThreshold)
++    return false;
++
++  MCInst Cmov(*TakenMove);
++  if (!MIB.convertMoveToConditionalMove(Cmov, MIB.getCondCode(*CondBranch),
++                                        /*AllowStackMemOp=*/false,
++                                        /*AllowBasePtrStackMemOp=*/false))
++    return false;
++
++  // Erase from the end so the pointer to the conditional branch stays valid.
++  if (UncondBranch)
++    BB.eraseInstruction(BB.findInstruction(UncondBranch));
++  BB.eraseInstruction(BB.findInstruction(CondBranch));
++  BB.addInstruction(*FallthroughMove);
++  BB.addInstruction(Cmov);
++  BB.removeAllSuccessors();
++  BB.addSuccessor(Join, Count, BinaryBasicBlock::COUNT_INFERRED);
++  Taken->markValid(false);
++  Fallthrough->markValid(false);
++
++  ++Local.StaticPerformed;
++  Local.DynamicPerformed += Count;
++  Local.RemovedMP += Mispredictions;
++  return true;
++}
++
+ void CMOVConversion::runOnFunction(BinaryFunction &Function) {
+   BinaryContext &BC = Function.getBinaryContext();
+   bool Modified = false;
++  const bool TryDiamonds =
++      opts::ConvertDiamond && BC.HasRelocations && Function.hasValidProfile() &&
++      (Function.getProfileFlags() & BinaryFunction::PF_BRANCH) &&
++      !Function.hasInferredProfile() && !Function.hasEHRanges() &&
++      Function.getInternalRefDataRelocations().empty() &&
++      !Function.hasJumpTables() && !Function.hasUnknownControlFlow();
+   // Function-local stats
+   Stats Local;
++  Stats LocalDiamond;
+   // Traverse blocks in RPO, merging block with a converted cmov with its
+   // successor.
+   for (BinaryBasicBlock *BB : post_order(&Function)) {
+@@ -194,6 +329,11 @@ void CMOVConversion::runOnFunction(BinaryFunction &Function) {
+ 
+     assert(BB->isValid() && "traversal internal error");
+ 
++    if (TryDiamonds && tryConvertDiamond(*BB, LocalDiamond)) {
++      Modified = true;
++      continue;
++    }
++
+     // Check branch instruction
+     auto BranchInstrIter = BB->getLastNonPseudo();
+     if (BranchInstrIter == BB->rend() ||
+@@ -266,8 +406,13 @@ void CMOVConversion::runOnFunction(BinaryFunction &Function) {
+   if (opts::Verbosity > 1) {
+     BC.outs() << "BOLT-INFO: CMOVConversion: " << Function << ", ";
+     Local.dumpTo(BC.outs());
++    if (opts::ConvertDiamond && LocalDiamond.StaticPossible) {
++      BC.outs() << "BOLT-INFO: CMOVDiamond: " << Function << ", ";
++      LocalDiamond.dumpTo(BC.outs());
++    }
+   }
+   Global = Global + Local;
++  GlobalDiamond = GlobalDiamond + LocalDiamond;
+ }
+ 
+ Error CMOVConversion::runOnFunctions(BinaryContext &BC) {
+@@ -285,6 +430,10 @@ Error CMOVConversion::runOnFunctions(BinaryContext &BC) {
+ 
+   BC.outs() << "BOLT-INFO: CMOVConversion total: ";
+   Global.dumpTo(BC.outs());
++  if (opts::ConvertDiamond) {
++    BC.outs() << "BOLT-INFO: CMOVDiamond total: ";
++    GlobalDiamond.dumpTo(BC.outs());
++  }
+   return Error::success();
+ }
+ 
+diff --git a/bolt/test/X86/cmov-conversion-diamond.s b/bolt/test/X86/cmov-conversion-diamond.s
+new file mode 100644
+index 000000000..7919537dd
+--- /dev/null
++++ b/bolt/test/X86/cmov-conversion-diamond.s
+@@ -0,0 +1,114 @@
++# REQUIRES: system-linux
++
++# RUN: llvm-mc -filetype=obj -triple x86_64-unknown-linux %s -o %t.o
++# RUN: link_fdata %s %t.o %t.fdata
++# RUN: llvm-strip --strip-unneeded %t.o
++# RUN: %clang %cflags %t.o -no-pie -Wl,-q -nostdlib -o %t.exe
++# RUN: llvm-bolt %t.exe --data %t.fdata -o %t.base --lite=0 --verify-cfg --cmov-conversion
++# RUN: llvm-objdump -d --disassemble-symbols=HotDiamond %t.base | FileCheck %s --check-prefix=BRANCH
++# RUN: llvm-bolt %t.exe --data %t.fdata -o %t.diamond --lite=0 --verify-cfg --cmov-conversion --cmov-conversion-diamond | FileCheck %s --check-prefix=STATS
++# RUN: llvm-objdump -d --disassemble-symbols=HotDiamond %t.diamond | FileCheck %s --check-prefix=CMOV
++# RUN: llvm-objdump -d --disassemble-symbols=PredictableDiamond,SmallProfileDiamond,AliasDiamond,MemoryDiamond,DifferentDstDiamond,ExtraPredDiamond,NoProfileDiamond %t.diamond | FileCheck %s --check-prefix=SKIP
++
++# STATS: CMOVDiamond total: converted static 1/3
++# BRANCH: testl %edi, %edi
++# BRANCH-NEXT: {{.*}}jne
++# CMOV: testl %edi, %edi
++# CMOV-NEXT: {{.*}}movq %rdx, %rax
++# CMOV-NEXT: {{.*}}cmovneq %rsi, %rax
++# CMOV-NEXT: {{.*}}retq
++
++.text
++.globl _start
++.type _start, @function
++_start:
++  callq HotDiamond
++  xorl %edi, %edi
++  movl $60, %eax
++  syscall
++.size _start, .-_start
++
++.macro Diamond Name, TrueValue, TrueDst=%rax, ExtraPred=0
++.globl \Name
++.type \Name, @function
++\Name:
++.if \ExtraPred
++  testl %ecx, %ecx
++\Name\()_early_branch:
++  jne \Name\()_taken
++\Name\()_head:
++.endif
++  testl %edi, %edi
++\Name\()_branch:
++  jne \Name\()_taken
++\Name\()_fallthrough:
++  movq %rdx, %rax
++\Name\()_jump:
++  jmp \Name\()_join
++\Name\()_taken:
++  movq \TrueValue, \TrueDst
++\Name\()_join:
++  retq
++.size \Name, .-\Name
++.endm
++
++Diamond HotDiamond, %rsi
++# FDATA: 0 [unknown] 0 1 HotDiamond 0 0 10000
++# FDATA: 1 HotDiamond #HotDiamond_branch# 1 HotDiamond #HotDiamond_taken# 2400 5000
++# FDATA: 1 HotDiamond #HotDiamond_branch# 1 HotDiamond #HotDiamond_fallthrough# 0 5000
++# FDATA: 1 HotDiamond #HotDiamond_jump# 1 HotDiamond #HotDiamond_join# 0 5000
++
++Diamond PredictableDiamond, %rsi
++# FDATA: 0 [unknown] 0 1 PredictableDiamond 0 0 10000
++# FDATA: 1 PredictableDiamond #PredictableDiamond_branch# 1 PredictableDiamond #PredictableDiamond_taken# 1 5000
++# FDATA: 1 PredictableDiamond #PredictableDiamond_branch# 1 PredictableDiamond #PredictableDiamond_fallthrough# 0 5000
++# FDATA: 1 PredictableDiamond #PredictableDiamond_jump# 1 PredictableDiamond #PredictableDiamond_join# 0 5000
++# SKIP-LABEL: <PredictableDiamond>:
++# SKIP: jne
++
++Diamond SmallProfileDiamond, %rsi
++# FDATA: 0 [unknown] 0 1 SmallProfileDiamond 0 0 100
++# FDATA: 1 SmallProfileDiamond #SmallProfileDiamond_branch# 1 SmallProfileDiamond #SmallProfileDiamond_taken# 24 50
++# FDATA: 1 SmallProfileDiamond #SmallProfileDiamond_branch# 1 SmallProfileDiamond #SmallProfileDiamond_fallthrough# 0 50
++# FDATA: 1 SmallProfileDiamond #SmallProfileDiamond_jump# 1 SmallProfileDiamond #SmallProfileDiamond_join# 0 50
++# SKIP-LABEL: <SmallProfileDiamond>:
++# SKIP: jne
++
++Diamond AliasDiamond, %rax
++# FDATA: 0 [unknown] 0 1 AliasDiamond 0 0 10000
++# FDATA: 1 AliasDiamond #AliasDiamond_branch# 1 AliasDiamond #AliasDiamond_taken# 2400 5000
++# FDATA: 1 AliasDiamond #AliasDiamond_branch# 1 AliasDiamond #AliasDiamond_fallthrough# 0 5000
++# FDATA: 1 AliasDiamond #AliasDiamond_jump# 1 AliasDiamond #AliasDiamond_join# 0 5000
++# SKIP-LABEL: <AliasDiamond>:
++# SKIP: jne
++
++Diamond MemoryDiamond, (%rsi)
++# FDATA: 0 [unknown] 0 1 MemoryDiamond 0 0 10000
++# FDATA: 1 MemoryDiamond #MemoryDiamond_branch# 1 MemoryDiamond #MemoryDiamond_taken# 2400 5000
++# FDATA: 1 MemoryDiamond #MemoryDiamond_branch# 1 MemoryDiamond #MemoryDiamond_fallthrough# 0 5000
++# FDATA: 1 MemoryDiamond #MemoryDiamond_jump# 1 MemoryDiamond #MemoryDiamond_join# 0 5000
++# SKIP-LABEL: <MemoryDiamond>:
++# SKIP: jne
++
++Diamond DifferentDstDiamond, %rsi, %rcx
++# FDATA: 0 [unknown] 0 1 DifferentDstDiamond 0 0 10000
++# FDATA: 1 DifferentDstDiamond #DifferentDstDiamond_branch# 1 DifferentDstDiamond #DifferentDstDiamond_taken# 2400 5000
++# FDATA: 1 DifferentDstDiamond #DifferentDstDiamond_branch# 1 DifferentDstDiamond #DifferentDstDiamond_fallthrough# 0 5000
++# FDATA: 1 DifferentDstDiamond #DifferentDstDiamond_jump# 1 DifferentDstDiamond #DifferentDstDiamond_join# 0 5000
++# SKIP-LABEL: <DifferentDstDiamond>:
++# SKIP: jne
++
++Diamond ExtraPredDiamond, %rsi, %rax, 1
++# FDATA: 0 [unknown] 0 1 ExtraPredDiamond 0 0 10001
++# FDATA: 1 ExtraPredDiamond #ExtraPredDiamond_early_branch# 1 ExtraPredDiamond #ExtraPredDiamond_taken# 0 1
++# FDATA: 1 ExtraPredDiamond #ExtraPredDiamond_early_branch# 1 ExtraPredDiamond #ExtraPredDiamond_head# 0 10000
++# FDATA: 1 ExtraPredDiamond #ExtraPredDiamond_branch# 1 ExtraPredDiamond #ExtraPredDiamond_taken# 2400 5000
++# FDATA: 1 ExtraPredDiamond #ExtraPredDiamond_branch# 1 ExtraPredDiamond #ExtraPredDiamond_fallthrough# 0 5000
++# FDATA: 1 ExtraPredDiamond #ExtraPredDiamond_jump# 1 ExtraPredDiamond #ExtraPredDiamond_join# 0 5000
++# SKIP-LABEL: <ExtraPredDiamond>:
++# SKIP: jne
++# SKIP: jne
++
++Diamond NoProfileDiamond, %rsi
++# SKIP-LABEL: <NoProfileDiamond>:
++# SKIP: jne

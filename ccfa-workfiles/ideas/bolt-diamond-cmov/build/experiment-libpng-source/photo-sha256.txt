@@ -1,0 +1,4 @@
+b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89  /home/sza/anaconda3/lib/python3.13/site-packages/skimage/data/grass.png
+b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a  /home/sza/anaconda3/lib/python3.13/site-packages/skimage/data/camera.png
+7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf  /home/sza/anaconda3/lib/python3.13/site-packages/skimage/data/brick.png
+f8d773fc9cfa6f4d8e5942dc34d0a0788fcaed2a4fefbbed0aef5398d7ef4cba  /home/sza/anaconda3/lib/python3.13/site-packages/skimage/data/coins.png

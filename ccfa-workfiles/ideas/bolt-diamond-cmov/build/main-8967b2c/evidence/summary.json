@@ -1,0 +1,273 @@
+{
+  "bolt": "/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/bin/llvm-bolt",
+  "bolt_sha256": "d9dc9abcc7a257e84c35c217f8b74636229f47fb8a11fb91fbceca56a131992e",
+  "version": "LLVM (http://llvm.org/):\n  LLVM version 24.0.0git\n  Optimized build with assertions.\nBOLT revision 8967b2cf0f306f1cbcc6fe22223fd40447972fc3\n\n  Registered Targets:\n    x86    - 32-bit X86: Pentium-Pro and above\n    x86-64 - 64-bit X86: EM64T and AMD64",
+  "patch_sha256": "5a4cea7605a49f0b2ed349e554cd722887415282f1b6b4baf3da8b41e1168349",
+  "conditions": {
+    "functions": 160,
+    "cases_per_binary": 10240,
+    "flags_at_join": [
+      "CF",
+      "PF",
+      "AF",
+      "ZF",
+      "SF",
+      "OF"
+    ],
+    "original": {
+      "output_sha256": "d1cc482af4d66e2d3a2d8ff43e6656e5981599092314deaf926234a1693b3884"
+    },
+    "off": {
+      "converted_functions": 0,
+      "bolt_sha256": "d9dc9abcc7a257e84c35c217f8b74636229f47fb8a11fb91fbceca56a131992e",
+      "output_sha256": "d1cc482af4d66e2d3a2d8ff43e6656e5981599092314deaf926234a1693b3884"
+    },
+    "v2": {
+      "converted_functions": 160,
+      "bolt_sha256": "d9dc9abcc7a257e84c35c217f8b74636229f47fb8a11fb91fbceca56a131992e",
+      "output_sha256": "d1cc482af4d66e2d3a2d8ff43e6656e5981599092314deaf926234a1693b3884"
+    }
+  },
+  "select": {
+    "scalar-shuffled": {
+      "elf_sha256": {
+        "original": "b9e3b76444ef5b0d37456505a16eac0eb06ae77d711f0c474e195c456060a5b6",
+        "off": "d8faa883a99e61697b84432c6f32f94a6860d9d3d934229ed6f7039187a663c2",
+        "on": "e5ea56e621a8e729c20340682f451a6f40677a9b60aece1d0ce724bf1b4a84ac"
+      },
+      "fdata_sha256": "c15e15b354bee1a8fb5fc90c5c8ceb8455d2fc9c2ed050cf9b4ff11b0c3e3595",
+      "diamonds": {
+        "converted": 1,
+        "candidates": 1
+      },
+      "cmov_in_symbol": {
+        "off": 0,
+        "on": 1
+      },
+      "checksums": {
+        "runs-271828183": {
+          "original": "1126545815991566",
+          "off": "1126545815991566",
+          "on": "1126545815991566"
+        },
+        "runs-271828184": {
+          "original": "1125994270138128",
+          "off": "1125994270138128",
+          "on": "1125994270138128"
+        },
+        "shuffled-271828183": {
+          "original": "1126777220456624",
+          "off": "1126777220456624",
+          "on": "1126777220456624"
+        },
+        "shuffled-271828184": {
+          "original": "1127511919849202",
+          "off": "1127511919849202",
+          "on": "1127511919849202"
+        }
+      }
+    },
+    "scalar-runs": {
+      "elf_sha256": {
+        "original": "b9e3b76444ef5b0d37456505a16eac0eb06ae77d711f0c474e195c456060a5b6",
+        "off": "d8faa883a99e61697b84432c6f32f94a6860d9d3d934229ed6f7039187a663c2",
+        "on": "d8faa883a99e61697b84432c6f32f94a6860d9d3d934229ed6f7039187a663c2"
+      },
+      "fdata_sha256": "d4bfe4cd65163968b4bdbb7131b70c5539774207e08aa82cf9cce6bee75004da",
+      "diamonds": {
+        "converted": 0,
+        "candidates": 1
+      },
+      "cmov_in_symbol": {
+        "off": 0,
+        "on": 0
+      },
+      "checksums": {
+        "runs-271828183": {
+          "original": "1126545815991566",
+          "off": "1126545815991566",
+          "on": "1126545815991566"
+        },
+        "runs-271828184": {
+          "original": "1125994270138128",
+          "off": "1125994270138128",
+          "on": "1125994270138128"
+        },
+        "shuffled-271828183": {
+          "original": "1126777220456624",
+          "off": "1126777220456624",
+          "on": "1126777220456624"
+        },
+        "shuffled-271828184": {
+          "original": "1127511919849202",
+          "off": "1127511919849202",
+          "on": "1127511919849202"
+        }
+      }
+    },
+    "projection-shuffled": {
+      "elf_sha256": {
+        "original": "b9e3b76444ef5b0d37456505a16eac0eb06ae77d711f0c474e195c456060a5b6",
+        "off": "5043c0b9c8d82325440cd5941c5e50c5ea99dfdeec6e80562b5ce3d7fcfa43df",
+        "on": "1fc40bdfab0762e51a512ad27af6a85eb4e941b345246c83fca6322ac124f212"
+      },
+      "fdata_sha256": "cccaec2e9399c43b010dae839ddbf3f4b669f98f4dbaf1f20074c03ea6e3f18a",
+      "diamonds": {
+        "converted": 1,
+        "candidates": 1
+      },
+      "cmov_in_symbol": {
+        "off": 0,
+        "on": 1
+      },
+      "checksums": {
+        "runs-271828183": {
+          "original": "563272907995783",
+          "off": "563272907995783",
+          "on": "563272907995783"
+        },
+        "runs-271828184": {
+          "original": "562997135069064",
+          "off": "562997135069064",
+          "on": "562997135069064"
+        },
+        "shuffled-271828183": {
+          "original": "563388610228312",
+          "off": "563388610228312",
+          "on": "563388610228312"
+        },
+        "shuffled-271828184": {
+          "original": "563755959924601",
+          "off": "563755959924601",
+          "on": "563755959924601"
+        }
+      }
+    },
+    "projection-runs": {
+      "elf_sha256": {
+        "original": "b9e3b76444ef5b0d37456505a16eac0eb06ae77d711f0c474e195c456060a5b6",
+        "off": "e5f50b8105fdefd06dcac55cc8310c05c9bfc84b5dddc4cfdad53440cde3302f",
+        "on": "e5f50b8105fdefd06dcac55cc8310c05c9bfc84b5dddc4cfdad53440cde3302f"
+      },
+      "fdata_sha256": "f926c5b430eea2d51e7e3d81d9bc4c1b8753b3e93f9f72a33a6734e186492026",
+      "diamonds": {
+        "converted": 0,
+        "candidates": 1
+      },
+      "cmov_in_symbol": {
+        "off": 0,
+        "on": 0
+      },
+      "checksums": {
+        "runs-271828183": {
+          "original": "563272907995783",
+          "off": "563272907995783",
+          "on": "563272907995783"
+        },
+        "runs-271828184": {
+          "original": "562997135069064",
+          "off": "562997135069064",
+          "on": "562997135069064"
+        },
+        "shuffled-271828183": {
+          "original": "563388610228312",
+          "off": "563388610228312",
+          "on": "563388610228312"
+        },
+        "shuffled-271828184": {
+          "original": "563755959924601",
+          "off": "563755959924601",
+          "on": "563755959924601"
+        }
+      }
+    }
+  },
+  "cxxfilt": {
+    "elf_sha256": {
+      "original": "a3284ce88ab6d4883c3eda378a644cef721c6038af99caff2d7b32ed2034938b",
+      "off": "b18f5e0d1308f29b3b793f11fb2eecadc794aad72e8ea6676e94730fedee25d7",
+      "on": "b18f5e0d1308f29b3b793f11fb2eecadc794aad72e8ea6676e94730fedee25d7"
+    },
+    "fdata_sha256": "99d172fbfd64075db1a3a36ec05cac3e0d328558ef2276d69c2460f6a82381b8",
+    "diamonds": {
+      "converted": 0,
+      "candidates": 0
+    },
+    "cmov_in_symbol": {},
+    "test": {
+      "lines": 20000,
+      "sha256": "f11b3d6e74afbe662f6c10de4b6482ba3f26020b8002352bf545f84971071da8"
+    },
+    "stdout_sha256": {
+      "original": "ed38dce83081abc31ae92601cc57bf1e4ad17ac3023f16ae4b818683e0135a0f",
+      "off": "ed38dce83081abc31ae92601cc57bf1e4ad17ac3023f16ae4b818683e0135a0f",
+      "on": "ed38dce83081abc31ae92601cc57bf1e4ad17ac3023f16ae4b818683e0135a0f"
+    }
+  },
+  "pngtest": {
+    "elf_sha256": {
+      "original": "8358e053d1d43c94c475a048bd5c9c856e38d906b2526a68865c66fe5b0c79e5",
+      "off": "9b018da58bdbb3bf3faf971207658f6d48eccafc888fa4dd14eeedefb3c9c65d",
+      "on": "9b018da58bdbb3bf3faf971207658f6d48eccafc888fa4dd14eeedefb3c9c65d"
+    },
+    "fdata_sha256": "ea603c41e153a1d9556ef5923f598e18ca8a729153ad2cb20dacc8a7e774e103",
+    "diamonds": {
+      "converted": 0,
+      "candidates": 0
+    },
+    "cmov_in_symbol": {},
+    "held_out": {
+      "linpack-pc": {
+        "input_sha256": "8cc34bdb5fb6f8c7251b62749af591fd02a446ad7aac76de40ede6c641dfd155",
+        "output_sha256": {
+          "original": "35340c1b3152a308eeeb51b8a6f48e52438439a1bcd8e890b539144f4274a81a",
+          "off": "35340c1b3152a308eeeb51b8a6f48e52438439a1bcd8e890b539144f4274a81a",
+          "on": "35340c1b3152a308eeeb51b8a6f48e52438439a1bcd8e890b539144f4274a81a"
+        }
+      },
+      "vplan-early-exit": {
+        "input_sha256": "cdcb42a4e91296125c3b696a4070cb02725504373c15e1f92ced3ff9976584f1",
+        "output_sha256": {
+          "original": "cdcb42a4e91296125c3b696a4070cb02725504373c15e1f92ced3ff9976584f1",
+          "off": "cdcb42a4e91296125c3b696a4070cb02725504373c15e1f92ced3ff9976584f1",
+          "on": "cdcb42a4e91296125c3b696a4070cb02725504373c15e1f92ced3ff9976584f1"
+        }
+      }
+    }
+  },
+  "libpng_Og": {
+    "elf_sha256": {
+      "original": "4864f80affd9216d6f2dfee06d9ef9fc513aa77eb488e4147cc57afb6effd1a2",
+      "off": "462048827ccf7a716ce94707772d54c00ab824b5e74fd85673b062e395325230",
+      "on": "96a900659839385e538e8e6a5875b0104e328bb1f47d9b9a86467b3327679cd6"
+    },
+    "fdata_sha256": "79159e9017ece0e9cc31ba34f3e256409bfa8bfc6484e25b1581cf79dbf6e6fa",
+    "diamonds": {
+      "converted": 1,
+      "candidates": 1
+    },
+    "cmov_in_symbol": {
+      "off": 4,
+      "on": 5
+    },
+    "converted_function": "BOLT-INFO: CMOVDiamond: png_setup_paeth_row/1(*2), converted static 1/1 (100.00%) hammock(s) into CMOV sequences, with dynamic execution count 2579/2579 (100.00%), saving 611/611 (100.00%) mispredictions",
+    "held_out": {
+      "brick": {
+        "input_sha256": "7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf",
+        "output_sha256": {
+          "original": "3470a7d8f543e10e02437fa01b8caa085415476ac11b4306d907190e12415c65",
+          "off": "3470a7d8f543e10e02437fa01b8caa085415476ac11b4306d907190e12415c65",
+          "on": "3470a7d8f543e10e02437fa01b8caa085415476ac11b4306d907190e12415c65"
+        }
+      },
+      "coins": {
+        "input_sha256": "f8d773fc9cfa6f4d8e5942dc34d0a0788fcaed2a4fefbbed0aef5398d7ef4cba",
+        "output_sha256": {
+          "original": "6c60706e39ab9c6af00306d0c5ca9ad0b6a264bc1bfe6622ff87c599de2d3dcc",
+          "off": "6c60706e39ab9c6af00306d0c5ca9ad0b6a264bc1bfe6622ff87c599de2d3dcc",
+          "on": "6c60706e39ab9c6af00306d0c5ca9ad0b6a264bc1bfe6622ff87c599de2d3dcc"
+        }
+      }
+    }
+  }
+}

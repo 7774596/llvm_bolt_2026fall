@@ -1,0 +1,22 @@
+# Preserve local builds and delivery archives without adding generated files.
+# Git tracks the evidence selected from the submission manifest explicitly.
+/build/*
+!/build/llvm-x86/
+/build/llvm-x86/*
+!/build/llvm-x86/build.log
+!/build/llvm-x86/cmov-lit.log
+!/build/llvm-x86/configure.log
+!/build/llvm-x86/diamond-build-retry.log
+!/build/llvm-x86/diamond-build.log
+!/build/llvm-x86/diamond-dwarf4-lit.log
+!/build/llvm-x86/diamond-final-build.log
+!/build/llvm-x86/diamond-final-lit.log
+!/build/llvm-x86/diamond-lit.log
+!/build/llvm-x86/diamond-v2-build.log
+!/build/llvm-x86/diamond-v2-lit.log
+!/build/llvm-x86/diamond-x86-lit.log
+!/build/llvm-x86/perf2bolt-smoke.log
+!/build/llvm-x86/relocation-cmov-lit.log
+!/build/llvm-x86/relocation-configure.log
+!/build/llvm-x86/rewrite-smoke.log
+!/build/llvm-x86/test-deps.log

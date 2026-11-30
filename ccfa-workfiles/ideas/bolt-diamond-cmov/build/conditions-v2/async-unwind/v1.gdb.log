@@ -1,0 +1,6 @@
+Breakpoint 1 at 0x600019
+
+Breakpoint 1, 0x0000000000600019 in CfaReg ()
+CFA_MATCH=0
+#0  0x0000000000600019 in CfaReg ()
+Backtrace stopped: Cannot access memory at address 0xfffffffffffffff8

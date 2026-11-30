@@ -1,0 +1,2 @@
+[ perf record: Woken up 70 times to write data ]
+[ perf record: Captured and wrote 17.368 MB /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/experiment-cxxfilt/train.perf.data (21280 samples) ]

@@ -1,0 +1,10 @@
+              DW_AT_name	("/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/rt-lit/test/X86/Output/dwarf64-split-dwarf.test.tmp/main.c")
+0x00000026:   DW_TAG_variable
+                DW_AT_name	("global")
+0x00000031:   DW_TAG_base_type
+                DW_AT_name	("int")
+0x00000035:   DW_TAG_subprogram
+                DW_AT_name	("helper")
+                  DW_AT_name	("x")
+0x00000050:   DW_TAG_subprogram
+                DW_AT_name	("main")

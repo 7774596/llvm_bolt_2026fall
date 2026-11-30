@@ -1,0 +1,32 @@
+ninja: Entering directory `/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/experiment-libpng-source/O2/obj'
+[1/31] Generating pngprefix.h
+[2/31] Generating pnglibconf.c
+[3/31] Generating scripts/pnglibconf.c
+[4/31] Generating scripts/symbols.out
+[5/31] Generating scripts/symbols.chk
+[6/31] Generating pnglibconf.out
+[7/31] Generating pnglibconf.h
+[8/31] Generating scripts/prefix.out
+[9/31] Generating scripts/sym.out
+[10/31] Generating scripts/vers.out
+[11/31] Generating libpng.sym
+[12/31] Generating libpng.vers
+[13/31] Generating scripts/intprefix.out
+[14/31] Building C object CMakeFiles/png_static.dir/pngmem.c.o
+[15/31] Building C object CMakeFiles/png_static.dir/pngerror.c.o
+[16/31] Building C object CMakeFiles/png_static.dir/pngget.c.o
+[17/31] Building C object CMakeFiles/png_static.dir/pngpread.c.o
+[18/31] Building C object CMakeFiles/png_static.dir/pngrio.c.o
+[19/31] Building C object CMakeFiles/png_static.dir/png.c.o
+[20/31] Building C object CMakeFiles/png_static.dir/pngread.c.o
+[21/31] Building C object CMakeFiles/png_static.dir/pngtrans.c.o
+[22/31] Building C object CMakeFiles/png_static.dir/pngset.c.o
+[23/31] Building C object CMakeFiles/png_static.dir/pngwio.c.o
+[24/31] Building C object CMakeFiles/png_static.dir/pngrutil.c.o
+[25/31] Building C object CMakeFiles/png_static.dir/pngwtran.c.o
+[26/31] Building C object CMakeFiles/png_static.dir/intel/intel_init.c.o
+[27/31] Building C object CMakeFiles/png_static.dir/pngrtran.c.o
+[28/31] Building C object CMakeFiles/png_static.dir/pngwrite.c.o
+[29/31] Building C object CMakeFiles/png_static.dir/pngwutil.c.o
+[30/31] Building C object CMakeFiles/png_static.dir/intel/filter_sse2_intrinsics.c.o
+[31/31] Linking C static library libpng16.a

@@ -1,0 +1,13 @@
+{
+  "source": "perf cycles:u LBR any,u",
+  "cpu": 8,
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8558",
+  "kernel": "6.8.0-65-generic",
+  "seed": 314159265,
+  "rounds": 1024,
+  "period": 4099,
+  "level": "Og",
+  "pattern": "runs",
+  "elf_sha256": "764bc94b35ebbb2bb9d1de6a293027444445377729a41f30f7e37658e63b6f0d",
+  "profile_sha256": "3d10afe77adfc5f2d5a0562101101ff30c63891d06015f96717974628daa3143"
+}

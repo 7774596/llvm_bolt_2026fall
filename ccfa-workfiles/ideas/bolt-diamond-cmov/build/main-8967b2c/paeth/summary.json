@@ -1,0 +1,86 @@
+{
+  "cpu": 8,
+  "pairs": 48,
+  "repetitions": 4,
+  "photos": {
+    "coins.png": "f8d773fc9cfa6f4d8e5942dc34d0a0788fcaed2a4fefbbed0aef5398d7ef4cba",
+    "brick.png": "7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf"
+  },
+  "bolt_sha256": "d9dc9abcc7a257e84c35c217f8b74636229f47fb8a11fb91fbceca56a131992e",
+  "bolt_version": "LLVM (http://llvm.org/):\n  LLVM version 24.0.0git\n  Optimized build with assertions.\nBOLT revision 8967b2cf0f306f1cbcc6fe22223fd40447972fc3\n\n  Registered Targets:\n    x86    - 32-bit X86: Pentium-Pro and above\n    x86-64 - 64-bit X86: EM64T and AMD64\n",
+  "workloads": {
+    "Og": {
+      "elf_sha256": {
+        "original": "4864f80affd9216d6f2dfee06d9ef9fc513aa77eb488e4147cc57afb6effd1a2",
+        "off": "462048827ccf7a716ce94707772d54c00ab824b5e74fd85673b062e395325230",
+        "on": "96a900659839385e538e8e6a5875b0104e328bb1f47d9b9a86467b3327679cd6"
+      },
+      "profile_sha256": "79159e9017ece0e9cc31ba34f3e256409bfa8bfc6484e25b1581cf79dbf6e6fa",
+      "output_sha256": {
+        "coins.png": "6c60706e39ab9c6af00306d0c5ca9ad0b6a264bc1bfe6622ff87c599de2d3dcc",
+        "brick.png": "3470a7d8f543e10e02437fa01b8caa085415476ac11b4306d907190e12415c65"
+      },
+      "converted": 1,
+      "metrics": {
+        "duration_time": {
+          "base_median": 212900047.0,
+          "diamond_median": 211726532.5,
+          "paired_change_pct": -0.2513524152648827,
+          "ci95_change_pct": [
+            -0.5713763184331699,
+            0.09156546955630951
+          ]
+        },
+        "cycles:u": {
+          "base_median": 617137432.0,
+          "diamond_median": 615224776.5,
+          "paired_change_pct": -0.3166717245470796,
+          "ci95_change_pct": [
+            -0.32957448061772254,
+            -0.3021625032389119
+          ]
+        },
+        "instructions:u": {
+          "base_median": 901234850.5,
+          "diamond_median": 901349299.0,
+          "paired_change_pct": 0.012698576290537389,
+          "ci95_change_pct": [
+            0.01269835549295717,
+            0.01269868727051815
+          ]
+        },
+        "branches:u": {
+          "base_median": 187821077.0,
+          "diamond_median": 187180892.5,
+          "paired_change_pct": -0.3408477998032122,
+          "ci95_change_pct": [
+            -0.34084885648005825,
+            -0.3408472682889685
+          ]
+        },
+        "branch-misses:u": {
+          "base_median": 8090547.5,
+          "diamond_median": 7980475.5,
+          "paired_change_pct": -1.3862751889881286,
+          "ci95_change_pct": [
+            -1.4322544350110378,
+            -1.3270938971756574
+          ]
+        }
+      }
+    },
+    "O2": {
+      "elf_sha256": {
+        "original": "c5e01a8eae3140fbe7d968c57199fa9bb75aef9ac53f309385960d65fa8f2a18",
+        "off": "d4ae0be6b5e0a2b6fb5bcc75d9a3b3e71376f992681121ade4d9b8b960758c85",
+        "on": "d4ae0be6b5e0a2b6fb5bcc75d9a3b3e71376f992681121ade4d9b8b960758c85"
+      },
+      "profile_sha256": "3b01b8576729815ab1bfc34a54fd5da290bec3145fe401a534a6cce2265c097e",
+      "output_sha256": {
+        "coins.png": "6c60706e39ab9c6af00306d0c5ca9ad0b6a264bc1bfe6622ff87c599de2d3dcc",
+        "brick.png": "3470a7d8f543e10e02437fa01b8caa085415476ac11b4306d907190e12415c65"
+      },
+      "converted": 0
+    }
+  }
+}

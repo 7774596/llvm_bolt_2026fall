@@ -1,0 +1,16 @@
+{
+    "Digest": "sha256:e56037e9a1fce307d308a090d8e0371a7bf270ce7a14dfaa03d01497d781157f",
+    "RepoTags": [],
+    "Created": "1970-01-01T00:00:00Z",
+    "DockerVersion": "",
+    "Labels": null,
+    "Architecture": "amd64",
+    "Os": "linux",
+    "Layers": [
+        "sha256:1e090c60a39031f0251839e52b270ab075a097078f3b06a258aac4a70ff4a62d"
+    ],
+    "Env": [
+        "PATH=/usr/bin:/bin",
+        "LC_ALL=C"
+    ]
+}

@@ -1,0 +1,10 @@
+llvm-lit: /data/sza/llvm-bolt/llvm/utils/lit/lit/llvm/config.py:569: note: using clang: /usr/bin/clang
+llvm-lit: /data/sza/llvm-bolt/llvm/utils/lit/lit/llvm/config.py:569: note: using ld.lld: /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/bin/ld.lld
+-- Testing: 1 of 677 tests, 1 workers --
+PASS: BOLT :: X86/cmov-conversion.s (1 of 1)
+
+Testing Time: 0.28s
+
+Total Discovered Tests: 640
+  Excluded: 639 (99.84%)
+  Passed  :   1 (0.16%)

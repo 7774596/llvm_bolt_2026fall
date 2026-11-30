@@ -1,0 +1,11 @@
+Host build and source
+
+source-commit.txt records the official GitHub codeload URL, its Git archive commit and SHA-256. patched-source.log identifies the patch and the transformed sources.
+build-main.sh uses isolated CMake 3.31.6 and official Ubuntu Jammy Clang 20.1.8. The host linker used to produce the tools is LLD 23.1.6. LLVM and BOLT were built with assertions and -O1. The targeted suite uses main's own lit, FileCheck, ld.lld, llvm-mc, llvm-strip, llvm-nm, llvm-objdump, llvm-bolt and the external Clang 20.1.8.
+test-main.sh replays the three targeted tests.
+
+Full X86 suite
+
+test-main-x86.sh replays the suite on CPU 60-63. The two runtime archives in runtime/lib were built from src/bolt/runtime with the same CMake and Clang 20, -G Ninja, -DBOLT_BUILT_STANDALONE=ON and -DCMAKE_BUILD_TYPE=Release. The separate rt-clang23/test/lit.site.cfg.py points to these archives and selects the external test driver Clang 23.1.6. Its four signed repository packages and content hashes are listed in clang23/source.txt. BOLT was not relinked. Tool identity was rechecked after lit.
+final-x86-lit.log records 386 pass, 2 unsupported and 1 expected failure out of 389 selected X86 tests.
+The stock input used by dwarf64-split-dwarf.test has different DWARF DIE ordering with Clang 20, visible in dwarf64-order-rt-lit.log and dwarf64-order-rt-clang23.log.

@@ -1,0 +1,5 @@
+ninja: Entering directory `/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/runtime'
+[1/4] Building CXX object CMakeFiles/bolt_rt_hugify.dir/hugify.cpp.o
+[2/4] Linking CXX static library lib/libbolt_rt_hugify.a
+[3/4] Building CXX object CMakeFiles/bolt_rt_instr.dir/instr.cpp.o
+[4/4] Linking CXX static library lib/libbolt_rt_instr.a

@@ -1,0 +1,2283 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: 5b10d2d74929eae78912771222c9855af97496f4
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: marking .init_array as GNU_RELRO
+BOLT-INFO: marking .fini_array as GNU_RELRO
+BOLT-INFO: marking .dynamic as GNU_RELRO
+BOLT-INFO: marking .got as GNU_RELRO
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: setting size of function _init(*2) to 27 (was 0)
+BOLT-INFO: setting size of function __BOLT_PSEUDO_.plt to 16 (was 0)
+BOLT-INFO: setting size of function __stack_chk_fail@PLT to 16 (was 0)
+BOLT-INFO: setting size of function fflush@PLT to 16 (was 0)
+BOLT-INFO: setting size of function fwrite@PLT to 16 (was 0)
+BOLT-INFO: setting size of function deregister_tm_clones/1(*2) to 48 (was 0)
+BOLT-INFO: setting size of function register_tm_clones/1(*2) to 64 (was 0)
+BOLT-INFO: setting size of function __do_global_dtors_aux/1(*2) to 48 (was 0)
+BOLT-INFO: setting size of function frame_dummy/1(*2) to 6 (was 0)
+BOLT-INFO: setting size of function _fini(*2) to 13 (was 0)
+BOLT-INFO: pre-processing profile using branch profile reader
+BOLT-INFO: rejected potential indirect tail call in function register_tm_clones/1(*2) in basic block .LFT108.
+BOLT-WARNING: failed to post-process indirect branches for register_tm_clones/1(*2)
+BOLT-INFO: rejected potential indirect tail call in function deregister_tm_clones/1(*2) in basic block .LFT50.
+BOLT-WARNING: failed to post-process indirect branches for deregister_tm_clones/1(*2)
+BOLT-INFO: Starting pass: estimate-edge-counts
+BOLT-INFO: Finished pass: estimate-edge-counts
+BOLT-INFO: Starting pass: set dyno-stats before optimizations
+BOLT-INFO: Finished pass: set dyno-stats before optimizations
+BOLT-INFO: Starting pass: print-stats
+BOLT-INFO: 160 out of 170 functions in the binary (94.1%) have non-empty execution profile
+BOLT-INFO: profile for 1 objects was ignored
+BOLT-INFO: top called functions are:
+  case_64_taken_self_le : 10000
+  case_64_taken_self_ne : 10000
+  case_64_taken_self_be : 10000
+  case_64_taken_self_a : 10000
+  case_64_taken_self_s : 10000
+  case_64_taken_self_ns : 10000
+  case_64_taken_self_p : 10000
+  case_64_taken_self_np : 10000
+  case_64_taken_self_l : 10000
+  case_64_taken_self_ge : 10000
+  case_64_taken_self_e : 10000
+  case_64_taken_self_g : 10000
+  case_64_fall_self_o : 10000
+  case_64_fall_self_no : 10000
+  case_64_fall_self_b : 10000
+  case_64_fall_self_ae : 10000
+  case_64_fall_self_e : 10000
+  case_64_fall_self_ne : 10000
+  case_64_fall_self_be : 10000
+  case_64_fall_self_a : 10000
+  case_64_distinct_p : 10000
+  case_64_distinct_no : 10000
+  case_64_distinct_b : 10000
+  case_64_distinct_ae : 10000
+  case_64_distinct_e : 10000
+  case_64_distinct_ne : 10000
+  case_64_distinct_be : 10000
+  case_64_distinct_a : 10000
+  case_64_distinct_s : 10000
+  case_64_distinct_ns : 10000
+  case_64_fall_self_s : 10000
+  case_64_distinct_np : 10000
+  case_64_distinct_l : 10000
+  case_64_distinct_ge : 10000
+  case_64_distinct_le : 10000
+  case_64_distinct_g : 10000
+  case_64_taken_self_o : 10000
+  case_64_taken_self_no : 10000
+  case_64_taken_self_b : 10000
+  case_64_taken_self_ae : 10000
+  case_64_both_self_be : 10000
+  case_64_same_ge : 10000
+  case_64_same_le : 10000
+  case_64_same_g : 10000
+  case_64_both_self_o : 10000
+  case_64_both_self_no : 10000
+  case_64_both_self_b : 10000
+  case_64_both_self_ae : 10000
+  case_64_both_self_e : 10000
+  case_64_both_self_ne : 10000
+  case_64_same_l : 10000
+  case_64_both_self_a : 10000
+  case_64_both_self_s : 10000
+  case_64_both_self_ns : 10000
+  case_64_both_self_p : 10000
+  case_64_both_self_np : 10000
+  case_64_both_self_l : 10000
+  case_64_both_self_ge : 10000
+  case_64_both_self_le : 10000
+  case_64_both_self_g : 10000
+  case_64_same_b : 10000
+  case_64_fall_self_ns : 10000
+  case_64_fall_self_p : 10000
+  case_64_fall_self_np : 10000
+  case_64_fall_self_l : 10000
+  case_64_fall_self_ge : 10000
+  case_64_fall_self_le : 10000
+  case_64_fall_self_g : 10000
+  case_64_same_o : 10000
+  case_64_same_no : 10000
+  case_64_distinct_o : 10000
+  case_64_same_ae : 10000
+  case_64_same_e : 10000
+  case_64_same_ne : 10000
+  case_64_same_be : 10000
+  case_64_same_a : 10000
+  case_64_same_s : 10000
+  case_64_same_ns : 10000
+  case_64_same_p : 10000
+  case_64_same_np : 10000
+  case_32_taken_self_le : 10000
+  case_32_taken_self_ne : 10000
+  case_32_taken_self_be : 10000
+  case_32_taken_self_a : 10000
+  case_32_taken_self_s : 10000
+  case_32_taken_self_ns : 10000
+  case_32_taken_self_p : 10000
+  case_32_taken_self_np : 10000
+  case_32_taken_self_l : 10000
+  case_32_taken_self_ge : 10000
+  case_32_taken_self_e : 10000
+  case_32_taken_self_g : 10000
+  case_32_fall_self_o : 10000
+  case_32_fall_self_no : 10000
+  case_32_fall_self_b : 10000
+  case_32_fall_self_ae : 10000
+  case_32_fall_self_e : 10000
+  case_32_fall_self_ne : 10000
+  case_32_fall_self_be : 10000
+  case_32_fall_self_a : 10000
+BOLT-INFO: Finished pass: print-stats
+BOLT-INFO: Starting pass: profile-quality-stats
+BOLT-INFO: profile quality metrics for the hottest 160 functions (reporting top 5% values): function CFG discontinuity 0.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 160
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 160
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 160
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+call graph flow conservation gap 0.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 160
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial CFG gap observed in function case_64_taken_self_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_32_taken_self_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+CFG flow conservation gap 48.04% (weighted) 100.00% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 160
+  MAX        : 48.04%
+  TOP 1%     : 48.04%
+  TOP 5%     : 48.04%
+  TOP 10%    : 48.04%
+  TOP 20%    : 48.04%
+  TOP 50%    : 48.04%
+  TOP 80%    : 48.04%
+  MIN        : 48.04%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 160
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 100.00%
+  TOP 80%    : 100.00%
+  MIN        : 100.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 160
+  MAX        : 5000
+  TOP 1%     : 5000
+  TOP 5%     : 5000
+  TOP 10%    : 5000
+  TOP 20%    : 5000
+  TOP 50%    : 5000
+  TOP 80%    : 5000
+  MIN        : 5000
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 160
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 160
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Detailed stats for 5 buckets, each with  32 functions:
+----------------
+|   Bucket 1:  |
+----------------
+execution counts of the 32 functions in the bucket: 10000-10000
+function CFG discontinuity 0.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 32
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 32
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+call graph flow conservation gap 0.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial CFG gap observed in function case_64_taken_self_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+CFG flow conservation gap 48.04% (weighted) 100.00% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 32
+  MAX        : 48.04%
+  TOP 1%     : 48.04%
+  TOP 5%     : 48.04%
+  TOP 10%    : 48.04%
+  TOP 20%    : 48.04%
+  TOP 50%    : 48.04%
+  TOP 80%    : 48.04%
+  MIN        : 48.04%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 32
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 100.00%
+  TOP 80%    : 100.00%
+  MIN        : 100.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 32
+  MAX        : 5000
+  TOP 1%     : 5000
+  TOP 5%     : 5000
+  TOP 10%    : 5000
+  TOP 20%    : 5000
+  TOP 50%    : 5000
+  TOP 80%    : 5000
+  MIN        : 5000
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+----------------
+|   Bucket 2:  |
+----------------
+execution counts of the 32 functions in the bucket: 10000-10000
+function CFG discontinuity 0.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 32
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 32
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+call graph flow conservation gap 0.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial CFG gap observed in function case_64_distinct_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_taken_self_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_both_self_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+CFG flow conservation gap 48.04% (weighted) 100.00% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 32
+  MAX        : 48.04%
+  TOP 1%     : 48.04%
+  TOP 5%     : 48.04%
+  TOP 10%    : 48.04%
+  TOP 20%    : 48.04%
+  TOP 50%    : 48.04%
+  TOP 80%    : 48.04%
+  MIN        : 48.04%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 32
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 100.00%
+  TOP 80%    : 100.00%
+  MIN        : 100.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 32
+  MAX        : 5000
+  TOP 1%     : 5000
+  TOP 5%     : 5000
+  TOP 10%    : 5000
+  TOP 20%    : 5000
+  TOP 50%    : 5000
+  TOP 80%    : 5000
+  MIN        : 5000
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+----------------
+|   Bucket 3:  |
+----------------
+execution counts of the 32 functions in the bucket: 10000-10000
+function CFG discontinuity 0.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 32
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 32
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+call graph flow conservation gap 0.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial CFG gap observed in function case_64_fall_self_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_fall_self_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_distinct_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_64_same_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xd
+Worst gap (absolute value): 5000 at BB with input offset 0xd
+Non-trivial CFG gap observed in function case_32_taken_self_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+CFG flow conservation gap 48.04% (weighted) 100.00% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 32
+  MAX        : 48.04%
+  TOP 1%     : 48.04%
+  TOP 5%     : 48.04%
+  TOP 10%    : 48.04%
+  TOP 20%    : 48.04%
+  TOP 50%    : 48.04%
+  TOP 80%    : 48.04%
+  MIN        : 48.04%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 32
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 100.00%
+  TOP 80%    : 100.00%
+  MIN        : 100.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 32
+  MAX        : 5000
+  TOP 1%     : 5000
+  TOP 5%     : 5000
+  TOP 10%    : 5000
+  TOP 20%    : 5000
+  TOP 50%    : 5000
+  TOP 80%    : 5000
+  MIN        : 5000
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+----------------
+|   Bucket 4:  |
+----------------
+execution counts of the 32 functions in the bucket: 10000-10000
+function CFG discontinuity 0.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 32
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 32
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+call graph flow conservation gap 0.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial CFG gap observed in function case_32_fall_self_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_taken_self_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+CFG flow conservation gap 48.04% (weighted) 100.00% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 32
+  MAX        : 48.04%
+  TOP 1%     : 48.04%
+  TOP 5%     : 48.04%
+  TOP 10%    : 48.04%
+  TOP 20%    : 48.04%
+  TOP 50%    : 48.04%
+  TOP 80%    : 48.04%
+  MIN        : 48.04%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 32
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 100.00%
+  TOP 80%    : 100.00%
+  MIN        : 100.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 32
+  MAX        : 5000
+  TOP 1%     : 5000
+  TOP 5%     : 5000
+  TOP 10%    : 5000
+  TOP 20%    : 5000
+  TOP 50%    : 5000
+  TOP 80%    : 5000
+  MIN        : 5000
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+----------------
+|   Bucket 5:  |
+----------------
+execution counts of the 32 functions in the bucket: 10000-10000
+function CFG discontinuity 0.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 32
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 32
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+call graph flow conservation gap 0.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial CFG gap observed in function case_32_both_self_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_both_self_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_b
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_l
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_ge
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_le
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_fall_self_g
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_no
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_distinct_o
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_ae
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_e
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_ne
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_be
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_a
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_s
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_ns
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_p
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+Non-trivial CFG gap observed in function case_32_same_np
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0xc
+Worst gap (absolute value): 5000 at BB with input offset 0xc
+CFG flow conservation gap 48.04% (weighted) 100.00% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 32
+  MAX        : 48.04%
+  TOP 1%     : 48.04%
+  TOP 5%     : 48.04%
+  TOP 10%    : 48.04%
+  TOP 20%    : 48.04%
+  TOP 50%    : 48.04%
+  TOP 80%    : 48.04%
+  MIN        : 48.04%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 32
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 100.00%
+  TOP 80%    : 100.00%
+  MIN        : 100.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 32
+  MAX        : 5000
+  TOP 1%     : 5000
+  TOP 5%     : 5000
+  TOP 10%    : 5000
+  TOP 20%    : 5000
+  TOP 50%    : 5000
+  TOP 80%    : 5000
+  MIN        : 5000
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 32
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+BOLT-INFO: Finished pass: profile-quality-stats
+BOLT-INFO: Starting pass: validate-internal-calls
+BOLT-INFO: Finished pass: validate-internal-calls
+BOLT-INFO: Starting pass: validate-mem-refs
+BOLT-INFO: Finished pass: validate-mem-refs
+BOLT-INFO: Starting pass: shorten-instructions
+BOLT-INFO: Finished pass: shorten-instructions
+BOLT-INFO: Starting pass: remove-nops
+BOLT-INFO: Finished pass: remove-nops
+BOLT-INFO: Starting pass: normalize CFG
+BOLT-INFO: removed 3 empty blocks
+BOLT-INFO: Finished pass: normalize CFG
+BOLT-INFO: Starting pass: strip-rep-ret
+BOLT-INFO: Finished pass: strip-rep-ret
+BOLT-INFO: Starting pass: indirect-call-promotion
+BOLT-INFO: Finished pass: indirect-call-promotion
+BOLT-INFO: Starting pass: inlining
+BOLT-INFO: Finished pass: inlining
+BOLT-INFO: Starting pass: plt-call-optimization
+BOLT-INFO: Finished pass: plt-call-optimization
+BOLT-INFO: Starting pass: reorder-blocks
+BOLT-INFO: Finished pass: reorder-blocks
+BOLT-INFO: Starting pass: eliminate-unreachable
+BOLT-INFO: Finished pass: eliminate-unreachable
+BOLT-INFO: Starting pass: split-functions
+BOLT-INFO: Finished pass: split-functions
+BOLT-INFO: Starting pass: loop-inversion-opt
+BOLT-INFO: Finished pass: loop-inversion-opt
+BOLT-INFO: Starting pass: tail-duplication
+BOLT-INFO: Finished pass: tail-duplication
+BOLT-INFO: Starting pass: CMOV conversion
+BOLT-INFO: CMOVConversion: _init(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: main, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: _start, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: _dl_relocate_static_pie, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: __do_global_dtors_aux/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: frame_dummy/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_o, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_no, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_b, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_ae, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_e, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_ne, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_be, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_a, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_s, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_ns, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_p, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_np, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_l, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_ge, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_le, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_distinct_g, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_o, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_no, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_b, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_ae, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_e, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_ne, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_be, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_a, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_s, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_ns, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_p, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_np, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_l, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_ge, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_le, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_taken_self_g, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_o, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_no, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_b, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_ae, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_e, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_ne, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_be, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_a, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_s, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_ns, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_p, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_np, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_l, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_ge, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_le, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_fall_self_g, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_o, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_no, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_b, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_ae, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_e, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_ne, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_be, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_a, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_s, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_ns, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_p, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_np, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_l, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_ge, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_le, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_same_g, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_o, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_no, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_b, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_ae, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_e, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_ne, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_be, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_a, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_s, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_ns, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_p, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_np, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_l, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_ge, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_le, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_32_both_self_g, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_o, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_no, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_b, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_ae, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_e, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_ne, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_be, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_a, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_s, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_ns, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_p, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_np, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_l, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_ge, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_le, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_distinct_g, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_o, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_no, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_b, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_ae, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_e, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_ne, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_be, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_a, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_s, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_ns, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_p, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_np, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_l, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_ge, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_le, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_taken_self_g, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_o, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_no, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_b, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_ae, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_e, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_ne, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_be, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_a, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_s, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_ns, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_p, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_np, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_l, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_ge, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_le, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_fall_self_g, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_o, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_no, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_b, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_ae, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_e, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_ne, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_be, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_a, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_s, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_ns, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_p, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_np, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_l, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_ge, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_le, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_same_g, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_o, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_no, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_b, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_ae, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_e, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_ne, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_be, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_a, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_s, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_ns, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_p, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_np, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_l, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_ge, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_le, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: case_64_both_self_g, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: _fini(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion total: converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: Finished pass: CMOV conversion
+BOLT-INFO: Starting pass: fix-branches
+BOLT-INFO: Finished pass: fix-branches
+BOLT-INFO: Starting pass: reorder-functions
+BOLT-INFO: Finished pass: reorder-functions
+BOLT-INFO: Starting pass: populate-output-functions
+BOLT-INFO: Finished pass: populate-output-functions
+BOLT-INFO: Starting pass: split-functions
+BOLT-INFO: Finished pass: split-functions
+BOLT-INFO: Starting pass: simplify-conditional-tail-calls
+BOLT-INFO: Finished pass: simplify-conditional-tail-calls
+BOLT-INFO: Starting pass: peepholes
+BOLT-INFO: Finished pass: peepholes
+BOLT-INFO: Starting pass: assign-sections
+BOLT-INFO: Finished pass: assign-sections
+BOLT-INFO: Starting pass: aligner
+BOLT-INFO: Finished pass: aligner
+BOLT-INFO: Starting pass: reorder-data
+BOLT-INFO: Finished pass: reorder-data
+BOLT-INFO: Starting pass: patch-entries
+BOLT-INFO: Finished pass: patch-entries
+BOLT-INFO: Starting pass: finalize-functions
+BOLT-INFO: Finished pass: finalize-functions
+BOLT-INFO: Starting pass: frame-optimizer
+BOLT-INFO: Finished pass: frame-optimizer
+BOLT-INFO: Starting pass: alloc-combiner
+BOLT-INFO: Finished pass: alloc-combiner
+BOLT-INFO: Starting pass: retpoline-insertion
+BOLT-INFO: Finished pass: retpoline-insertion
+BOLT-INFO: Starting pass: inst-lowering
+BOLT-INFO: Finished pass: inst-lowering
+BOLT-INFO: Starting pass: lower-annotations
+BOLT-INFO: Finished pass: lower-annotations
+BOLT-INFO: Starting pass: clean-mc-state
+BOLT-INFO: Finished pass: clean-mc-state
+BOLT-INFO: patched build-id (flipped last bit)
+BOLT: writing new section .rodata
+ data at 0x5d07627dcf00
+ of size 1376
+ at offset 12288 with content size 1376
+BOLT: writing new section .init_array
+ data at 0x5d07627a8d70
+ of size 8
+ at offset 15888 with content size 8
+BOLT: writing new section .fini_array
+ data at 0x5d0762720250
+ of size 8
+ at offset 15896 with content size 8
+BOLT: writing new section .text
+ data at 0x7fb298a00000
+ of size 5107
+ at offset 4194304 with content size 5107
+BOLT: writing new section .text.cold
+ data at 0x5d07627dbd00
+ of size 499
+ at offset 4199424 with content size 499
+BOLT: writing new section .bolt.new.eh_frame
+ data at 0x5d0762789e70
+ of size 136
+ at offset 4199928 with content size 136
+BOLT: writing new section .relocated.eh_frame
+ data at 0x5d0762718930
+ of size 176
+ at offset 4200064 with content size 176
+BOLT-INFO: not writing section header for section .rodata
+BOLT-INFO: not writing section header for section .init_array
+BOLT-INFO: not writing section header for section .fini_array
+BOLT-INFO: writing section header for .text
+BOLT-INFO: writing section header for .text.cold
+BOLT-INFO: writing section header for .eh_frame
+BOLT-INFO: writing section header for .eh_frame_hdr
+BOLT-INFO: setting _end to 0x801774
+BOLT-INFO: not writing section header for section .rodata
+BOLT-INFO: not writing section header for section .init_array
+BOLT-INFO: not writing section header for section .fini_array
+BOLT-INFO: writing section header for .text
+BOLT-INFO: writing section header for .text.cold
+BOLT-INFO: writing section header for .eh_frame
+BOLT-INFO: writing section header for .eh_frame_hdr

@@ -1,0 +1,1529 @@
+# /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/bin/llvm-bolt /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/experiment-pngtest/pngtest.original -o /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/evidence/pngtest/on --data /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/experiment-pngtest/train.fdata --cmov-conversion --bolt-info=false --lite=0 --thread-count=1 --verify-cfg -v=2 --cmov-conversion-diamond
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: 8967b2cf0f306f1cbcc6fe22223fd40447972fc3
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: marking .init_array as GNU_RELRO
+BOLT-INFO: marking .fini_array as GNU_RELRO
+BOLT-INFO: marking .data.rel.ro as GNU_RELRO
+BOLT-INFO: marking .dynamic as GNU_RELRO
+BOLT-INFO: marking .got as GNU_RELRO
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: setting size of function _init(*2) to 27 (was 0)
+BOLT-INFO: setting size of function __BOLT_PSEUDO_.plt to 512 (was 0)
+BOLT-INFO: setting size of function free@PLT to 16 (was 0)
+BOLT-INFO: setting size of function abort@PLT to 16 (was 0)
+BOLT-INFO: setting size of function __errno_location@PLT to 16 (was 0)
+BOLT-INFO: setting size of function remove@PLT to 16 (was 0)
+BOLT-INFO: setting size of function ferror@PLT to 16 (was 0)
+BOLT-INFO: setting size of function fread@PLT to 16 (was 0)
+BOLT-INFO: setting size of function strtod@PLT to 16 (was 0)
+BOLT-INFO: setting size of function pow@PLT to 16 (was 0)
+BOLT-INFO: setting size of function fclose@PLT to 16 (was 0)
+BOLT-INFO: setting size of function strlen@PLT to 16 (was 0)
+BOLT-INFO: setting size of function __stack_chk_fail@PLT to 16 (was 0)
+BOLT-INFO: setting size of function modf@PLT to 16 (was 0)
+BOLT-INFO: setting size of function fputs@PLT to 16 (was 0)
+BOLT-INFO: setting size of function memset@PLT to 16 (was 0)
+BOLT-INFO: setting size of function fputc@PLT to 16 (was 0)
+BOLT-INFO: setting size of function memcmp@PLT to 16 (was 0)
+BOLT-INFO: setting size of function frexp@PLT to 16 (was 0)
+BOLT-INFO: setting size of function _setjmp@PLT to 16 (was 0)
+BOLT-INFO: setting size of function strcmp@PLT to 16 (was 0)
+BOLT-INFO: setting size of function __memcpy_chk@PLT to 16 (was 0)
+BOLT-INFO: setting size of function memcpy@PLT to 16 (was 0)
+BOLT-INFO: setting size of function malloc@PLT to 16 (was 0)
+BOLT-INFO: setting size of function fflush@PLT to 16 (was 0)
+BOLT-INFO: setting size of function __longjmp_chk@PLT to 16 (was 0)
+BOLT-INFO: setting size of function fopen@PLT to 16 (was 0)
+BOLT-INFO: setting size of function gmtime@PLT to 16 (was 0)
+BOLT-INFO: setting size of function floor@PLT to 16 (was 0)
+BOLT-INFO: setting size of function exit@PLT to 16 (was 0)
+BOLT-INFO: setting size of function fwrite@PLT to 16 (was 0)
+BOLT-INFO: setting size of function __fprintf_chk@PLT to 16 (was 0)
+BOLT-INFO: setting size of function strerror@PLT to 16 (was 0)
+BOLT-INFO: setting size of function deregister_tm_clones/1(*2) to 48 (was 0)
+BOLT-INFO: setting size of function register_tm_clones/1(*2) to 64 (was 0)
+BOLT-INFO: setting size of function __do_global_dtors_aux/1(*2) to 48 (was 0)
+BOLT-INFO: setting size of function frame_dummy/1(*2) to 16 (was 0)
+BOLT-INFO: setting size of function _fini(*2) to 13 (was 0)
+BOLT-INFO: marking png_longjmp.cold/1(*2) as a fragment of png_longjmp
+BOLT-INFO: marking png_safe_error.cold/1(*2) as a fragment of png_safe_error
+BOLT-INFO: marking build_tree.cold/1(*2) as a fragment of build_tree/1(*2)
+BOLT-INFO: pre-processing profile using branch profile reader
+BOLT-INFO: processing png_longjmp.cold/1(*2) as a sibling of non-ignored function
+BOLT-INFO: processing png_safe_error.cold/1(*2) as a sibling of non-ignored function
+BOLT-INFO: processing build_tree.cold/1(*2) as a sibling of non-ignored function
+BOLT-INFO: forcing -jump-tables=move as PIC jump table was detected in function png_zstream_error
+BOLT-INFO: rejected potential indirect tail call in function deregister_tm_clones/1(*2) in basic block .LFT32.
+BOLT-INFO: rejected potential indirect tail call in function register_tm_clones/1(*2) in basic block .LFT36.
+BOLT-INFO: rejected potential indirect tail call in function png_warning in basic block .Ltmp703.
+BOLT-INFO: rejected potential indirect tail call in function png_malloc_base in basic block .LFT1288.
+BOLT-INFO: rejected potential indirect tail call in function png_malloc_array in basic block .LFT1296.
+BOLT-INFO: rejected potential indirect tail call in function png_free in basic block .LFT1330.
+BOLT-INFO: rejected potential indirect tail call in function png_read_data in basic block .LFT1916.
+BOLT-INFO: rejected potential indirect tail call in function png_read_filter_row in basic block .LFT3300.
+BOLT-INFO: rejected potential indirect tail call in function png_write_data in basic block .LFT4641.
+BOLT-INFO: rejected potential indirect tail call in function png_flush in basic block .LFT4642.
+BOLT-INFO: rejected potential indirect tail call in function crc32_z in basic block .LFT4723.
+BOLT-INFO: rejected potential indirect tail call in function crc32 in basic block .LFT4725.
+BOLT-INFO: Starting pass: estimate-edge-counts
+BOLT-INFO: Finished pass: estimate-edge-counts
+BOLT-INFO: Starting pass: set dyno-stats before optimizations
+BOLT-INFO: Finished pass: set dyno-stats before optimizations
+BOLT-INFO: Starting pass: print-stats
+BOLT-INFO: 77 out of 575 functions in the binary (13.4%) have non-empty execution profile
+BOLT-INFO: 6 functions with profile could not be optimized
+BOLT-INFO: top called functions are:
+  longest_match/1(*2) : 650
+  fill_window/1(*2) : 128
+  png_create_info_struct : 118
+  crc32_little/1(*2) : 110
+  adler32_z : 94
+  adler32 : 94
+  png_default_read_data : 82
+  pqdownheap.constprop.0/1(*2) : 79
+  png_calculate_crc : 72
+  png_set_write_fn : 66
+  deflate_slow/1(*2) : 64
+  deflate.part.0/1(*2) : 55
+  deflate : 54
+  png_set_error_fn : 51
+  png_handle_IHDR : 50
+  png_compress_IDAT : 45
+  png_combine_row : 44
+  png_read_finish_row : 39
+  png_write_rows : 26
+  png_write_row : 26
+  png_do_read_transformations : 25
+  read_user_callback/1(*2) : 25
+  png_malloc_warn : 24
+  png_write_finish_row : 24
+  png_reset_crc : 23
+  png_check_chunk_length : 20
+  inflate_fast : 19
+  inflate : 17
+  png_set_longjmp_fn : 16
+  png_crc_error : 12
+  png_crc_finish : 12
+  png_read_IDAT_data : 12
+  png_set_read_user_chunk_fn : 11
+  png_read_row : 10
+  png_check_IHDR : 9
+  png_read_rows : 9
+  png_set_IHDR : 9
+  png_read_chunk_header : 7
+  png_init_io : 7
+  png_do_write_transformations : 6
+  png_write_find_filter : 6
+  count_zero_samples/1(*2) : 6
+  png_sig_cmp : 3
+  png_set_write_status_fn : 3
+  png_handle_as_unknown : 2
+  png_chunk_unknown_handling : 2
+  png_user_version_check : 2
+  png_default_write_data : 2
+  png_read_filter_row_sub/1(*2) : 2
+  png_set_read_status_fn : 2
+  png_have_info : 2
+  png_set_keep_unknown_chunks : 2
+  png_set_read_user_transform_fn : 1
+  _tr_flush_bits : 1
+  compress_block/1(*2) : 1
+  send_tree/1(*2) : 1
+  png_read_sig : 1
+  png_zalloc : 1
+  png_read_info : 1
+  png_read_info.part.0/1(*2) : 1
+  png_destroy_png_struct : 1
+  png_set_write_user_transform_fn : 1
+  png_get_IHDR : 1
+  png_destroy_png_struct.part.0/1(*2) : 1
+  png_write_chunk_header.part.0/1(*2) : 0
+  png_create_write_struct_2 : 0
+  _tr_flush_block : 0
+  png_write_complete_chunk/1(*2) : 0
+  _tr_init : 0
+  build_tree/1(*2) : 0
+  test_one_file/1(*2) : 0
+  png_free_buffer_list : 0
+  scan_tree/1(*2) : 0
+  inflate_table : 0
+  deflateInit2_ : 0
+  png_destroy_write_struct : 0
+  png_create_png_struct : 0
+BOLT-INFO: Finished pass: print-stats
+BOLT-INFO: Starting pass: profile-quality-stats
+BOLT-INFO: profile quality metrics for the hottest 77 functions (reporting top 5% values): Non-trivial CFG discontinuity observed in function fill_window/1(*2)
+Non-trivial CFG discontinuity observed in function png_read_sig
+Non-trivial CFG discontinuity observed in function _tr_flush_block
+Non-trivial CFG discontinuity observed in function png_write_complete_chunk/1(*2)
+Non-trivial CFG discontinuity observed in function _tr_init
+Non-trivial CFG discontinuity observed in function build_tree/1(*2)
+Non-trivial CFG discontinuity observed in function test_one_file/1(*2)
+Non-trivial CFG discontinuity observed in function png_free_buffer_list
+Non-trivial CFG discontinuity observed in function scan_tree/1(*2)
+Non-trivial CFG discontinuity observed in function inflate_table
+Non-trivial CFG discontinuity observed in function deflateInit2_
+Non-trivial CFG discontinuity observed in function png_destroy_write_struct
+function CFG discontinuity 100.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 77
+  MAX        : 29
+  TOP 1%     : 29
+  TOP 5%     : 18
+  TOP 10%    : 4
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 77
+  MAX        : 93081
+  TOP 1%     : 93081
+  TOP 5%     : 237
+  TOP 10%    : 15
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 77
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial call graph gap of size 100.00% observed in function crc32_little/1(*2)
+Non-trivial call graph gap of size 100.00% observed in function png_default_read_data
+Non-trivial call graph gap of size 50.49% observed in function png_set_error_fn
+Non-trivial call graph gap of size 64.18% observed in function png_malloc_warn
+Non-trivial call graph gap of size 73.68% observed in function png_set_longjmp_fn
+Non-trivial call graph gap of size 75.00% observed in function png_crc_finish
+Non-trivial call graph gap of size 78.43% observed in function png_set_read_user_chunk_fn
+Non-trivial call graph gap of size 71.88% observed in function png_read_row
+Non-trivial call graph gap of size 65.38% observed in function png_read_rows
+Non-trivial call graph gap of size 53.33% observed in function png_write_find_filter
+Non-trivial call graph gap of size 90.91% observed in function png_user_version_check
+Non-trivial call graph gap of size 100.00% observed in function png_default_write_data
+Non-trivial call graph gap of size 100.00% observed in function png_read_filter_row_sub/1(*2)
+Non-trivial call graph gap of size 66.67% observed in function png_set_read_status_fn
+Non-trivial call graph gap of size 50.00% observed in function png_have_info
+Non-trivial call graph gap of size 50.00% observed in function send_tree/1(*2)
+Non-trivial call graph gap of size 100.00% observed in function png_read_sig
+Non-trivial call graph gap of size 80.00% observed in function png_read_info.part.0/1(*2)
+Non-trivial call graph gap of size 100.00% observed in function png_get_IHDR
+Non-trivial call graph gap of size 100.00% observed in function png_create_write_struct_2
+Non-trivial call graph gap of size 100.00% observed in function _tr_flush_block
+Non-trivial call graph gap of size 100.00% observed in function build_tree/1(*2)
+Non-trivial call graph gap of size 100.00% observed in function png_free_buffer_list
+Non-trivial call graph gap of size 100.00% observed in function scan_tree/1(*2)
+Non-trivial call graph gap of size 100.00% observed in function png_destroy_write_struct
+Non-trivial call graph gap of size 98.46% observed in function png_create_png_struct
+call graph flow conservation gap 100.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 77
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 78.43%
+  TOP 50%    : 5.32%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+CFG flow conservation gap 76.66% (weighted) 3.66% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 77
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 76.66%
+  TOP 10%    : 39.03%
+  TOP 20%    : 15.22%
+  TOP 50%    : 2.30%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 77
+  MAX        : 14.09%
+  TOP 1%     : 14.09%
+  TOP 5%     : 3.66%
+  TOP 10%    : 0.63%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 77
+  MAX        : 2253
+  TOP 1%     : 2253
+  TOP 5%     : 493
+  TOP 10%    : 31
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 77
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 77
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Detailed stats for 5 buckets, each with  15 functions:
+----------------
+|   Bucket 1:  |
+----------------
+execution counts of the 15 functions in the bucket: 50-650
+Non-trivial CFG discontinuity observed in function fill_window/1(*2)
+function CFG discontinuity 99.15%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 15
+  MAX        : 9
+  TOP 1%     : 9
+  TOP 5%     : 9
+  TOP 10%    : 2
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 15
+  MAX        : 93081
+  TOP 1%     : 93081
+  TOP 5%     : 93081
+  TOP 10%    : 2
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 15
+  MAX        : 99.15%
+  TOP 1%     : 99.15%
+  TOP 5%     : 99.15%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial call graph gap of size 100.00% observed in function crc32_little/1(*2)
+Non-trivial call graph gap of size 100.00% observed in function png_default_read_data
+Non-trivial call graph gap of size 50.49% observed in function png_set_error_fn
+call graph flow conservation gap 100.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 15
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 50.49%
+  TOP 50%    : 4.00%
+  TOP 80%    : 0.15%
+  MIN        : 0.00%
+CFG flow conservation gap 23.47% (weighted) 14.09% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 15
+  MAX        : 23.47%
+  TOP 1%     : 23.47%
+  TOP 5%     : 23.47%
+  TOP 10%    : 18.26%
+  TOP 20%    : 15.22%
+  TOP 50%    : 3.65%
+  TOP 80%    : 0.17%
+  MIN        : 0.00%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 15
+  MAX        : 14.09%
+  TOP 1%     : 14.09%
+  TOP 5%     : 14.09%
+  TOP 10%    : 3.82%
+  TOP 20%    : 3.55%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 15
+  MAX        : 2253
+  TOP 1%     : 2253
+  TOP 5%     : 2253
+  TOP 10%    : 932
+  TOP 20%    : 451
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 15
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 15
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+----------------
+|   Bucket 2:  |
+----------------
+execution counts of the 15 functions in the bucket: 12-45
+function CFG discontinuity 0.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 15
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 15
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 15
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial call graph gap of size 64.18% observed in function png_malloc_warn
+Non-trivial call graph gap of size 73.68% observed in function png_set_longjmp_fn
+call graph flow conservation gap 73.68%; 
+distribution of function entry flow conservation gaps
+  Length     : 15
+  MAX        : 73.68%
+  TOP 1%     : 73.68%
+  TOP 5%     : 73.68%
+  TOP 10%    : 64.18%
+  TOP 20%    : 40.48%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+CFG flow conservation gap 21.67% (weighted) 3.32% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 15
+  MAX        : 21.67%
+  TOP 1%     : 21.67%
+  TOP 5%     : 21.67%
+  TOP 10%    : 18.19%
+  TOP 20%    : 18.04%
+  TOP 50%    : 2.30%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 15
+  MAX        : 3.32%
+  TOP 1%     : 3.32%
+  TOP 5%     : 3.32%
+  TOP 10%    : 0.52%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 15
+  MAX        : 35
+  TOP 1%     : 35
+  TOP 5%     : 35
+  TOP 10%    : 8
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 15
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 15
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+----------------
+|   Bucket 3:  |
+----------------
+execution counts of the 15 functions in the bucket: 2-12
+function CFG discontinuity 1.70%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 15
+  MAX        : 1
+  TOP 1%     : 1
+  TOP 5%     : 1
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 15
+  MAX        : 3
+  TOP 1%     : 3
+  TOP 5%     : 3
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 15
+  MAX        : 1.70%
+  TOP 1%     : 1.70%
+  TOP 5%     : 1.70%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial call graph gap of size 75.00% observed in function png_crc_finish
+Non-trivial call graph gap of size 78.43% observed in function png_set_read_user_chunk_fn
+Non-trivial call graph gap of size 71.88% observed in function png_read_row
+Non-trivial call graph gap of size 65.38% observed in function png_read_rows
+Non-trivial call graph gap of size 53.33% observed in function png_write_find_filter
+call graph flow conservation gap 78.43%; 
+distribution of function entry flow conservation gaps
+  Length     : 15
+  MAX        : 78.43%
+  TOP 1%     : 78.43%
+  TOP 5%     : 78.43%
+  TOP 10%    : 75.00%
+  TOP 20%    : 71.88%
+  TOP 50%    : 33.33%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+CFG flow conservation gap 22.61% (weighted) 6.33% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 15
+  MAX        : 22.61%
+  TOP 1%     : 22.61%
+  TOP 5%     : 22.61%
+  TOP 10%    : 18.03%
+  TOP 20%    : 14.54%
+  TOP 50%    : 3.98%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 15
+  MAX        : 6.33%
+  TOP 1%     : 6.33%
+  TOP 5%     : 6.33%
+  TOP 10%    : 3.66%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 15
+  MAX        : 1441
+  TOP 1%     : 1441
+  TOP 5%     : 1441
+  TOP 10%    : 493
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 15
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 15
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+----------------
+|   Bucket 4:  |
+----------------
+execution counts of the 15 functions in the bucket: 1-2
+Non-trivial CFG discontinuity observed in function png_read_sig
+function CFG discontinuity 90.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 15
+  MAX        : 3
+  TOP 1%     : 3
+  TOP 5%     : 3
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 15
+  MAX        : 9
+  TOP 1%     : 9
+  TOP 5%     : 9
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 15
+  MAX        : 90.00%
+  TOP 1%     : 90.00%
+  TOP 5%     : 90.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial call graph gap of size 90.91% observed in function png_user_version_check
+Non-trivial call graph gap of size 100.00% observed in function png_default_write_data
+Non-trivial call graph gap of size 100.00% observed in function png_read_filter_row_sub/1(*2)
+Non-trivial call graph gap of size 66.67% observed in function png_set_read_status_fn
+Non-trivial call graph gap of size 50.00% observed in function png_have_info
+Non-trivial call graph gap of size 50.00% observed in function send_tree/1(*2)
+Non-trivial call graph gap of size 100.00% observed in function png_read_sig
+Non-trivial call graph gap of size 80.00% observed in function png_read_info.part.0/1(*2)
+call graph flow conservation gap 100.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 15
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 50.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+CFG flow conservation gap 68.70% (weighted) 2.92% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 15
+  MAX        : 68.70%
+  TOP 1%     : 68.70%
+  TOP 5%     : 68.70%
+  TOP 10%    : 46.67%
+  TOP 20%    : 6.71%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 15
+  MAX        : 2.92%
+  TOP 1%     : 2.92%
+  TOP 5%     : 2.92%
+  TOP 10%    : 0.10%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 15
+  MAX        : 31
+  TOP 1%     : 31
+  TOP 5%     : 31
+  TOP 10%    : 20
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 15
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 15
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+----------------
+|   Bucket 5:  |
+----------------
+execution counts of the 15 functions in the bucket: 0-1
+Non-trivial CFG discontinuity observed in function _tr_flush_block
+Non-trivial CFG discontinuity observed in function png_write_complete_chunk/1(*2)
+Non-trivial CFG discontinuity observed in function _tr_init
+Non-trivial CFG discontinuity observed in function build_tree/1(*2)
+Non-trivial CFG discontinuity observed in function test_one_file/1(*2)
+Non-trivial CFG discontinuity observed in function png_free_buffer_list
+Non-trivial CFG discontinuity observed in function scan_tree/1(*2)
+Non-trivial CFG discontinuity observed in function inflate_table
+Non-trivial CFG discontinuity observed in function deflateInit2_
+function CFG discontinuity 100.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 15
+  MAX        : 29
+  TOP 1%     : 29
+  TOP 5%     : 29
+  TOP 10%    : 29
+  TOP 20%    : 23
+  TOP 50%    : 3
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 15
+  MAX        : 550
+  TOP 1%     : 550
+  TOP 5%     : 550
+  TOP 10%    : 426
+  TOP 20%    : 237
+  TOP 50%    : 6
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 15
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 100.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial call graph gap of size 100.00% observed in function png_get_IHDR
+Non-trivial call graph gap of size 100.00% observed in function png_create_write_struct_2
+Non-trivial call graph gap of size 100.00% observed in function _tr_flush_block
+Non-trivial call graph gap of size 100.00% observed in function build_tree/1(*2)
+Non-trivial call graph gap of size 100.00% observed in function png_free_buffer_list
+Non-trivial call graph gap of size 100.00% observed in function scan_tree/1(*2)
+call graph flow conservation gap 100.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 15
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+CFG flow conservation gap 100.00% (weighted) 0.00% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 15
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 6.38%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 15
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 15
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 15
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 15
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+BOLT-INFO: Finished pass: profile-quality-stats
+BOLT-INFO: Starting pass: validate-internal-calls
+BOLT-INFO: Finished pass: validate-internal-calls
+BOLT-INFO: Starting pass: validate-mem-refs
+BOLT-INFO: Finished pass: validate-mem-refs
+BOLT-INFO: Starting pass: shorten-instructions
+BOLT-INFO: 4099 instructions were shortened
+BOLT-INFO: Finished pass: shorten-instructions
+BOLT-INFO: Starting pass: remove-nops
+BOLT-INFO: Finished pass: remove-nops
+BOLT-INFO: Starting pass: normalize CFG
+BOLT-INFO: removed 1594 empty blocks
+BOLT-INFO: Finished pass: normalize CFG
+BOLT-INFO: Starting pass: strip-rep-ret
+BOLT-INFO: Finished pass: strip-rep-ret
+BOLT-INFO: Starting pass: indirect-call-promotion
+BOLT-INFO: Finished pass: indirect-call-promotion
+BOLT-INFO: Starting pass: inlining
+BOLT-INFO: Finished pass: inlining
+BOLT-INFO: Starting pass: plt-call-optimization
+BOLT-INFO: Finished pass: plt-call-optimization
+BOLT-INFO: Starting pass: reorder-blocks
+BOLT-INFO: Finished pass: reorder-blocks
+BOLT-INFO: Starting pass: eliminate-unreachable
+BOLT-INFO: Finished pass: eliminate-unreachable
+BOLT-INFO: Starting pass: split-functions
+BOLT-INFO: Finished pass: split-functions
+BOLT-INFO: Starting pass: loop-inversion-opt
+BOLT-INFO: Finished pass: loop-inversion-opt
+BOLT-INFO: Starting pass: tail-duplication
+BOLT-INFO: Finished pass: tail-duplication
+BOLT-INFO: Starting pass: CMOV conversion
+BOLT-INFO: CMOVConversion: _init(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_longjmp.cold/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_safe_error.cold/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: build_tree.cold/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: main, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: _start, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: _dl_relocate_static_pie, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: __do_global_dtors_aux/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: frame_dummy/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: read_user_callback/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: count_zero_samples/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: pngtest_warning/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: pngtest_error/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: write_chunks/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: read_row_callback/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: write_row_callback/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: set_location/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: read_user_chunk_callback/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: test_one_file/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_colorspace_endpoints_match/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_pow10/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_zalloc, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_zfree, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_colorspace_set_xy_and_XYZ/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_compare_ICC_profile_with_sRGB/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_build_16bit_table/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_free_data.part.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_build_8bit_table/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_icc_profile_error/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_colorspace_check_gamma.isra.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_xy_from_XYZ/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_sig_bytes, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_sig_cmp, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_reset_crc, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_calculate_crc, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_user_version_check, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_create_png_struct, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_create_info_struct, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_destroy_info_struct, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_info_init_3, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_data_freer, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_free_data, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_io_ptr, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_init_io, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_save_int_32, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_convert_to_rfc1123_buffer, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_convert_to_rfc1123, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_copyright, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_libpng_ver, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_header_ver, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_header_version, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_build_grayscale_palette, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_as_unknown, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_chunk_unknown_handling, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_reset_zstream, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_access_version_number, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_zstream_error, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_colorspace_set_gamma, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_colorspace_sync_info, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_colorspace_sync, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_colorspace_set_sRGB, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_icc_check_length, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_icc_check_header, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_icc_check_tag_table, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_icc_set_sRGB, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_colorspace_set_ICC, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_colorspace_set_rgb_coefficients, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_check_IHDR, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_check_fp_string, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_ascii_from_fp, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_ascii_from_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_muldiv, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_muldiv_warn, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_reciprocal, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_XYZ_from_xy/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_colorspace_set_endpoints, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_colorspace_set_chromaticities, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_gamma_significant, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_reciprocal2, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_gamma_8bit_correct, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_gamma_16bit_correct, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_gamma_correct, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_destroy_gamma_table, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_build_gamma_table, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_option, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_free, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_error, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_format_buffer.isra.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_safecat, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_warning_parameter, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_warning_parameter_unsigned, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_warning_parameter_signed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_formatted_warning, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_chunk_warning, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_free_jmpbuf, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_longjmp, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_default_error/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_error, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_app_warning, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_app_error, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_fixed_error, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_longjmp_fn, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_chunk_error, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_chunk_benign_error, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_benign_error, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_chunk_report, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_error_fn, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_error_ptr, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_safe_error, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_safe_warning, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_safe_execute, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_valid, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_rowbytes, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_rows, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_image_width, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_image_height, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_bit_depth, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_color_type, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_filter_type, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_interlace_type, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_compression_type, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_x_pixels_per_meter, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_y_pixels_per_meter, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_pixels_per_meter, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_pixel_aspect_ratio, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_pixel_aspect_ratio_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_x_offset_microns, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_y_offset_microns, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_x_offset_pixels, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_y_offset_pixels, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_pixels_per_inch, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_x_pixels_per_inch, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_y_pixels_per_inch, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_x_offset_inches_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_y_offset_inches_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_x_offset_inches, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_y_offset_inches, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_pHYs_dpi, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_channels, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_signature, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_bKGD, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_cHRM, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_cHRM_XYZ, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_cHRM_XYZ_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_cHRM_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_gAMA_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_gAMA, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_sRGB, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_iCCP, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_sPLT, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_eXIf, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_eXIf_1, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_hIST, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_IHDR, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_oFFs, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_pCAL, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_sCAL_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_sCAL, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_sCAL_s, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_pHYs, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_PLTE, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_sBIT, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_text, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_tIME, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_tRNS, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_unknown_chunks, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_rgb_to_gray_status, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_user_chunk_ptr, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_compression_buffer_size, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_user_width_max, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_user_height_max, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_chunk_cache_max, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_chunk_malloc_max, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_io_state, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_io_chunk_type, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_palette_max, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_acTL, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_num_frames, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_num_plays, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_next_frame_fcTL, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_next_frame_width, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_next_frame_height, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_next_frame_x_offset, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_next_frame_y_offset, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_next_frame_delay_num, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_next_frame_delay_den, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_next_frame_dispose_op, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_next_frame_blend_op, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_first_frame_is_hidden, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_destroy_png_struct.part.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_destroy_png_struct, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_calloc, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_realloc_array, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_malloc, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_malloc_default, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_malloc_warn, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_free_default, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_mem_fn, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_mem_ptr, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_memory_read/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_info.part.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_end.part.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_format.isra.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: set_file_encoding/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: decode_gamma/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_colormap_compose/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_create_colormap_entry/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: make_ga_colormap/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: make_rgb_colormap/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_read_header/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_read_colormap/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_create_read_struct, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_create_read_struct_2, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_info, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_frame_head, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_update_info, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_start_read_image, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_row, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_read_direct/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_read_direct_scaled/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_read_background/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_read_composite/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_read_colormapped/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_read_and_map/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_rows, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_image, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_end, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_destroy_read_struct, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_read_init.part.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_read_status_fn, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_png, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_begin_read_from_stdio, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_begin_read_from_file, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_begin_read_from_memory, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_finish_read, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_default_read_data, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_read_fn, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_do_gray_to_rgb/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_do_expand/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_alpha_mode_fixed.part.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_crc_action, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_background_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_background, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_scale_16, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_strip_16, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_strip_alpha, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_alpha_mode_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_alpha_mode, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_quantize, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_gamma_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_gamma, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_expand, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_palette_to_rgb, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_expand_gray_1_2_4_to_8, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_tRNS_to_alpha, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_expand_16, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_gray_to_rgb, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_rgb_to_gray_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_rgb_to_gray, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_read_user_transform_fn, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_init_read_transformations, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_transform_info, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_do_read_transformations, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_filter_row_sub/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_filter_row_up/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_filter_row_avg/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_filter_row_paeth_1byte_pixel/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_filter_row_paeth_multibyte_pixel/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_inflate_claim/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_buffer/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_inflate.constprop.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_decompress_chunk.constprop.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_inflate_read.constprop.0.isra.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_uint_31, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_uint_32, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_int_32, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_uint_16, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_sig, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_crc_read, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_crc_error, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_crc_finish, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_cache_unknown_chunk/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_zlib_inflate, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_IHDR, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_PLTE, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_IEND, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_gAMA, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_sBIT, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_cHRM, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_sRGB, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_iCCP, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_sPLT, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_tRNS, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_bKGD, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_eXIf, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_hIST, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_pHYs, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_oFFs, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_pCAL, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_sCAL, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_tIME, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_tEXt, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_zTXt, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_iTXt, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_acTL, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_have_info, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_ensure_sequence_number, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_fdAT, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_unknown, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_check_chunk_name, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_check_chunk_length, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_chunk_header, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_combine_row, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_do_read_interlace, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_IDAT_data, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_finish_IDAT, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_finish_row, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_start_row, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_reset, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_read_reinit, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_handle_fcTL, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_progressive_read_reset, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: check_location/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_sCAL_s.part.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_text_2.part.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_bKGD, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_cHRM_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_cHRM_XYZ_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_cHRM, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_cHRM_XYZ, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_eXIf, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_eXIf_1, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_gAMA_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_gAMA, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_hIST, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_IHDR, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_oFFs, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_pCAL, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_sCAL_s, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_sCAL, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_sCAL_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_pHYs, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_PLTE, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_sBIT, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_sRGB, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_sRGB_gAMA_and_cHRM, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_iCCP, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_text, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_text_2, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_tIME, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_tRNS, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_sPLT, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_acTL, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_ensure_fcTL_is_valid, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_next_frame_fcTL, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_first_frame_is_hidden, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_unknown_chunks, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_unknown_chunk_location, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_permit_mng_features, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_keep_unknown_chunks, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_read_user_chunk_fn, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_rows, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_compression_buffer_size, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_invalid, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_user_limits, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_chunk_cache_max, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_chunk_malloc_max, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_benign_errors, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_check_for_invalid_index, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_check_keyword, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_bgr, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_swap, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_packing, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_packswap, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_shift, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_interlace_handling, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_filler, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_add_alpha, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_swap_alpha, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_invert_alpha, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_invert_mono, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_do_invert, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_do_swap, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_do_packswap, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_do_strip_channel, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_do_bgr, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_do_check_palette_indexes, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_user_transform_info, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_user_transform_ptr, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_current_row_number, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_get_current_pass_number, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: image_memory_flush/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: image_memory_write/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_unpremultiply/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: write_unknown_chunks.part.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_info_before_PLTE.part.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_set_PLTE.isra.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_info.part.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_info_before_PLTE, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_info, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_end, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_convert_from_struct_tm, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_convert_from_time_t, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_create_write_struct_2, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_create_write_struct, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_row, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_rows, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_image_8bit/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_image_16bit/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_image, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_flush, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_flush, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_destroy_write_struct, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_write_init/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_filter, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_write_main/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_write_memory/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_filter_heuristics, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_filter_heuristics_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_compression_level, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_compression_mem_level, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_compression_strategy, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_compression_window_bits, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_compression_method, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_text_compression_level, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_text_compression_mem_level, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_text_compression_strategy, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_text_compression_window_bits, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_text_compression_method, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_write_status_fn, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_write_user_transform_fn, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_png, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_frame_head, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_frame_tail, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_write_to_memory, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_write_to_stdio, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_write_to_file, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_do_write_transformations, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_image_size/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_deflate_claim/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: optimize_cmf.part.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_chunk_header.part.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_text_compress.constprop.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_compressed_data_out/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_complete_chunk/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_save_uint_32, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_save_uint_16, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_sig, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_chunk_start, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_chunk_data, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_chunk_end, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_chunk, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_free_buffer_list, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_IHDR, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_PLTE, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_IEND, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_gAMA_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_sRGB, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_iCCP, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_sPLT, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_sBIT, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_cHRM_fixed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_tRNS, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_bKGD, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_eXIf, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_hIST, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_tEXt, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_zTXt, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_iTXt, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_oFFs, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_pCAL, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_sCAL_s, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_pHYs, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_tIME, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_acTL, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_fcTL, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_fdAT, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_compress_IDAT, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_start_row, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_finish_row, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_do_write_interlace, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_find_filter, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_reset, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_write_reinit, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_default_flush, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_default_write_data, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: png_set_write_fn, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: adler32_z, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: adler32, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: adler32_combine, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: adler32_combine64, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: crc32_little/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: crc32_combine_/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: get_crc_table, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: crc32_combine, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: crc32_combine64, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: longest_match/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: fill_window/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflate_stored/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflate_fast/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflate_slow/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflate.part.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflateSetDictionary, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflateGetDictionary, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflateResetKeep, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflateReset, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflateSetHeader, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflatePending, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflatePrime, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflateParams, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflateTune, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflateBound, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: flush_pending, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflate, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflateEnd, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflateInit2_, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflateInit_, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: deflateCopy, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateResetKeep, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateReset, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateReset2, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateInit2_, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateInit_, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflatePrime, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflate_ensure_window, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflate, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateEnd, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateGetDictionary, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateSetDictionary, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateGetHeader, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateSync, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateSyncPoint, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateCopy, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateUndermine, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateValidate, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateMark, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflateCodesUsed, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflate_table, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: scan_tree/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: send_tree/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: compress_block/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: pqdownheap.constprop.0/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: build_tree/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: _tr_send_bits, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: _tr_init, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: _tr_stored_block, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: _tr_flush_bits, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: _tr_align, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: _tr_flush_block, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: _tr_tally, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: bi_reverse, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: bi_windup, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: zlibVersion, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: zlibCompileFlags, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: zError, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: zcalloc, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: zcfree, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: inflate_fast, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: _fini(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion total: converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVDiamond total: converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: Finished pass: CMOV conversion
+BOLT-INFO: Starting pass: fix-branches
+BOLT-INFO: Finished pass: fix-branches
+BOLT-INFO: Starting pass: reorder-functions
+BOLT-INFO: Finished pass: reorder-functions
+BOLT-INFO: Starting pass: populate-output-functions
+BOLT-INFO: Finished pass: populate-output-functions
+BOLT-INFO: Starting pass: split-functions
+BOLT-INFO: Finished pass: split-functions
+BOLT-INFO: Starting pass: simplify-conditional-tail-calls
+BOLT-INFO: SCTC: patched 18 tail calls (18 forward) tail calls (0 backward) from a total of 18 while removing 1 double jumps and removing 19 basic blocks totalling 92 bytes of code. CTCs total execution count is 56 and the number of times CTCs are taken is 56
+BOLT-INFO: Finished pass: simplify-conditional-tail-calls
+BOLT-INFO: Starting pass: peepholes
+BOLT-INFO: Finished pass: peepholes
+BOLT-INFO: Starting pass: assign-sections
+BOLT-INFO: Finished pass: assign-sections
+BOLT-INFO: Starting pass: aligner
+BOLT-INFO: Finished pass: aligner
+BOLT-INFO: Starting pass: reorder-data
+BOLT-INFO: Finished pass: reorder-data
+BOLT-INFO: Starting pass: patch-entries
+BOLT-INFO: Finished pass: patch-entries
+BOLT-INFO: Starting pass: assign-sections
+BOLT-INFO: Finished pass: assign-sections
+BOLT-INFO: Starting pass: finalize-functions
+BOLT-INFO: Finished pass: finalize-functions
+BOLT-INFO: Starting pass: frame-optimizer
+BOLT-INFO: Finished pass: frame-optimizer
+BOLT-INFO: Starting pass: alloc-combiner
+BOLT-INFO: Finished pass: alloc-combiner
+BOLT-INFO: Starting pass: retpoline-insertion
+BOLT-INFO: Finished pass: retpoline-insertion
+BOLT-INFO: Starting pass: inst-lowering
+BOLT-INFO: Finished pass: inst-lowering
+BOLT-INFO: Starting pass: lower-annotations
+BOLT-INFO: Finished pass: lower-annotations
+BOLT-INFO: Starting pass: clean-mc-state
+BOLT-INFO: Finished pass: clean-mc-state
+BOLT-INFO: patched build-id (flipped first and last bits)
+BOLT: writing new section .init_array
+ data at 0x5a40925b0ee0
+ of size 8
+ at offset 294032 with content size 8
+BOLT: writing new section .fini_array
+ data at 0x5a40925b0f00
+ of size 8
+ at offset 294040 with content size 8
+BOLT: writing new section .data.rel.ro
+ data at 0x5a4092a66620
+ of size 336
+ at offset 294048 with content size 336
+BOLT: writing new section .text
+ data at 0x7fc8d8c00000
+ of size 74028
+ at offset 4194304 with content size 74028
+BOLT: writing new section .text.cold
+ data at 0x5a40937f6a80
+ of size 132109
+ at offset 4268352 with content size 132109
+BOLT: writing new section .bolt.new.eh_frame
+ data at 0x5a40937aaab0
+ of size 27328
+ at offset 4400464 with content size 27328
+BOLT: writing new section .relocated.eh_frame
+ data at 0x5a40931ba660
+ of size 26816
+ at offset 4427792 with content size 26816
+BOLT: writing new section .bolt.new.rodata
+ data at 0x5a409369e900
+ of size 124
+ at offset 4454608 with content size 124
+BOLT: writing new section .rodata.cold
+ data at 0x5a4092dd27b0
+ of size 628
+ at offset 4454732 with content size 628
+BOLT-INFO: not writing section header for section .init_array
+BOLT-INFO: not writing section header for section .fini_array
+BOLT-INFO: not writing section header for section .data.rel.ro
+BOLT-INFO: writing section header for .text
+BOLT-INFO: writing section header for .text.cold
+BOLT-INFO: writing section header for .eh_frame
+BOLT-INFO: writing section header for .rodata
+BOLT-INFO: writing section header for .rodata.cold
+BOLT-INFO: writing section header for .eh_frame_hdr
+BOLT-INFO: setting _end to 0x841f5c
+BOLT-INFO: not writing section header for section .init_array
+BOLT-INFO: not writing section header for section .fini_array
+BOLT-INFO: not writing section header for section .data.rel.ro
+BOLT-INFO: writing section header for .text
+BOLT-INFO: writing section header for .text.cold
+BOLT-INFO: writing section header for .eh_frame
+BOLT-INFO: writing section header for .rodata
+BOLT-INFO: writing section header for .rodata.cold
+BOLT-INFO: writing section header for .eh_frame_hdr
+BOLT-WARNING: split function detected on input : png_longjmp.cold. The support is limited in relocation mode
+BOLT-WARNING: conditional tail call detected in function png_longjmp at 0x409ded.
+BOLT-WARNING: conditional tail call detected in function png_longjmp at 0x409dfd.
+BOLT-WARNING: conditional tail call detected in function png_longjmp at 0x409e0d.
+BOLT-WARNING: conditional tail call detected in function png_safe_error at 0x40a304.
+BOLT-WARNING: conditional tail call detected in function build_tree/1(*2) at 0x433bd1.
+Warning: request a ThreadPool with 192 threads, but LLVM_ENABLE_THREADS has been turned off
+BOLT-WARNING: failed to post-process indirect branches for deregister_tm_clones/1(*2)
+BOLT-WARNING: failed to post-process indirect branches for register_tm_clones/1(*2)
+BOLT-WARNING: failed to post-process indirect branches for png_check_fp_number
+BOLT-WARNING: failed to post-process indirect branches for png_format_number
+BOLT-WARNING: failed to post-process indirect branches for png_warning
+BOLT-WARNING: failed to post-process indirect branches for png_malloc_base
+BOLT-WARNING: failed to post-process indirect branches for png_malloc_array
+BOLT-WARNING: failed to post-process indirect branches for png_free
+BOLT-WARNING: failed to post-process indirect branches for png_read_data
+BOLT-WARNING: failed to post-process indirect branches for png_read_filter_row
+BOLT-WARNING: failed to post-process indirect branches for png_write_data
+BOLT-WARNING: failed to post-process indirect branches for png_flush
+BOLT-WARNING: failed to post-process indirect branches for crc32_z
+BOLT-WARNING: failed to post-process indirect branches for crc32

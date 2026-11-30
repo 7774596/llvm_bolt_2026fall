@@ -1,0 +1,10 @@
+llvm-lit: /data/sza/llvm-bolt/llvm/utils/lit/lit/llvm/config.py:569: note: using clang: /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/clang20-lit/sysroot/usr/lib/llvm-20/bin/clang
+llvm-lit: /data/sza/llvm-bolt/llvm/utils/lit/lit/llvm/config.py:569: note: using ld.lld: /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/bin/ld.lld
+-- Testing: 1 of 678 tests, 1 workers --
+PASS: BOLT :: X86/dwarf4-dwp-x86.s (1 of 1)
+
+Testing Time: 0.22s
+
+Total Discovered Tests: 641
+  Excluded: 640 (99.84%)
+  Passed  :   1 (0.16%)

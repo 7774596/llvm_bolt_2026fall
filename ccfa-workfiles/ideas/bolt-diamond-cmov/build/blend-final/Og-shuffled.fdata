@@ -1,0 +1,15 @@
+1 blend_pixel 6 1 blend_pixel 8 0 12084
+1 blend_pixel 6 1 blend_pixel 14 6819 12937
+1 blend_pixel 8 1 blend_pixel a 0 12084
+1 blend_pixel 16 1 blend_pixel a 0 13058
+1 main 1c7 1 main 1c9 0 72
+1 main 1c7 1 main 1cf 53 92
+1 main 1cd 1 main 1cf 0 72
+1 main 232 1 main 188 0 164
+1 main 268 1 blend_pixel 0 0 25805
+1 main 280 1 main 248 0 25516
+1 main 2a8 1 main 2aa 0 56
+1 main 2b7 1 main 2bd 0 124
+1 main 2d4 1 main 290 31 59
+1 main 2d4 1 main 2d6 0 67
+1 main 2ee 1 main 2aa 0 69

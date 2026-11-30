@@ -1,0 +1,829 @@
+ninja: Entering directory `/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj'
+[1/85] Building Options.inc...
+[2/85] Building Opts.inc...
+[3/85] Building Opts.inc...
+[4/85] Building C object utils/count/CMakeFiles/count.dir/count.c.o
+[5/85] Building CXX object tools/bolt/unittests/Profile/CMakeFiles/ProfileTests.dir/PerfSpeEvents.cpp.o
+[6/85] Building CXX object lib/DWP/CMakeFiles/LLVMDWP.dir/DWPError.cpp.o
+[7/85] Linking CXX executable bin/count
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[8/85] Building CXX object lib/DWP/CMakeFiles/LLVMDWP.dir/ELFWriter.cpp.o
+[9/85] Building CXX object tools/llvm-ar/CMakeFiles/llvm-ar.dir/llvm-ar-driver.cpp.o
+[10/85] Building CXX object utils/split-file/CMakeFiles/split-file.dir/split-file.cpp.o
+[11/85] Linking CXX executable bin/split-file
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[12/85] Building CXX object lib/CodeGen/MIRParser/CMakeFiles/LLVMMIRParser.dir/MILexer.cpp.o
+[13/85] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/COFFImportDumper.cpp.o
+[14/85] Building CXX object utils/not/CMakeFiles/not.dir/not.cpp.o
+[15/85] Linking CXX executable bin/not
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[16/85] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/lib/Testing/Support/Error.cpp.o
+[17/85] Building CXX object tools/bolt/unittests/Profile/CMakeFiles/ProfileTests.dir/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/lib/Testing/Support/Error.cpp.o
+[18/85] Building CXX object tools/bolt/tools/bat-dump/CMakeFiles/llvm-bat-dump.dir/bat-dump.cpp.o
+[19/85] Building CXX object lib/ToolDrivers/llvm-dlltool/CMakeFiles/LLVMDlltoolDriver.dir/DlltoolDriver.cpp.o
+[20/85] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/llvm-readobj-driver.cpp.o
+[21/85] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/Relocation.cpp.o
+[22/85] Building CXX object third-party/unittest/CMakeFiles/llvm_gtest_main.dir/UnitTestMain/TestMain.cpp.o
+[23/85] Linking CXX executable bin/llvm-bat-dump
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[24/85] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/WindowsResourceDumper.cpp.o
+[25/85] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/ARMWinEHPrinter.cpp.o
+[26/85] Linking CXX static library lib/libLLVMDlltoolDriver.a
+[27/85] Building CXX object tools/llvm-ar/CMakeFiles/llvm-ar.dir/llvm-ar.cpp.o
+[28/85] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/WasmDumper.cpp.o
+[29/85] Linking CXX executable bin/llvm-ar
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[30/85] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/ObjDumper.cpp.o
+[31/85] Building Opts.inc...
+[32/85] Building Opts.inc...
+[33/85] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/ClusteredRows.cpp.o
+[34/85] Building CXX object tools/llvm-dwp/CMakeFiles/llvm-dwp.dir/llvm-dwp-driver.cpp.o
+[35/85] Building Opts.inc...
+[36/85] Building CXX object third-party/unittest/CMakeFiles/llvm_gtest.dir/googlemock/src/gmock-all.cc.o
+[37/85] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/Win64EHDumper.cpp.o
+[38/85] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/XCOFFDumper.cpp.o
+[39/85] Building CXX object tools/yaml2obj/CMakeFiles/yaml2obj.dir/yaml2obj.cpp.o
+[40/85] Building CXX object tools/llvm-dwarfdump/CMakeFiles/llvm-dwarfdump.dir/SectionSizes.cpp.o
+[41/85] Linking CXX executable bin/yaml2obj
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[42/85] Building CXX object lib/DWP/CMakeFiles/LLVMDWP.dir/DWP.cpp.o
+[43/85] Linking CXX static library lib/libLLVMDWP.a
+[44/85] Building CXX object lib/CodeGen/MIRParser/CMakeFiles/LLVMMIRParser.dir/MIParser.cpp.o
+[45/85] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/MachODumper.cpp.o
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<llvm::object::SymbolRef>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<__gnu_cxx::__normal_iterator<llvm::object::SymbolRef *, std::vector<llvm::object::SymbolRef>>, llvm::object::SymbolRef>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<__gnu_cxx::__normal_iterator<llvm::object::SymbolRef *, std::vector<llvm::object::SymbolRef>>, __gnu_cxx::__ops::_Iter_comp_iter<llvm::SymbolComparator>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2138:8: note: in instantiation of function template specialization 'std::stable_sort<__gnu_cxx::__normal_iterator<llvm::object::SymbolRef *, std::vector<llvm::object::SymbolRef>>, llvm::SymbolComparator>' requested here
+ 2138 |   std::stable_sort(adl_begin(Range), adl_end(Range), C);
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/MachODumper.cpp:681:11: note: in instantiation of function template specialization 'llvm::stable_sort<std::vector<llvm::object::SymbolRef> &, llvm::SymbolComparator>' requested here
+  681 |     llvm::stable_sort(SortedSymbols, *SymComp);
+      |           ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<llvm::object::SymbolRef>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<llvm::StringRef>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<__gnu_cxx::__normal_iterator<llvm::StringRef *, std::vector<llvm::StringRef>>, llvm::StringRef>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5034:23: note: in instantiation of function template specialization 'std::__stable_sort<__gnu_cxx::__normal_iterator<llvm::StringRef *, std::vector<llvm::StringRef>>, __gnu_cxx::__ops::_Iter_less_iter>' requested here
+ 5034 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2133:8: note: in instantiation of function template specialization 'std::stable_sort<__gnu_cxx::__normal_iterator<llvm::StringRef *, std::vector<llvm::StringRef>>>' requested here
+ 2133 |   std::stable_sort(adl_begin(Range), adl_end(Range));
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/MachODumper.cpp:841:9: note: in instantiation of function template specialization 'llvm::stable_sort<std::vector<llvm::StringRef> &>' requested here
+  841 |   llvm::stable_sort(Libs);
+      |         ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<llvm::StringRef>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+2 warnings generated.
+[46/85] Building CXX object tools/llvm-strings/CMakeFiles/llvm-strings.dir/llvm-strings.cpp.o
+[47/85] Linking CXX executable bin/llvm-strings
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[48/85] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/llvm-readobj.cpp.o
+[49/85] Building CXX object tools/bolt/tools/heatmap/CMakeFiles/llvm-bolt-heatmap.dir/heatmap.cpp.o
+[50/85] Building CXX object tools/llvm-dwp/CMakeFiles/llvm-dwp.dir/llvm-dwp.cpp.o
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<std::basic_string<char>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:1580:2: note: in instantiation of member function 'std::_Temporary_buffer<__gnu_cxx::__normal_iterator<std::basic_string<char> *, std::vector<std::basic_string<char>>>, std::basic_string<char>>::_Temporary_buffer' requested here
+ 1580 |         __buf(__first, std::distance(__first, __last));
+      |         ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:1617:19: note: in instantiation of function template specialization 'std::__stable_partition<__gnu_cxx::__normal_iterator<std::basic_string<char> *, std::vector<std::basic_string<char>>>, __gnu_cxx::__ops::_Iter_pred<(lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-dwp/llvm-dwp.cpp:195:29)>>' requested here
+ 1617 |       return std::__stable_partition(__first, __last,
+      |                   ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-dwp/llvm-dwp.cpp:208:12: note: in instantiation of function template specialization 'std::stable_partition<__gnu_cxx::__normal_iterator<std::basic_string<char> *, std::vector<std::basic_string<char>>>, (lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-dwp/llvm-dwp.cpp:195:29)>' requested here
+  208 |       std::stable_partition(DWOFilenames.begin(), DWOFilenames.end(),
+      |            ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<std::basic_string<char>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+1 warning generated.
+[51/85] Building CXX object tools/llc/CMakeFiles/llc.dir/llc.cpp.o
+[52/85] Building CXX object tools/llvm-dwarfdump/CMakeFiles/llvm-dwarfdump.dir/Statistics.cpp.o
+[53/85] Linking CXX executable bin/llvm-bolt-heatmap
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[54/85] Building CXX object tools/bolt/tools/binary-analysis/CMakeFiles/llvm-bolt-binary-analysis.dir/binary-analysis.cpp.o
+[55/85] Linking CXX executable bin/llvm-dwp
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[56/85] Building CXX object tools/llvm-dwarfdump/CMakeFiles/llvm-dwarfdump.dir/Coverage.cpp.o
+[57/85] Linking CXX executable bin/llvm-bolt-binary-analysis
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[58/85] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/COFFDumper.cpp.o
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<llvm::StringRef>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<__gnu_cxx::__normal_iterator<llvm::StringRef *, std::vector<llvm::StringRef>>, llvm::StringRef>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5034:23: note: in instantiation of function template specialization 'std::__stable_sort<__gnu_cxx::__normal_iterator<llvm::StringRef *, std::vector<llvm::StringRef>>, __gnu_cxx::__ops::_Iter_less_iter>' requested here
+ 5034 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2133:8: note: in instantiation of function template specialization 'std::stable_sort<__gnu_cxx::__normal_iterator<llvm::StringRef *, std::vector<llvm::StringRef>>>' requested here
+ 2133 |   std::stable_sort(adl_begin(Range), adl_end(Range));
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/COFFDumper.cpp:1876:9: note: in instantiation of function template specialization 'llvm::stable_sort<std::vector<llvm::StringRef> &>' requested here
+ 1876 |   llvm::stable_sort(Libs);
+      |         ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<llvm::StringRef>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<SymbolEntry>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<SymbolEntry *, SymbolEntry>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<SymbolEntry *, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/COFFDumper.cpp:2256:21)>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2138:8: note: in instantiation of function template specialization 'std::stable_sort<SymbolEntry *, (lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/COFFDumper.cpp:2256:21)>' requested here
+ 2138 |   std::stable_sort(adl_begin(Range), adl_end(Range), C);
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/COFFDumper.cpp:2255:9: note: in instantiation of function template specialization 'llvm::stable_sort<llvm::SmallVector<SymbolEntry> &, (lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/COFFDumper.cpp:2256:21)>' requested here
+ 2255 |   llvm::stable_sort(RVASymbolMap,
+      |         ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<SymbolEntry>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+2 warnings generated.
+[59/85] Building CXX object lib/CodeGen/MIRParser/CMakeFiles/LLVMMIRParser.dir/MIRParser.cpp.o
+[60/85] Building CXX object tools/llc/CMakeFiles/llc.dir/NewPMDriver.cpp.o
+[61/85] Linking CXX static library lib/libLLVMMIRParser.a
+[62/85] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/BinaryContext.cpp.o
+[63/85] Linking CXX executable bin/llc
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[64/85] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/DynoStats.cpp.o
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, __gnu_cxx::__ops::_Iter_comp_iter<llvm::less_first>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2138:8: note: in instantiation of function template specialization 'std::stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, llvm::less_first>' requested here
+ 2138 |   std::stable_sort(adl_begin(Range), adl_end(Range), C);
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/bolt/include/bolt/Core/BinaryFunction.h:1573:11: note: in instantiation of function template specialization 'llvm::stable_sort<llvm::SmallVector<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>, 0> &, llvm::less_first>' requested here
+ 1573 |     llvm::stable_sort(CallSites, llvm::less_first());
+      |           ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+1 warning generated.
+[65/85] Building CXX object tools/llvm-dwarfdump/CMakeFiles/llvm-dwarfdump.dir/llvm-dwarfdump.cpp.o
+[66/85] Linking CXX executable bin/llvm-dwarfdump
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[67/85] Building CXX object tools/bolt/unittests/Passes/CMakeFiles/PassTests.dir/PointerAuthCFIFixup.cpp.o
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, __gnu_cxx::__ops::_Iter_comp_iter<llvm::less_first>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2138:8: note: in instantiation of function template specialization 'std::stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, llvm::less_first>' requested here
+ 2138 |   std::stable_sort(adl_begin(Range), adl_end(Range), C);
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/bolt/include/bolt/Core/BinaryFunction.h:1573:11: note: in instantiation of function template specialization 'llvm::stable_sort<llvm::SmallVector<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>, 0> &, llvm::less_first>' requested here
+ 1573 |     llvm::stable_sort(CallSites, llvm::less_first());
+      |           ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+1 warning generated.
+[68/85] Building CXX object tools/bolt/unittests/Passes/CMakeFiles/PassTests.dir/LivenessAnalysis.cpp.o
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, __gnu_cxx::__ops::_Iter_comp_iter<llvm::less_first>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2138:8: note: in instantiation of function template specialization 'std::stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, llvm::less_first>' requested here
+ 2138 |   std::stable_sort(adl_begin(Range), adl_end(Range), C);
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/bolt/include/bolt/Core/BinaryFunction.h:1573:11: note: in instantiation of function template specialization 'llvm::stable_sort<llvm::SmallVector<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>, 0> &, llvm::less_first>' requested here
+ 1573 |     llvm::stable_sort(CallSites, llvm::less_first());
+      |           ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+1 warning generated.
+[69/85] Building CXX object third-party/unittest/CMakeFiles/llvm_gtest.dir/googletest/src/gtest-all.cc.o
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/third-party/unittest/googletest/src/gtest-all.cc:38:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/third-party/unittest/googletest/include/gtest/gtest.h:56:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/memory:66:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<testing::TestInfo *>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<__gnu_cxx::__normal_iterator<testing::TestInfo **, std::vector<testing::TestInfo *>>, testing::TestInfo *>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<__gnu_cxx::__normal_iterator<testing::TestInfo **, std::vector<testing::TestInfo *>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/third-party/unittest/googletest/src/gtest.cc:2988:20)>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/third-party/unittest/googletest/src/gtest.cc:2987:8: note: in instantiation of function template specialization 'std::stable_sort<__gnu_cxx::__normal_iterator<testing::TestInfo **, std::vector<testing::TestInfo *>>, (lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/third-party/unittest/googletest/src/gtest.cc:2988:20)>' requested here
+ 2987 |   std::stable_sort(test_info_list_.begin(), test_info_list_.end(),
+      |        ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<testing::TestInfo *>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+1 warning generated.
+[70/85] Linking CXX static library lib/libllvm_gtest.a
+[71/85] Linking CXX static library lib/libllvm_gtest_main.a
+[72/85] Linking CXX executable tools/bolt/unittests/Passes/PassTests
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[73/85] Building CXX object tools/bolt/unittests/Profile/CMakeFiles/ProfileTests.dir/DataAggregator.cpp.o
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, __gnu_cxx::__ops::_Iter_comp_iter<llvm::less_first>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2138:8: note: in instantiation of function template specialization 'std::stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, llvm::less_first>' requested here
+ 2138 |   std::stable_sort(adl_begin(Range), adl_end(Range), C);
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/bolt/include/bolt/Core/BinaryFunction.h:1573:11: note: in instantiation of function template specialization 'llvm::stable_sort<llvm::SmallVector<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>, 0> &, llvm::less_first>' requested here
+ 1573 |     llvm::stable_sort(CallSites, llvm::less_first());
+      |           ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+1 warning generated.
+[74/85] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/MemoryMaps.cpp.o
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, __gnu_cxx::__ops::_Iter_comp_iter<llvm::less_first>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2138:8: note: in instantiation of function template specialization 'std::stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, llvm::less_first>' requested here
+ 2138 |   std::stable_sort(adl_begin(Range), adl_end(Range), C);
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/bolt/include/bolt/Core/BinaryFunction.h:1573:11: note: in instantiation of function template specialization 'llvm::stable_sort<llvm::SmallVector<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>, 0> &, llvm::less_first>' requested here
+ 1573 |     llvm::stable_sort(CallSites, llvm::less_first());
+      |           ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+1 warning generated.
+[75/85] Building CXX object tools/bolt/unittests/Profile/CMakeFiles/ProfileTests.dir/PerfScripts.cpp.o
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, __gnu_cxx::__ops::_Iter_comp_iter<llvm::less_first>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2138:8: note: in instantiation of function template specialization 'std::stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, llvm::less_first>' requested here
+ 2138 |   std::stable_sort(adl_begin(Range), adl_end(Range), C);
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/bolt/include/bolt/Core/BinaryFunction.h:1573:11: note: in instantiation of function template specialization 'llvm::stable_sort<llvm::SmallVector<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>, 0> &, llvm::less_first>' requested here
+ 1573 |     llvm::stable_sort(CallSites, llvm::less_first());
+      |           ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+1 warning generated.
+[76/85] Linking CXX executable tools/bolt/unittests/Profile/ProfileTests
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[77/85] Building CXX object tools/bolt/tools/merge-fdata/CMakeFiles/merge-fdata.dir/merge-fdata.cpp.o
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, __gnu_cxx::__ops::_Iter_comp_iter<llvm::less_first>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2138:8: note: in instantiation of function template specialization 'std::stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, llvm::less_first>' requested here
+ 2138 |   std::stable_sort(adl_begin(Range), adl_end(Range), C);
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/bolt/include/bolt/Core/BinaryFunction.h:1573:11: note: in instantiation of function template specialization 'llvm::stable_sort<llvm::SmallVector<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>, 0> &, llvm::less_first>' requested here
+ 1573 |     llvm::stable_sort(CallSites, llvm::less_first());
+      |           ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<std::pair<unsigned long, llvm::StringRef>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<std::reverse_iterator<__gnu_cxx::__normal_iterator<std::pair<unsigned long, llvm::StringRef> *, std::vector<std::pair<unsigned long, llvm::StringRef>>>>, std::pair<unsigned long, llvm::StringRef>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5034:23: note: in instantiation of function template specialization 'std::__stable_sort<std::reverse_iterator<__gnu_cxx::__normal_iterator<std::pair<unsigned long, llvm::StringRef> *, std::vector<std::pair<unsigned long, llvm::StringRef>>>>, __gnu_cxx::__ops::_Iter_less_iter>' requested here
+ 5034 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2133:8: note: in instantiation of function template specialization 'std::stable_sort<std::reverse_iterator<__gnu_cxx::__normal_iterator<std::pair<unsigned long, llvm::StringRef> *, std::vector<std::pair<unsigned long, llvm::StringRef>>>>>' requested here
+ 2133 |   std::stable_sort(adl_begin(Range), adl_end(Range));
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/bolt/tools/merge-fdata/merge-fdata.cpp:551:11: note: in instantiation of function template specialization 'llvm::stable_sort<llvm::iterator_range<std::reverse_iterator<__gnu_cxx::__normal_iterator<std::pair<unsigned long, llvm::StringRef> *, std::vector<std::pair<unsigned long, llvm::StringRef>>>>>>' requested here
+  551 |     llvm::stable_sort(reverse(FunctionList));
+      |           ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<std::pair<unsigned long, llvm::StringRef>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+2 warnings generated.
+[78/85] Linking CXX executable bin/merge-fdata
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[79/85] Building CXX object tools/bolt/tools/merge-fdata/CMakeFiles/merge-fdata-for-test.dir/merge-fdata.cpp.o
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, __gnu_cxx::__ops::_Iter_comp_iter<llvm::less_first>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2138:8: note: in instantiation of function template specialization 'std::stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, llvm::less_first>' requested here
+ 2138 |   std::stable_sort(adl_begin(Range), adl_end(Range), C);
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/bolt/include/bolt/Core/BinaryFunction.h:1573:11: note: in instantiation of function template specialization 'llvm::stable_sort<llvm::SmallVector<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>, 0> &, llvm::less_first>' requested here
+ 1573 |     llvm::stable_sort(CallSites, llvm::less_first());
+      |           ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<std::pair<unsigned long, llvm::StringRef>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<std::reverse_iterator<__gnu_cxx::__normal_iterator<std::pair<unsigned long, llvm::StringRef> *, std::vector<std::pair<unsigned long, llvm::StringRef>>>>, std::pair<unsigned long, llvm::StringRef>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5034:23: note: in instantiation of function template specialization 'std::__stable_sort<std::reverse_iterator<__gnu_cxx::__normal_iterator<std::pair<unsigned long, llvm::StringRef> *, std::vector<std::pair<unsigned long, llvm::StringRef>>>>, __gnu_cxx::__ops::_Iter_less_iter>' requested here
+ 5034 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2133:8: note: in instantiation of function template specialization 'std::stable_sort<std::reverse_iterator<__gnu_cxx::__normal_iterator<std::pair<unsigned long, llvm::StringRef> *, std::vector<std::pair<unsigned long, llvm::StringRef>>>>>' requested here
+ 2133 |   std::stable_sort(adl_begin(Range), adl_end(Range));
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/bolt/tools/merge-fdata/merge-fdata.cpp:551:11: note: in instantiation of function template specialization 'llvm::stable_sort<llvm::iterator_range<std::reverse_iterator<__gnu_cxx::__normal_iterator<std::pair<unsigned long, llvm::StringRef> *, std::vector<std::pair<unsigned long, llvm::StringRef>>>>>>' requested here
+  551 |     llvm::stable_sort(reverse(FunctionList));
+      |           ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<std::pair<unsigned long, llvm::StringRef>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+2 warnings generated.
+[80/85] Linking CXX executable bin/merge-fdata-for-test
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[81/85] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/MCPlusBuilder.cpp.o
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, __gnu_cxx::__ops::_Iter_comp_iter<llvm::less_first>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2138:8: note: in instantiation of function template specialization 'std::stable_sort<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite> *, llvm::less_first>' requested here
+ 2138 |   std::stable_sort(adl_begin(Range), adl_end(Range), C);
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/bolt/include/bolt/Core/BinaryFunction.h:1573:11: note: in instantiation of function template specialization 'llvm::stable_sort<llvm::SmallVector<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>, 0> &, llvm::less_first>' requested here
+ 1573 |     llvm::stable_sort(CallSites, llvm::less_first());
+      |           ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<std::pair<llvm::bolt::FragmentNum, llvm::bolt::BinaryFunction::CallSite>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+1 warning generated.
+[82/85] Linking CXX executable tools/bolt/unittests/Core/CoreTests
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[83/85] Building CXX object tools/llvm-readobj/CMakeFiles/llvm-readobj.dir/ELFDumper.cpp.o
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, false>>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<__gnu_cxx::__normal_iterator<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, false>> *, std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, false>>>>, (anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, false>>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<__gnu_cxx::__normal_iterator<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, false>> *, std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, false>>>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:38)>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2138:8: note: in instantiation of function template specialization 'std::stable_sort<__gnu_cxx::__normal_iterator<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, false>> *, std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, false>>>>, (lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:38)>' requested here
+ 2138 |   std::stable_sort(adl_begin(Range), adl_end(Range), C);
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:13: note: in instantiation of function template specialization 'llvm::stable_sort<std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, false>>> &, (lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:38)>' requested here
+ 6840 |       llvm::stable_sort(Relocations, [](const auto &LHS, const auto &RHS) {
+      |             ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:650:3: note: in instantiation of member function '(anonymous namespace)::ELFDumper<llvm::object::ELFType<llvm::endianness::little, false>>::printSectionsAsSFrame' requested here
+  650 |   GNUELFDumper(const object::ELFObjectFile<ELFT> &ObjF, ScopedPrinter &Writer)
+      |   ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/unique_ptr.h:1065:34: note: in instantiation of member function '(anonymous namespace)::GNUELFDumper<llvm::object::ELFType<llvm::endianness::little, false>>::GNUELFDumper' requested here
+ 1065 |     { return unique_ptr<_Tp>(new _Tp(std::forward<_Args>(__args)...)); }
+      |                                  ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:893:17: note: in instantiation of function template specialization 'std::make_unique<(anonymous namespace)::GNUELFDumper<llvm::object::ELFType<llvm::endianness::little, false>>, const llvm::object::ELFObjectFile<llvm::object::ELFType<llvm::endianness::little, false>> &, llvm::ScopedPrinter &>' requested here
+  893 |     return std::make_unique<GNUELFDumper<ELFT>>(Obj, Writer);
+      |                 ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:903:12: note: in instantiation of function template specialization 'llvm::createELFDumper<llvm::object::ELFType<llvm::endianness::little, false>>' requested here
+  903 |     return createELFDumper(*ELFObj, Writer);
+      |            ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, false>>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<std::pair<unsigned long, std::basic_string<char>>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<std::pair<unsigned long, std::basic_string<char>> *, std::pair<unsigned long, std::basic_string<char>>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5034:23: note: in instantiation of function template specialization 'std::__stable_sort<std::pair<unsigned long, std::basic_string<char>> *, __gnu_cxx::__ops::_Iter_less_iter>' requested here
+ 5034 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2133:8: note: in instantiation of function template specialization 'std::stable_sort<std::pair<unsigned long, std::basic_string<char>> *>' requested here
+ 2133 |   std::stable_sort(adl_begin(Range), adl_end(Range));
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:4038:9: note: in instantiation of function template specialization 'llvm::stable_sort<llvm::SmallVector<std::pair<unsigned long, std::basic_string<char>>, 0> &>' requested here
+ 4038 |   llvm::stable_sort(Syms);
+      |         ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:3989:7: note: in instantiation of member function '(anonymous namespace)::GNUELFDumper<llvm::object::ELFType<llvm::endianness::little, false>>::printRelr' requested here
+ 3989 |       printRelr(Sec);
+      |       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:650:3: note: in instantiation of member function '(anonymous namespace)::GNUELFDumper<llvm::object::ELFType<llvm::endianness::little, false>>::printRelocations' requested here
+  650 |   GNUELFDumper(const object::ELFObjectFile<ELFT> &ObjF, ScopedPrinter &Writer)
+      |   ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/unique_ptr.h:1065:34: note: in instantiation of member function '(anonymous namespace)::GNUELFDumper<llvm::object::ELFType<llvm::endianness::little, false>>::GNUELFDumper' requested here
+ 1065 |     { return unique_ptr<_Tp>(new _Tp(std::forward<_Args>(__args)...)); }
+      |                                  ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:893:17: note: in instantiation of function template specialization 'std::make_unique<(anonymous namespace)::GNUELFDumper<llvm::object::ELFType<llvm::endianness::little, false>>, const llvm::object::ELFObjectFile<llvm::object::ELFType<llvm::endianness::little, false>> &, llvm::ScopedPrinter &>' requested here
+  893 |     return std::make_unique<GNUELFDumper<ELFT>>(Obj, Writer);
+      |                 ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:903:12: note: in instantiation of function template specialization 'llvm::createELFDumper<llvm::object::ELFType<llvm::endianness::little, false>>' requested here
+  903 |     return createELFDumper(*ELFObj, Writer);
+      |            ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<std::pair<unsigned long, std::basic_string<char>>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, false>>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<__gnu_cxx::__normal_iterator<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, false>> *, std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, false>>>>, (anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, false>>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<__gnu_cxx::__normal_iterator<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, false>> *, std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, false>>>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:38)>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2138:8: note: in instantiation of function template specialization 'std::stable_sort<__gnu_cxx::__normal_iterator<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, false>> *, std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, false>>>>, (lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:38)>' requested here
+ 2138 |   std::stable_sort(adl_begin(Range), adl_end(Range), C);
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:13: note: in instantiation of function template specialization 'llvm::stable_sort<std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, false>>> &, (lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:38)>' requested here
+ 6840 |       llvm::stable_sort(Relocations, [](const auto &LHS, const auto &RHS) {
+      |             ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:650:3: note: in instantiation of member function '(anonymous namespace)::ELFDumper<llvm::object::ELFType<llvm::endianness::big, false>>::printSectionsAsSFrame' requested here
+  650 |   GNUELFDumper(const object::ELFObjectFile<ELFT> &ObjF, ScopedPrinter &Writer)
+      |   ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/unique_ptr.h:1065:34: note: in instantiation of member function '(anonymous namespace)::GNUELFDumper<llvm::object::ELFType<llvm::endianness::big, false>>::GNUELFDumper' requested here
+ 1065 |     { return unique_ptr<_Tp>(new _Tp(std::forward<_Args>(__args)...)); }
+      |                                  ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:893:17: note: in instantiation of function template specialization 'std::make_unique<(anonymous namespace)::GNUELFDumper<llvm::object::ELFType<llvm::endianness::big, false>>, const llvm::object::ELFObjectFile<llvm::object::ELFType<llvm::endianness::big, false>> &, llvm::ScopedPrinter &>' requested here
+  893 |     return std::make_unique<GNUELFDumper<ELFT>>(Obj, Writer);
+      |                 ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:907:12: note: in instantiation of function template specialization 'llvm::createELFDumper<llvm::object::ELFType<llvm::endianness::big, false>>' requested here
+  907 |     return createELFDumper(*ELFObj, Writer);
+      |            ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, false>>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, true>>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<__gnu_cxx::__normal_iterator<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, true>> *, std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, true>>>>, (anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, true>>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<__gnu_cxx::__normal_iterator<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, true>> *, std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, true>>>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:38)>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2138:8: note: in instantiation of function template specialization 'std::stable_sort<__gnu_cxx::__normal_iterator<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, true>> *, std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, true>>>>, (lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:38)>' requested here
+ 2138 |   std::stable_sort(adl_begin(Range), adl_end(Range), C);
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:13: note: in instantiation of function template specialization 'llvm::stable_sort<std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, true>>> &, (lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:38)>' requested here
+ 6840 |       llvm::stable_sort(Relocations, [](const auto &LHS, const auto &RHS) {
+      |             ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:650:3: note: in instantiation of member function '(anonymous namespace)::ELFDumper<llvm::object::ELFType<llvm::endianness::little, true>>::printSectionsAsSFrame' requested here
+  650 |   GNUELFDumper(const object::ELFObjectFile<ELFT> &ObjF, ScopedPrinter &Writer)
+      |   ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/unique_ptr.h:1065:34: note: in instantiation of member function '(anonymous namespace)::GNUELFDumper<llvm::object::ELFType<llvm::endianness::little, true>>::GNUELFDumper' requested here
+ 1065 |     { return unique_ptr<_Tp>(new _Tp(std::forward<_Args>(__args)...)); }
+      |                                  ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:893:17: note: in instantiation of function template specialization 'std::make_unique<(anonymous namespace)::GNUELFDumper<llvm::object::ELFType<llvm::endianness::little, true>>, const llvm::object::ELFObjectFile<llvm::object::ELFType<llvm::endianness::little, true>> &, llvm::ScopedPrinter &>' requested here
+  893 |     return std::make_unique<GNUELFDumper<ELFT>>(Obj, Writer);
+      |                 ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:911:12: note: in instantiation of function template specialization 'llvm::createELFDumper<llvm::object::ELFType<llvm::endianness::little, true>>' requested here
+  911 |     return createELFDumper(*ELFObj, Writer);
+      |            ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::little, true>>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+In file included from <built-in>:1:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/lib/Support/CMakeFiles/LLVMSupport.dir/cmake_pch.hxx:5:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/pch.h:14:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APFloat.h:18:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/APInt.h:19:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/Support/MathExtras.h:16:
+In file included from /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLForwardCompat.h:21:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/functional:64:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:61:
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:263:8: warning: 'get_temporary_buffer<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, true>>>' is deprecated [-Wdeprecated-declarations]
+  263 |                 std::get_temporary_buffer<value_type>(_M_original_len));
+      |                      ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:4996:15: note: in instantiation of member function 'std::_Temporary_buffer<__gnu_cxx::__normal_iterator<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, true>> *, std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, true>>>>, (anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, true>>>::_Temporary_buffer' requested here
+ 4996 |       _TmpBuf __buf(__first, (__last - __first + 1) / 2);
+      |               ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_algo.h:5070:23: note: in instantiation of function template specialization 'std::__stable_sort<__gnu_cxx::__normal_iterator<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, true>> *, std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, true>>>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:38)>>' requested here
+ 5070 |       _GLIBCXX_STD_A::__stable_sort(__first, __last,
+      |                       ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/include/llvm/ADT/STLExtras.h:2138:8: note: in instantiation of function template specialization 'std::stable_sort<__gnu_cxx::__normal_iterator<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, true>> *, std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, true>>>>, (lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:38)>' requested here
+ 2138 |   std::stable_sort(adl_begin(Range), adl_end(Range), C);
+      |        ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:13: note: in instantiation of function template specialization 'llvm::stable_sort<std::vector<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, true>>> &, (lambda at /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:6840:38)>' requested here
+ 6840 |       llvm::stable_sort(Relocations, [](const auto &LHS, const auto &RHS) {
+      |             ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:650:3: note: in instantiation of member function '(anonymous namespace)::ELFDumper<llvm::object::ELFType<llvm::endianness::big, true>>::printSectionsAsSFrame' requested here
+  650 |   GNUELFDumper(const object::ELFObjectFile<ELFT> &ObjF, ScopedPrinter &Writer)
+      |   ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/unique_ptr.h:1065:34: note: in instantiation of member function '(anonymous namespace)::GNUELFDumper<llvm::object::ELFType<llvm::endianness::big, true>>::GNUELFDumper' requested here
+ 1065 |     { return unique_ptr<_Tp>(new _Tp(std::forward<_Args>(__args)...)); }
+      |                                  ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:893:17: note: in instantiation of function template specialization 'std::make_unique<(anonymous namespace)::GNUELFDumper<llvm::object::ELFType<llvm::endianness::big, true>>, const llvm::object::ELFObjectFile<llvm::object::ELFType<llvm::endianness::big, true>> &, llvm::ScopedPrinter &>' requested here
+  893 |     return std::make_unique<GNUELFDumper<ELFT>>(Obj, Writer);
+      |                 ^
+/data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/tools/llvm-readobj/ELFDumper.cpp:914:10: note: in instantiation of function template specialization 'llvm::createELFDumper<llvm::object::ELFType<llvm::endianness::big, true>>' requested here
+  914 |   return createELFDumper(*cast<ELF64BEObjectFile>(&Obj), Writer);
+      |          ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/bits/stl_tempbuf.h:99:5: note: 'get_temporary_buffer<(anonymous namespace)::Relocation<llvm::object::ELFType<llvm::endianness::big, true>>>' has been explicitly marked deprecated here
+   99 |     _GLIBCXX17_DEPRECATED
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12/bits/c++config.h:119:34: note: expanded from macro '_GLIBCXX17_DEPRECATED'
+  119 | # define _GLIBCXX17_DEPRECATED [[__deprecated__]]
+      |                                  ^
+5 warnings generated.
+[84/85] Linking CXX executable bin/llvm-readobj
+clang++: warning: '-fuse-ld=' taking a path is deprecated; use '--ld-path=' instead [-Wfuse-ld-path]
+[85/85] Generating ../../bin/llvm-readelf

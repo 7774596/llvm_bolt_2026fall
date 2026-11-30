@@ -1,0 +1,761 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: 5b10d2d74929eae78912771222c9855af97496f4
+BOLT-INFO: first alloc address is 0x200000
+BOLT-INFO: creating new program header table at address 0x400000, offset 0x200000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: static input executable detected
+BOLT-INFO: pre-processing profile using branch profile reader
+BOLT-INFO: Starting pass: estimate-edge-counts
+BOLT-INFO: Finished pass: estimate-edge-counts
+BOLT-INFO: Starting pass: set dyno-stats before optimizations
+BOLT-INFO: Finished pass: set dyno-stats before optimizations
+BOLT-INFO: Starting pass: print-stats
+BOLT-INFO: 7 out of 8 functions in the binary (87.5%) have non-empty execution profile
+BOLT-INFO: profile for 1 objects was ignored
+BOLT-INFO: Finished pass: print-stats
+BOLT-INFO: Starting pass: profile-quality-stats
+BOLT-INFO: profile quality metrics for the hottest 7 functions (reporting top 5% values): function CFG discontinuity 0.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 7
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 7
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 7
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+call graph flow conservation gap 0.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 7
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial CFG gap observed in function CfaReg
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0x1d
+Worst gap (absolute value): 5000 at BB with input offset 0x1d
+Non-trivial CFG gap observed in function SavedInReg
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0x1c
+Worst gap (absolute value): 5000 at BB with input offset 0x1c
+Non-trivial CFG gap observed in function SameValue
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0x18
+Worst gap (absolute value): 5000 at BB with input offset 0x18
+Non-trivial CFG gap observed in function CfaExpr
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0x1d
+Worst gap (absolute value): 5000 at BB with input offset 0x1d
+Non-trivial CFG gap observed in function CalleeSaved
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0x18
+Worst gap (absolute value): 5000 at BB with input offset 0x18
+Non-trivial CFG gap observed in function Ordinary
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0x18
+Worst gap (absolute value): 5000 at BB with input offset 0x18
+Non-trivial CFG gap observed in function CfaOneInstruction
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0x1d
+Worst gap (absolute value): 5000 at BB with input offset 0x1d
+CFG flow conservation gap 48.04% (weighted) 100.00% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 7
+  MAX        : 48.04%
+  TOP 1%     : 48.04%
+  TOP 5%     : 48.04%
+  TOP 10%    : 48.04%
+  TOP 20%    : 48.04%
+  TOP 50%    : 48.04%
+  TOP 80%    : 48.04%
+  MIN        : 48.04%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 7
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 100.00%
+  TOP 80%    : 100.00%
+  MIN        : 100.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 7
+  MAX        : 5000
+  TOP 1%     : 5000
+  TOP 5%     : 5000
+  TOP 10%    : 5000
+  TOP 20%    : 5000
+  TOP 50%    : 5000
+  TOP 80%    : 5000
+  MIN        : 5000
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 7
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 7
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Detailed stats for 5 buckets, each with  1 functions:
+----------------
+|   Bucket 1:  |
+----------------
+execution counts of the 1 functions in the bucket: 10000-10000
+function CFG discontinuity 0.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 1
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 1
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+call graph flow conservation gap 0.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial CFG gap observed in function CfaReg
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0x1d
+Worst gap (absolute value): 5000 at BB with input offset 0x1d
+CFG flow conservation gap 48.04% (weighted) 100.00% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 1
+  MAX        : 48.04%
+  TOP 1%     : 48.04%
+  TOP 5%     : 48.04%
+  TOP 10%    : 48.04%
+  TOP 20%    : 48.04%
+  TOP 50%    : 48.04%
+  TOP 80%    : 48.04%
+  MIN        : 48.04%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 1
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 100.00%
+  TOP 80%    : 100.00%
+  MIN        : 100.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 1
+  MAX        : 5000
+  TOP 1%     : 5000
+  TOP 5%     : 5000
+  TOP 10%    : 5000
+  TOP 20%    : 5000
+  TOP 50%    : 5000
+  TOP 80%    : 5000
+  MIN        : 5000
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+----------------
+|   Bucket 2:  |
+----------------
+execution counts of the 1 functions in the bucket: 10000-10000
+function CFG discontinuity 0.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 1
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 1
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+call graph flow conservation gap 0.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial CFG gap observed in function SavedInReg
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0x1c
+Worst gap (absolute value): 5000 at BB with input offset 0x1c
+CFG flow conservation gap 48.04% (weighted) 100.00% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 1
+  MAX        : 48.04%
+  TOP 1%     : 48.04%
+  TOP 5%     : 48.04%
+  TOP 10%    : 48.04%
+  TOP 20%    : 48.04%
+  TOP 50%    : 48.04%
+  TOP 80%    : 48.04%
+  MIN        : 48.04%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 1
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 100.00%
+  TOP 80%    : 100.00%
+  MIN        : 100.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 1
+  MAX        : 5000
+  TOP 1%     : 5000
+  TOP 5%     : 5000
+  TOP 10%    : 5000
+  TOP 20%    : 5000
+  TOP 50%    : 5000
+  TOP 80%    : 5000
+  MIN        : 5000
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+----------------
+|   Bucket 3:  |
+----------------
+execution counts of the 1 functions in the bucket: 10000-10000
+function CFG discontinuity 0.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 1
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 1
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+call graph flow conservation gap 0.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial CFG gap observed in function SameValue
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0x18
+Worst gap (absolute value): 5000 at BB with input offset 0x18
+CFG flow conservation gap 48.04% (weighted) 100.00% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 1
+  MAX        : 48.04%
+  TOP 1%     : 48.04%
+  TOP 5%     : 48.04%
+  TOP 10%    : 48.04%
+  TOP 20%    : 48.04%
+  TOP 50%    : 48.04%
+  TOP 80%    : 48.04%
+  MIN        : 48.04%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 1
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 100.00%
+  TOP 80%    : 100.00%
+  MIN        : 100.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 1
+  MAX        : 5000
+  TOP 1%     : 5000
+  TOP 5%     : 5000
+  TOP 10%    : 5000
+  TOP 20%    : 5000
+  TOP 50%    : 5000
+  TOP 80%    : 5000
+  MIN        : 5000
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+----------------
+|   Bucket 4:  |
+----------------
+execution counts of the 1 functions in the bucket: 10000-10000
+function CFG discontinuity 0.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 1
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 1
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+call graph flow conservation gap 0.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial CFG gap observed in function CfaExpr
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0x1d
+Worst gap (absolute value): 5000 at BB with input offset 0x1d
+CFG flow conservation gap 48.04% (weighted) 100.00% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 1
+  MAX        : 48.04%
+  TOP 1%     : 48.04%
+  TOP 5%     : 48.04%
+  TOP 10%    : 48.04%
+  TOP 20%    : 48.04%
+  TOP 50%    : 48.04%
+  TOP 80%    : 48.04%
+  MIN        : 48.04%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 1
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 100.00%
+  TOP 80%    : 100.00%
+  MIN        : 100.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 1
+  MAX        : 5000
+  TOP 1%     : 5000
+  TOP 5%     : 5000
+  TOP 10%    : 5000
+  TOP 20%    : 5000
+  TOP 50%    : 5000
+  TOP 80%    : 5000
+  MIN        : 5000
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+----------------
+|   Bucket 5:  |
+----------------
+execution counts of the 1 functions in the bucket: 10000-10000
+function CFG discontinuity 0.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 1
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 1
+  MAX        : 0
+  TOP 1%     : 0
+  TOP 5%     : 0
+  TOP 10%    : 0
+  TOP 20%    : 0
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+call graph flow conservation gap 0.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Non-trivial CFG gap observed in function CalleeSaved
+Weighted gap: 48.04%
+Worst gap: 100.00% at BB with input offset: 0x18
+Worst gap (absolute value): 5000 at BB with input offset 0x18
+CFG flow conservation gap 48.04% (weighted) 100.00% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 1
+  MAX        : 48.04%
+  TOP 1%     : 48.04%
+  TOP 5%     : 48.04%
+  TOP 10%    : 48.04%
+  TOP 20%    : 48.04%
+  TOP 50%    : 48.04%
+  TOP 80%    : 48.04%
+  MIN        : 48.04%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 1
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 100.00%
+  TOP 80%    : 100.00%
+  MIN        : 100.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 1
+  MAX        : 5000
+  TOP 1%     : 5000
+  TOP 5%     : 5000
+  TOP 10%    : 5000
+  TOP 20%    : 5000
+  TOP 50%    : 5000
+  TOP 80%    : 5000
+  MIN        : 5000
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 1
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+BOLT-INFO: Finished pass: profile-quality-stats
+BOLT-INFO: Starting pass: validate-internal-calls
+BOLT-INFO: Finished pass: validate-internal-calls
+BOLT-INFO: Starting pass: validate-mem-refs
+BOLT-INFO: Finished pass: validate-mem-refs
+BOLT-INFO: Starting pass: shorten-instructions
+BOLT-INFO: Finished pass: shorten-instructions
+BOLT-INFO: Starting pass: remove-nops
+BOLT-INFO: Finished pass: remove-nops
+BOLT-INFO: Starting pass: normalize CFG
+BOLT-INFO: Finished pass: normalize CFG
+BOLT-INFO: Starting pass: strip-rep-ret
+BOLT-INFO: Finished pass: strip-rep-ret
+BOLT-INFO: Starting pass: indirect-call-promotion
+BOLT-INFO: Finished pass: indirect-call-promotion
+BOLT-INFO: Starting pass: inlining
+BOLT-INFO: Finished pass: inlining
+BOLT-INFO: Starting pass: plt-call-optimization
+BOLT-INFO: Finished pass: plt-call-optimization
+BOLT-INFO: Starting pass: reorder-blocks
+BOLT-INFO: Finished pass: reorder-blocks
+BOLT-INFO: Starting pass: eliminate-unreachable
+BOLT-INFO: Finished pass: eliminate-unreachable
+BOLT-INFO: Starting pass: split-functions
+BOLT-INFO: Finished pass: split-functions
+BOLT-INFO: Starting pass: loop-inversion-opt
+BOLT-INFO: Finished pass: loop-inversion-opt
+BOLT-INFO: Starting pass: tail-duplication
+BOLT-INFO: Finished pass: tail-duplication
+BOLT-INFO: Starting pass: CMOV conversion
+BOLT-INFO: CMOVConversion: _start, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: CfaReg, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVDiamond: CfaReg, converted static 1/1 (100.00%) hammock(s) into CMOV sequences, with dynamic execution count 10000/10000 (100.00%), saving 2400/2400 (100.00%) mispredictions
+BOLT-INFO: CMOVConversion: SavedInReg, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVDiamond: SavedInReg, converted static 1/1 (100.00%) hammock(s) into CMOV sequences, with dynamic execution count 10000/10000 (100.00%), saving 2400/2400 (100.00%) mispredictions
+BOLT-INFO: CMOVConversion: SameValue, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVDiamond: SameValue, converted static 1/1 (100.00%) hammock(s) into CMOV sequences, with dynamic execution count 10000/10000 (100.00%), saving 2400/2400 (100.00%) mispredictions
+BOLT-INFO: CMOVConversion: CfaExpr, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVDiamond: CfaExpr, converted static 1/1 (100.00%) hammock(s) into CMOV sequences, with dynamic execution count 10000/10000 (100.00%), saving 2400/2400 (100.00%) mispredictions
+BOLT-INFO: CMOVConversion: CalleeSaved, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVDiamond: CalleeSaved, converted static 1/1 (100.00%) hammock(s) into CMOV sequences, with dynamic execution count 10000/10000 (100.00%), saving 2400/2400 (100.00%) mispredictions
+BOLT-INFO: CMOVConversion: Ordinary, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVDiamond: Ordinary, converted static 1/1 (100.00%) hammock(s) into CMOV sequences, with dynamic execution count 10000/10000 (100.00%), saving 2400/2400 (100.00%) mispredictions
+BOLT-INFO: CMOVConversion: CfaOneInstruction, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion total: converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVDiamond total: converted static 6/6 (100.00%) hammock(s) into CMOV sequences, with dynamic execution count 60000/60000 (100.00%), saving 14400/14400 (100.00%) mispredictions
+BOLT-INFO: Finished pass: CMOV conversion
+BOLT-INFO: Starting pass: fix-branches
+BOLT-INFO: Finished pass: fix-branches
+BOLT-INFO: Starting pass: reorder-functions
+BOLT-INFO: Finished pass: reorder-functions
+BOLT-INFO: Starting pass: populate-output-functions
+BOLT-INFO: Finished pass: populate-output-functions
+BOLT-INFO: Starting pass: split-functions
+BOLT-INFO: Finished pass: split-functions
+BOLT-INFO: Starting pass: simplify-conditional-tail-calls
+BOLT-INFO: Finished pass: simplify-conditional-tail-calls
+BOLT-INFO: Starting pass: peepholes
+BOLT-INFO: Finished pass: peepholes
+BOLT-INFO: Starting pass: assign-sections
+BOLT-INFO: Finished pass: assign-sections
+BOLT-INFO: Starting pass: aligner
+BOLT-INFO: Finished pass: aligner
+BOLT-INFO: Starting pass: reorder-data
+BOLT-INFO: Finished pass: reorder-data
+BOLT-INFO: Starting pass: patch-entries
+BOLT-INFO: Finished pass: patch-entries
+BOLT-INFO: Starting pass: finalize-functions
+BOLT-INFO: Finished pass: finalize-functions
+BOLT-INFO: Starting pass: frame-optimizer
+BOLT-INFO: Finished pass: frame-optimizer
+BOLT-INFO: Starting pass: alloc-combiner
+BOLT-INFO: Finished pass: alloc-combiner
+BOLT-INFO: Starting pass: retpoline-insertion
+BOLT-INFO: Finished pass: retpoline-insertion
+BOLT-INFO: Starting pass: inst-lowering
+BOLT-INFO: Finished pass: inst-lowering
+BOLT-INFO: Starting pass: lower-annotations
+BOLT-INFO: Finished pass: lower-annotations
+BOLT-INFO: Starting pass: clean-mc-state
+BOLT-INFO: Finished pass: clean-mc-state
+BOLT: writing new section .text
+ data at 0x7371a6400000
+ of size 225
+ at offset 4194304 with content size 225
+BOLT: writing new section .text.cold
+ data at 0x5d93213d0bc0
+ of size 19
+ at offset 4194560 with content size 19
+BOLT: writing new section .bolt.new.eh_frame
+ data at 0x5d93213bcaf0
+ of size 184
+ at offset 4194584 with content size 184
+BOLT: writing new section .relocated.eh_frame
+ data at 0x5d932136d6d0
+ of size 188
+ at offset 4194768 with content size 188
+BOLT-INFO: writing section header for .text
+BOLT-INFO: writing section header for .text.cold
+BOLT-INFO: writing section header for .eh_frame
+BOLT-INFO: writing section header for .eh_frame_hdr
+BOLT-INFO: writing section header for .text
+BOLT-INFO: writing section header for .text.cold
+BOLT-INFO: writing section header for .eh_frame
+BOLT-INFO: writing section header for .eh_frame_hdr
+BOLT-INFO: writing section header for .note.bolt_info

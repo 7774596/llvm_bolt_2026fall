@@ -1,0 +1,8 @@
+1 _start 1f 0 [unknown] 0 1 1
+0 [unknown] 0 1 _start 0 1 1
+1 main 336 1 main 2e0 0 191
+1 select_projection 13 1 select_projection 15 0 2743
+1 select_projection 13 1 select_projection 1a 3 2678
+1 select_projection 18 1 select_projection 1d 0 2858
+1 select_projection 1a 1 select_projection 1d 0 2601
+1 select_projection 27 1 select_projection 7 0 5536

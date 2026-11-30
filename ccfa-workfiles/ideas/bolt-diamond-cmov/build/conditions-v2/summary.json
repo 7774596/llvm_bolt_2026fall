@@ -1,0 +1,30 @@
+{
+  "functions": 160,
+  "cases_per_binary": 10240,
+  "flags_at_join": [
+    "CF",
+    "PF",
+    "AF",
+    "ZF",
+    "SF",
+    "OF"
+  ],
+  "original": {
+    "output_sha256": "d1cc482af4d66e2d3a2d8ff43e6656e5981599092314deaf926234a1693b3884"
+  },
+  "off": {
+    "converted_functions": 0,
+    "bolt_sha256": "0d1be8084a38436c2cbaa6b98ad069c7b0b27a32a5b15060f05bff91420f8e67",
+    "output_sha256": "d1cc482af4d66e2d3a2d8ff43e6656e5981599092314deaf926234a1693b3884"
+  },
+  "v1": {
+    "converted_functions": 32,
+    "bolt_sha256": "91bc7777305448ddc2e04d19bc7ca994c2be66ee0c33524e739d06afed7a1c67",
+    "output_sha256": "d1cc482af4d66e2d3a2d8ff43e6656e5981599092314deaf926234a1693b3884"
+  },
+  "v2": {
+    "converted_functions": 160,
+    "bolt_sha256": "0d1be8084a38436c2cbaa6b98ad069c7b0b27a32a5b15060f05bff91420f8e67",
+    "output_sha256": "d1cc482af4d66e2d3a2d8ff43e6656e5981599092314deaf926234a1693b3884"
+  }
+}

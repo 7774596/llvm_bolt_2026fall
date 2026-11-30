@@ -1,0 +1,3 @@
+288662734856262656
+[ perf record: Woken up 2 times to write data ]
+[ perf record: Captured and wrote 0.323 MB /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/experiment/scalar-runs.perf.data (386 samples) ]

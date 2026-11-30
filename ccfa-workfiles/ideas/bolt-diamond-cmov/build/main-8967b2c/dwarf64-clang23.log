@@ -1,0 +1,10 @@
+llvm-lit: /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/utils/lit/lit/llvm/config.py:578: note: using clang: /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/clang23/sysroot/usr/lib/llvm-23/bin/clang
+llvm-lit: /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/src/llvm/utils/lit/lit/llvm/config.py:578: note: using ld.lld: /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/obj/bin/ld.lld
+-- Testing: 1 of 784 tests, 1 workers --
+PASS: BOLT :: X86/dwarf64-split-dwarf.test (1 of 1)
+
+Testing Time: 0.10s
+
+Total Discovered Tests: 773
+  Excluded: 772 (99.87%)
+  Passed  :   1 (0.13%)

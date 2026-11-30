@@ -1,0 +1,252 @@
+# BOLT SHA-256 0d1be8084a38436c2cbaa6b98ad069c7b0b27a32a5b15060f05bff91420f8e67
+# /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/llvm-x86/bin/llvm-bolt /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/experiment/select.original --data /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/experiment/projection-runs.fdata -o /data/sza/llvm-bolt/ccfa-workfiles/ideas/bolt-diamond-cmov/build/compat-v2/projection-runs.diamond --cmov-conversion --verify-cfg --lite=0 --bolt-info=false -v=2 --cmov-conversion-diamond
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: 5b10d2d74929eae78912771222c9855af97496f4
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0xc00000, offset 0x800000
+BOLT-INFO: marking .init_array as GNU_RELRO
+BOLT-INFO: marking .fini_array as GNU_RELRO
+BOLT-INFO: marking .dynamic as GNU_RELRO
+BOLT-INFO: marking .got as GNU_RELRO
+BOLT-INFO: enabling relocation mode
+BOLT-WARNING: ignoring symbol __bss_start at 0x404050, which lies outside .bss
+BOLT-INFO: setting size of function _init(*2) to 27 (was 0)
+BOLT-INFO: setting size of function __BOLT_PSEUDO_.plt to 16 (was 0)
+BOLT-INFO: setting size of function __stack_chk_fail@PLT to 16 (was 0)
+BOLT-INFO: setting size of function strcmp@PLT to 16 (was 0)
+BOLT-INFO: setting size of function __printf_chk@PLT to 16 (was 0)
+BOLT-INFO: setting size of function strtoul@PLT to 16 (was 0)
+BOLT-INFO: setting size of function __fprintf_chk@PLT to 16 (was 0)
+BOLT-INFO: setting size of function deregister_tm_clones/1(*2) to 48 (was 0)
+BOLT-INFO: setting size of function register_tm_clones/1(*2) to 64 (was 0)
+BOLT-INFO: setting size of function __do_global_dtors_aux/1(*2) to 48 (was 0)
+BOLT-INFO: setting size of function frame_dummy/1(*2) to 16 (was 0)
+BOLT-INFO: setting size of function _fini(*2) to 13 (was 0)
+BOLT-INFO: pre-processing profile using branch profile reader
+BOLT-INFO: rejected potential indirect tail call in BOLT-INFO: rejected potential indirect tail call in function function deregister_tm_clones/1(*2)register_tm_clones/1(*2) in basic block  in basic block .LFT6.LFT12.
+.
+BOLT-WARNING: failed to post-process indirect branches for BOLT-WARNING: failed to post-process indirect branches for deregister_tm_clones/1(*2)register_tm_clones/1(*2)
+
+BOLT-INFO: Starting pass: estimate-edge-counts
+BOLT-INFO: Finished pass: estimate-edge-counts
+BOLT-INFO: Starting pass: set dyno-stats before optimizations
+BOLT-INFO: Finished pass: set dyno-stats before optimizations
+BOLT-INFO: Starting pass: print-stats
+BOLT-INFO: 3 out of 12 functions in the binary (25.0%) have non-empty execution profile
+BOLT-INFO: profile for 1 objects was ignored
+BOLT-INFO: Finished pass: print-stats
+BOLT-INFO: Starting pass: profile-quality-stats
+BOLT-INFO: profile quality metrics for the hottest 3 functions (reporting top 5% values): Non-trivial CFG discontinuity observed in function main
+Non-trivial CFG discontinuity observed in function select_projection
+function CFG discontinuity 100.00%; 
+abbreviations: EC = execution count, POS BBs = positive EC BBs
+distribution of NUM(unreachable POS BBs) per function
+  Length     : 3
+  MAX        : 4
+  TOP 1%     : 4
+  TOP 5%     : 4
+  TOP 10%    : 4
+  TOP 20%    : 4
+  TOP 50%    : 1
+  TOP 80%    : 0
+  MIN        : 0
+distribution of SUM_EC(unreachable POS BBs) per function
+  Length     : 3
+  MAX        : 16608
+  TOP 1%     : 16608
+  TOP 5%     : 16608
+  TOP 10%    : 16608
+  TOP 20%    : 16608
+  TOP 50%    : 191
+  TOP 80%    : 0
+  MIN        : 0
+distribution of [(SUM_EC(unreachable POS BBs) / SUM_EC(all POS BBs))] per function
+  Length     : 3
+  MAX        : 100.00%
+  TOP 1%     : 100.00%
+  TOP 5%     : 100.00%
+  TOP 10%    : 100.00%
+  TOP 20%    : 100.00%
+  TOP 50%    : 100.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+call graph flow conservation gap 0.00%; 
+distribution of function entry flow conservation gaps
+  Length     : 3
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+CFG flow conservation gap 2.52% (weighted) 4.02% (worst); distribution of weighted CFG flow conservation gaps
+  Length     : 3
+  MAX        : 2.52%
+  TOP 1%     : 2.52%
+  TOP 5%     : 2.52%
+  TOP 10%    : 2.52%
+  TOP 20%    : 2.52%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+Consider only blocks with execution counts > 500:
+distribution of worst block flow conservation gap per function 
+  Length     : 3
+  MAX        : 4.02%
+  TOP 1%     : 4.02%
+  TOP 5%     : 4.02%
+  TOP 10%    : 4.02%
+  TOP 20%    : 4.02%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of worst block flow conservation gap (absolute value) per function
+  Length     : 3
+  MAX        : 115
+  TOP 1%     : 115
+  TOP 5%     : 115
+  TOP 10%    : 115
+  TOP 20%    : 115
+  TOP 50%    : 0
+  TOP 80%    : 0
+  MIN        : 0
+exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+distribution of exception handling usage as a fraction of total BBEC of each function
+  Length     : 3
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+distribution of exception handling usage as a fraction of total InvokeEC of each function
+  Length     : 3
+  MAX        : 0.00%
+  TOP 1%     : 0.00%
+  TOP 5%     : 0.00%
+  TOP 10%    : 0.00%
+  TOP 20%    : 0.00%
+  TOP 50%    : 0.00%
+  TOP 80%    : 0.00%
+  MIN        : 0.00%
+BOLT-INFO: Finished pass: profile-quality-stats
+BOLT-INFO: Starting pass: validate-internal-calls
+BOLT-INFO: Finished pass: validate-internal-calls
+BOLT-INFO: Starting pass: validate-mem-refs
+BOLT-INFO: Finished pass: validate-mem-refs
+BOLT-INFO: Starting pass: shorten-instructions
+BOLT-INFO: 13 instructions were shortened
+BOLT-INFO: Finished pass: shorten-instructions
+BOLT-INFO: Starting pass: remove-nops
+BOLT-INFO: Finished pass: remove-nops
+BOLT-INFO: Starting pass: normalize CFG
+BOLT-INFO: removed 3 empty blocks
+BOLT-INFO: Finished pass: normalize CFG
+BOLT-INFO: Starting pass: strip-rep-ret
+BOLT-INFO: Finished pass: strip-rep-ret
+BOLT-INFO: Starting pass: indirect-call-promotion
+BOLT-INFO: Finished pass: indirect-call-promotion
+BOLT-INFO: Starting pass: inlining
+BOLT-INFO: Finished pass: inlining
+BOLT-INFO: Starting pass: plt-call-optimization
+BOLT-INFO: Finished pass: plt-call-optimization
+BOLT-INFO: Starting pass: reorder-blocks
+BOLT-INFO: Finished pass: reorder-blocks
+BOLT-INFO: Starting pass: eliminate-unreachable
+BOLT-INFO: Finished pass: eliminate-unreachable
+BOLT-INFO: Starting pass: split-functions
+BOLT-INFO: Finished pass: split-functions
+BOLT-INFO: Starting pass: loop-inversion-opt
+BOLT-INFO: Finished pass: loop-inversion-opt
+BOLT-INFO: Starting pass: tail-duplication
+BOLT-INFO: Finished pass: tail-duplication
+BOLT-INFO: Starting pass: CMOV conversion
+BOLT-INFO: CMOVConversion: _init(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: main, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: _start, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: _dl_relocate_static_pie, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: __do_global_dtors_aux/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: frame_dummy/1(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: select_scalar, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion: select_projection, converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVDiamond: select_projection, converted static 0/1 (0.00%) hammock(s) into CMOV sequences, with dynamic execution count 0/5421 (0.00%), saving 0/3 (0.00%) mispredictions
+BOLT-INFO: CMOVConversion: _fini(*2), converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVConversion total: converted static 0/0 (nan) hammock(s) into CMOV sequences, with dynamic execution count 0/0 (nan), saving 0/0 (nan) mispredictions
+BOLT-INFO: CMOVDiamond total: converted static 0/1 (0.00%) hammock(s) into CMOV sequences, with dynamic execution count 0/5421 (0.00%), saving 0/3 (0.00%) mispredictions
+BOLT-INFO: Finished pass: CMOV conversion
+BOLT-INFO: Starting pass: fix-branches
+BOLT-INFO: Finished pass: fix-branches
+BOLT-INFO: Starting pass: reorder-functions
+BOLT-INFO: Finished pass: reorder-functions
+BOLT-INFO: Starting pass: populate-output-functions
+BOLT-INFO: Finished pass: populate-output-functions
+BOLT-INFO: Starting pass: split-functions
+BOLT-INFO: Finished pass: split-functions
+BOLT-INFO: Starting pass: simplify-conditional-tail-calls
+BOLT-INFO: Finished pass: simplify-conditional-tail-calls
+BOLT-INFO: Starting pass: peepholes
+BOLT-INFO: Finished pass: peepholes
+BOLT-INFO: Starting pass: assign-sections
+BOLT-INFO: Finished pass: assign-sections
+BOLT-INFO: Starting pass: aligner
+BOLT-INFO: Finished pass: aligner
+BOLT-INFO: Starting pass: reorder-data
+BOLT-INFO: Finished pass: reorder-data
+BOLT-INFO: Starting pass: patch-entries
+BOLT-INFO: Finished pass: patch-entries
+BOLT-INFO: Starting pass: finalize-functions
+BOLT-INFO: Finished pass: finalize-functions
+BOLT-INFO: Starting pass: frame-optimizer
+BOLT-INFO: Finished pass: frame-optimizer
+BOLT-INFO: Starting pass: alloc-combiner
+BOLT-INFO: Finished pass: alloc-combiner
+BOLT-INFO: Starting pass: retpoline-insertion
+BOLT-INFO: Finished pass: retpoline-insertion
+BOLT-INFO: Starting pass: inst-lowering
+BOLT-INFO: Finished pass: inst-lowering
+BOLT-INFO: Starting pass: lower-annotations
+BOLT-INFO: Finished pass: lower-annotations
+BOLT-INFO: Starting pass: clean-mc-state
+BOLT-INFO: Finished pass: clean-mc-state
+BOLT-INFO: patched build-id (flipped last bit)
+BOLT: writing new section .init_array
+ data at 0x5a78f89b5320
+ of size 8
+ at offset 11792 with content size 8
+BOLT: writing new section .fini_array
+ data at 0x5a78f898b8d0
+ of size 8
+ at offset 11800 with content size 8
+BOLT: writing new section .text
+ data at 0x79904da00000
+ of size 1194
+ at offset 10485760 with content size 1194
+BOLT: writing new section .text.cold
+ data at 0x5a78f89b5340
+ of size 269
+ at offset 10486976 with content size 269
+BOLT: writing new section .bolt.new.eh_frame
+ data at 0x799058002070
+ of size 136
+ at offset 10487248 with content size 136
+BOLT: writing new section .relocated.eh_frame
+ data at 0x5a78f89a0960
+ of size 176
+ at offset 10487384 with content size 176
+BOLT-INFO: not writing section header for section .init_array
+BOLT-INFO: not writing section header for section .fini_array
+BOLT-INFO: writing section header for .text
+BOLT-INFO: writing section header for .text.cold
+BOLT-INFO: writing section header for .eh_frame
+BOLT-INFO: writing section header for .eh_frame_hdr
+BOLT-INFO: setting _end to 0xe0074c
+BOLT-INFO: not writing section header for section .init_array
+BOLT-INFO: not writing section header for section .fini_array
+BOLT-INFO: writing section header for .text
+BOLT-INFO: writing section header for .text.cold
+BOLT-INFO: writing section header for .eh_frame
+BOLT-INFO: writing section header for .eh_frame_hdr

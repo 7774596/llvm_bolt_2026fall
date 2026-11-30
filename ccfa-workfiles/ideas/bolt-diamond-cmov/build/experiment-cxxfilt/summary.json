@@ -1,0 +1,40 @@
+{
+  "corpus": {
+    "train": {
+      "lines": 94008,
+      "sha256": "f1312dc93e4a7371dc8c269f1879a06a35dc34548aacd78dea788ab96b40f098"
+    },
+    "test": {
+      "lines": 20000,
+      "sha256": "f11b3d6e74afbe662f6c10de4b6482ba3f26020b8002352bf545f84971071da8"
+    }
+  },
+  "train_repetitions": 32,
+  "tool_sha256": {
+    "v1": "91bc7777305448ddc2e04d19bc7ca994c2be66ee0c33524e739d06afed7a1c67",
+    "v2": "0d1be8084a38436c2cbaa6b98ad069c7b0b27a32a5b15060f05bff91420f8e67"
+  },
+  "elf_sha256": {
+    "original": "a3284ce88ab6d4883c3eda378a644cef721c6038af99caff2d7b32ed2034938b",
+    "off": "c62782ce879d4f1c8b33ed5c36b54fd745c2ca3984bb9940fd9d1c793eb5a13c",
+    "v1": "c62782ce879d4f1c8b33ed5c36b54fd745c2ca3984bb9940fd9d1c793eb5a13c",
+    "v2": "c62782ce879d4f1c8b33ed5c36b54fd745c2ca3984bb9940fd9d1c793eb5a13c"
+  },
+  "stdout_sha256": {
+    "original": "ed38dce83081abc31ae92601cc57bf1e4ad17ac3023f16ae4b818683e0135a0f",
+    "off": "ed38dce83081abc31ae92601cc57bf1e4ad17ac3023f16ae4b818683e0135a0f",
+    "v1": "ed38dce83081abc31ae92601cc57bf1e4ad17ac3023f16ae4b818683e0135a0f",
+    "v2": "ed38dce83081abc31ae92601cc57bf1e4ad17ac3023f16ae4b818683e0135a0f"
+  },
+  "profile_sha256": "99d172fbfd64075db1a3a36ec05cac3e0d328558ef2276d69c2460f6a82381b8",
+  "diamonds": {
+    "v1": {
+      "converted": 0,
+      "candidates": 0
+    },
+    "v2": {
+      "converted": 0,
+      "candidates": 0
+    }
+  }
+}
