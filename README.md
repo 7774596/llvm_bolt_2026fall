@@ -1,3 +1,26 @@
+# LLVM BOLT 完整菱形分支 CMOV 优化（llvm_bolt_2026fall）
+
+LLVM BOLT Full-Diamond CMOV Conversion
+
+本课程项目扩展 BOLT 的 x86 CMOV 转换，在执行 profile 显示分支较难预测且满足安全条件时，将完整菱形分支改写为条件移动。
+
+## 分支
+
+- `master` 保留原始 `llvm-project` 基线 `llvmorg-23.1.6`（`5b10d2d74929eae78912771222c9855af97496f4`）。
+- `feat/bolt-diamond-cmov` 是默认分支，包含完整代码改动、测试、文档与轻量实验证据，并在 `master` 基线上保留三项独立提交。
+
+## 项目材料
+
+- **[项目材料总索引](ccfa-workfiles/ideas/bolt-diamond-cmov/materials-index.md)**
+- **[独立实验报告](ccfa-workfiles/ideas/bolt-diamond-cmov/experiment-report.md)**
+- [设计文档](ccfa-workfiles/ideas/bolt-diamond-cmov/design.md)
+- [完整改动报告](ccfa-workfiles/ideas/bolt-diamond-cmov/change-report.md)
+- [最终代码补丁](ccfa-workfiles/ideas/bolt-diamond-cmov/cmov-diamond.patch)
+
+完整离线交付包 `bolt-diamond-submission-with-reports.tar.gz`（约 153 MiB）包含主线与冻结基线两版预编译 `llvm-bolt`、两份 Docker 镜像归档和原始实验材料。下载交付包及校验文件 `submission-with-reports.sha256` 后，在同一目录执行 `sha256sum -c submission-with-reports.sha256`。[GitHub Release submission-2026-11-30](https://github.com/7774596/llvm_bolt_2026fall/releases/tag/submission-2026-11-30)
+
+---
+
 # The LLVM Compiler Infrastructure
 
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/llvm/llvm-project/badge)](https://securityscorecards.dev/viewer/?uri=github.com/llvm/llvm-project)

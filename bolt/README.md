@@ -1,3 +1,7 @@
+> 课程项目概览和离线交付包见[仓库 README](../README.md)。\
+> 代码、脚本与复现材料见[项目材料总索引](../ccfa-workfiles/ideas/bolt-diamond-cmov/materials-index.md)。\
+> 测量方法、结果与验证范围见[独立实验报告](../ccfa-workfiles/ideas/bolt-diamond-cmov/experiment-report.md)。
+
 # BOLT
 
 BOLT is a post-link optimizer developed to speed up large applications.
