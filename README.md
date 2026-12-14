@@ -7,7 +7,7 @@ LLVM BOLT Full-Diamond CMOV Conversion
 ## 分支
 
 - `master` 保留原始 `llvm-project` 基线 `llvmorg-23.1.6`（`5b10d2d74929eae78912771222c9855af97496f4`）。
-- `feat/bolt-diamond-cmov` 是默认分支，包含完整代码改动、测试、文档与轻量实验证据，并在 `master` 基线上保留三项独立提交。
+- `feat/bolt-diamond-cmov` 是默认分支，包含完整代码改动、测试、文档与轻量实验证据。
 
 ## 项目材料
 
@@ -17,7 +17,17 @@ LLVM BOLT Full-Diamond CMOV Conversion
 - [完整改动报告](ccfa-workfiles/ideas/bolt-diamond-cmov/change-report.md)
 - [最终代码补丁](ccfa-workfiles/ideas/bolt-diamond-cmov/cmov-diamond.patch)
 
-完整离线交付包 `bolt-diamond-submission-with-reports.tar.gz`（约 153 MiB）包含主线与冻结基线两版预编译 `llvm-bolt`、两份 Docker 镜像归档和原始实验材料。下载交付包及校验文件 `submission-with-reports.sha256` 后，在同一目录执行 `sha256sum -c submission-with-reports.sha256`。[GitHub Release submission-2026-11-30](https://github.com/7774596/llvm_bolt_2026fall/releases/tag/submission-2026-11-30)
+[下载项目一完整提交包](https://github.com/7774596/llvm_bolt_2026fall/releases/tag/project1-final)（约 153 MiB）。包内含代码补丁、设计文档、两版预编译 `llvm-bolt`、Docker 镜像、一键测试脚本和原始实验数据。
+
+将 `bolt-diamond-project1-final.tar.gz` 和 `project1-final.sha256` 下载到同一目录。在可用 Docker 的 x86-64 Linux 主机上执行以下命令，全部通过时会看到 10 行 `PASS`。
+
+```bash
+sha256sum -c project1-final.sha256
+tar -xzf bolt-diamond-project1-final.tar.gz
+cd bolt-diamond-submission/ccfa-workfiles/ideas/bolt-diamond-cmov
+docker load -i build/main-8967b2c/delivery/bolt-diamond-amd64.tar
+docker run --rm --network none bolt-diamond:main-8967b2c
+```
 
 ---
 

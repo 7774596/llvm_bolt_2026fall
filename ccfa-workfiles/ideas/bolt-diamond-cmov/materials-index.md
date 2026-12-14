@@ -4,25 +4,27 @@
 
 ## 下载与解压
 
-在工作区打开[交付文件目录](build/delivery/)，可按下表文件名定位两个压缩包及各自的校验文件。
+在[交付文件目录](build/delivery/)中，第一行是本次提交包，其余版本保留供查阅。
 
 | 文件名 | 适用场景 |
 | --- | --- |
-| `bolt-diamond-submission-with-reports.tar.gz` · `submission-with-reports.sha256` | 课程移交优先使用。含本索引、独立实验报告、两份镜像、补丁和实验依据。 |
+| `bolt-diamond-project1-final.tar.gz` · `project1-final.sha256` | **项目一提交包**，含署名设计文档、代码补丁、主线 Docker 镜像、一键测试脚本和实验数据。 |
+| `bolt-diamond-project1-checked.tar.gz` · `project1-checked.sha256` | 项目一验收时的版本，保留含早期方案附录的设计文档。 |
+| `bolt-diamond-submission-with-reports.tar.gz` · `submission-with-reports.sha256` | 11 月 30 日含独立实验报告的交付版本，保留当时的设计文档。 |
 | `bolt-diamond-submission.tar.gz` · `submission.sha256` | 追溯先前交付的版本。内含设计文档、完整改动报告及对应证据。 |
 
-这四个文件在压缩包外层分发。将选中的压缩包与对应校验文件放在同一目录，新版执行 `sha256sum -c submission-with-reports.sha256`，原包执行 `sha256sum -c submission.sha256`。解压后看包根目录的 `README.md`，并可用 `sha256sum -c SHA256SUMS` 验证包内材料。以下各表使用工作区和新版解压包共用的相对路径。
+把提交包和对应的校验文件放在同一目录，运行 `sha256sum -c project1-final.sha256`。解压后，按包根目录的 `README.md` 启动容器，用 `sha256sum -c SHA256SUMS` 验证包内材料。以下各表使用工作区和新版解压包共用的相对路径。
 
 ## 按交付项查找
 
 | 要做的事 | 材料 |
 | --- | --- |
-| 理解优化针对的问题、合适的负载及触发条件 | [设计文档](design.md) 保留初步方案、最终设计、局限性和首轮环境核验。 |
+| 理解优化针对的问题、合适的负载及触发条件 | [设计文档](design.md) 从像素混合讲解菱形分支的识别与改写，并对比热点循环和完整 PNG 读写的效果。 |
 | 阅读本次实验与结论 | [实验报告](experiment-report.md) 集中说明负载、对照组、原始证据、性能结果和验证边界。 |
 | 检查实现过程或从源码复现 | [完整改动报告](change-report.md) 涵盖最终实现、第一版记录、两套工具链和复跑命令。[最终代码 patch](cmov-diamond.patch) 可应用于上述两个提交。 |
 | 用主线镜像验收 | [主线 Docker 归档](build/main-8967b2c/delivery/bolt-diamond-amd64.tar) · [镜像校验文件](build/main-8967b2c/delivery/SHA256SUMS) · [十组回放日志](build/main-8967b2c/delivery/replay.log) |
 | 复核冻结版本 | [23.1.6 Docker 归档](build/delivery/bolt-diamond-amd64.tar) · [镜像校验文件](build/delivery/SHA256SUMS) · [十组回放日志](build/delivery/replay.log) |
-| 在另一台机器上运行或重建镜像 | [镜像使用说明](container/README.md) · [构建及归档验证脚本](container/build.sh) · [镜像默认回放脚本](container/replay.sh)。两份归档均已用镜像工具回读并在隔离环境中执行，原宿主机受 Docker socket 权限限制。 |
+| 在另一台机器上运行或重建镜像 | [镜像使用说明](container/README.md) · [构建及归档验证脚本](container/build.sh) · [镜像默认回放脚本](container/replay.sh)。两份镜像均已回读并隔离运行。12 月 10 日另做了[主线原生 Docker 验收](build/delivery/project1-check-2026-12-10/docker.log)，并在两个源码基线上[重新应用补丁、复跑 CMOV 测试](build/delivery/project1-check-2026-12-10/patch.log)。 |
 
 ## 上游对照、实现和工具版本
 
@@ -59,7 +61,7 @@ CSV 的每一行是一次进程级测量。JSON 提供配对统计、置信区�
 
 ## 环境、复现与历次记录
 
-- **2026-11-27，选题和环境。** 可核对[设计和环境核验](design.md)、[首次 CMOV 测试](build/llvm-x86/cmov-lit.log)、[首次 perf2bolt 聚合](build/llvm-x86/perf2bolt-smoke.log)和[基线重写输出](build/llvm-x86/rewrite-smoke.log)。
+- **选题和环境。** 可核对[优化设计](design.md)、[首次 CMOV 测试](build/llvm-x86/cmov-lit.log)、[首次 perf2bolt 聚合](build/llvm-x86/perf2bolt-smoke.log)和[基线重写输出](build/llvm-x86/rewrite-smoke.log)。
 - **2026-11-28，工作区迁移和首轮实现。** 迁移后重新配置 CMake 并重跑既有 CMOV 测试，见[迁移配置日志](build/llvm-x86/relocation-configure.log)和[迁移后测试](build/llvm-x86/relocation-cmov-lit.log)。第一版改动记录、性能统计与当时的验收状态保存在[完整改动报告](change-report.md)。对应的[CMOV 单项日志](build/llvm-x86/diamond-lit.log)、[原 X86 套件日志](build/llvm-x86/diamond-x86-lit.log)和[DWARF 失败详情](build/llvm-x86/diamond-dwarf4-lit.log)可用于追溯首轮工具链与最终结果的差异。
 - **2026-11-30，主线构建和最终验证。** [源码提交与下载哈希](build/main-8967b2c/source-commit.txt)、[补丁应用记录](build/main-8967b2c/patched-source.log)、[主线构建脚本](build/main-8967b2c/build-main.sh)、[构建日志](build/main-8967b2c/build.log)和[运行库哈希](build/main-8967b2c/runtime.sha256)可核对版本和环境。[完整改动报告](change-report.md)给出冻结版构建、各类性能实验及功能检查的复现入口。
 - **工作区与解压包。** 提交包保留上述文档、脚本、二进制、记录及源码引用的相对路径。工作区另存完整 LLVM 检出、CMake/Ninja 构建树、工具链 sysroot、源码解包目录和开发阶段的试跑。需要重新编译整套 LLVM 或运行全套 lit 时，按[主线工具链说明](build/main-8967b2c/toolchain-and-tests.txt)或[冻结版配置](change-report.md)准备对应的完整源码。使用[镜像回放](container/README.md)只需导入目标版本镜像和运行默认命令。

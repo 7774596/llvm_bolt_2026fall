@@ -1,0 +1,10 @@
+PASS  scalar     64  shuffled   converted=1
+PASS  scalar     64  runs       converted=0
+PASS  projection 64  shuffled   converted=1
+PASS  projection 64  runs       converted=0
+PASS  blend      Og  shuffled   converted=1
+PASS  blend      Og  runs       converted=0
+PASS  blend      O2  shuffled   converted=0
+PASS  llvm-cxxfilt on held-out symbols, converted=0
+PASS  pngtest -Og on two LLVM documentation images
+PASS  pngtest -O2 on two LLVM documentation images

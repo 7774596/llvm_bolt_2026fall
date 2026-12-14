@@ -68,7 +68,7 @@ Intel Xeon Platinum 8558，逻辑 CPU 8，宿主机未独占。每轮 262,144 �
 ## 交付与复现
 
 - [最终代码 patch](cmov-diamond.patch) 包含 pass、头文件和两个 lit 测试，4 个文件、578 行新增。已从冻结提交提取原文件，应用 patch 并逐文件对照工作树。patch SHA-256 为 `5a4cea7605a49f0b2ed349e554cd722887415282f1b6b4baf3da8b41e1168349`。[第一版对照 patch](build/revision1/cmov-diamond.patch)
-- [固定版本镜像](build/delivery/bolt-diamond-amd64.tar) 标签为 `bolt-diamond:23.1.6-v2`，[主线快照镜像](build/main-8967b2c/delivery/bolt-diamond-amd64.tar) 标签为 `bolt-diamond:main-8967b2c`，均为 linux/amd64。内含最终版 BOLT、测试程序、真实采集的 profile 与回放脚本，可离线验证。从归档回读后在独立用户、网络和进程命名空间中执行，两份归档各 10/10 组通过，包含真实 libpng 命中和跳过两组。宿主机 Docker socket 权限不足，实际 daemon 的 `docker load/run` 尚未执行。[镜像说明与本地构建方法](container/README.md) · [镜像校验文件](build/delivery/SHA256SUMS) · [固定版回放日志](build/delivery/replay.log) · [主线回放日志](build/main-8967b2c/delivery/replay.log)
+- [固定版本镜像](build/delivery/bolt-diamond-amd64.tar) 标签为 `bolt-diamond:23.1.6-v2`，[主线快照镜像](build/main-8967b2c/delivery/bolt-diamond-amd64.tar) 标签为 `bolt-diamond:main-8967b2c`，均为 linux/amd64。内含最终版 BOLT、测试程序、真实采集的 profile 与回放脚本，可离线验证。从归档回读后在独立用户、网络和进程命名空间中执行，两份归档各 10/10 组通过，包含真实 libpng 命中和跳过两组。11 月 30 日宿主机 Docker socket 权限不足。12 月 10 日，主线镜像在临时私有 Docker daemon 中完成加载和十组回放。[当次 Docker 记录](build/delivery/project1-check-2026-12-10/docker.log) [镜像说明与本地构建方法](container/README.md) · [镜像校验文件](build/delivery/SHA256SUMS) · [固定版回放日志](build/delivery/replay.log) · [主线回放日志](build/main-8967b2c/delivery/replay.log)
 - [最终 llvm-bolt](build/llvm-x86/bin/llvm-bolt) 的 SHA-256 为 `0d1be8084a38436c2cbaa6b98ad069c7b0b27a32a5b15060f05bff91420f8e67`。开启断言，构建参数见下方首轮配置，两版共享固定基线。
 
 在有 Docker 的 x86-64 Linux 机器上，从本项目实验目录运行以下命令。

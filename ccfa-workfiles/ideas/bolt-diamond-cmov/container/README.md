@@ -18,6 +18,12 @@ docker run --rm --network none bolt-diamond:main-8967b2c
 
 镜像包含 `llvm-bolt`、`llvm-objdump`、测试程序及源代码、实测 fdata、BusyBox、运行时动态库和许可证。两个标签各自包含对应 LLVM 版本编译的 BOLT 与 llvm-objdump。构建脚本会将 BusyBox 与运行时库的 Ubuntu 包名、版本写入镜像内 `/opt/bolt/packages.tsv`，许可证放在 `/usr/share/doc` 和 `/usr/share/common-licenses`。
 
+## 2026-12-10 主线镜像验收
+
+从课程提交包提取主线镜像，使用 Docker 28.2.2 实际加载并运行镜像自带的默认命令。回放打印十行 `PASS`，最后一行为 `PASS  pngtest -O2 on two LLVM documentation images`，退出码为 0。上面的简短命令供有可用 Docker daemon 的 x86-64 Linux 主机使用。
+
+本机账号无法连接共享 Docker socket，验收使用临时私有 daemon 与系统 runc。用户命名空间只映射单个 GID，且无法读取宿主 AppArmor 配置，因此这次容器运行额外挂载私有命名空间的 `/dev/pts`，并仅对该容器指定 `--security-opt=apparmor=unconfined`。上述两个参数属于本次私有环境的运行条件。另从镜像归档独立读取配置，在隔离的 OCI 根文件系统中执行其默认命令，也通过十组测试。[Docker 实跑记录](../build/delivery/project1-check-2026-12-10/docker.log) · [独立回放输出](../build/delivery/project1-check-2026-12-10/oci-replay.log)
+
 ## 从宿主机构建归档
 
 构建脚本使用 Ubuntu 22.04 x86-64、静态 BusyBox、GNU tar、Python 3、umoci、skopeo 和 bubblewrap。需要已有 BOLT 可执行文件、对应负载的输入 ELF、实测 profile 和符号语料，以及宿主机用户命名空间支持。在已有实验结果的项目目录可以直接重建归档。

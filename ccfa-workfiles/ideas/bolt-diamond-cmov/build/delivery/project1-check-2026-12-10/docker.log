@@ -1,0 +1,53 @@
+LLVM BOLT course artifact acceptance, 2026-12-10, CPU only
+
+Input archive SHA-256
+00f105428ffd2b421d01add89a7bcceb22c9e224b2e42580dabb4cfad536372d  bolt-diamond-submission-with-reports.tar.gz
+Nested image path
+bolt-diamond-submission/ccfa-workfiles/ideas/bolt-diamond-cmov/build/main-8967b2c/delivery/bolt-diamond-amd64.tar
+Nested image SHA-256
+ec9e72c1dbed59e597508b526a13b18f2bd522c4333dbcf043a29d29ac60a34d  bolt-diamond-amd64.tar
+Both SHA-256 checks completed successfully.
+Image: linux/amd64 sha256:924c65445d1ee9a35ebe1ac123de5c00dd6db8ca767c9b4e1a6cf8bf4cbe0cde bolt-diamond:main-8967b2c
+Entrypoint: none; Cmd: /opt/bolt/replay.sh; WorkingDir: /opt/bolt.
+Stock Docker Engine 28.2.2, containerd 1.7.28, runc 1.3.3. Host account had no Docker socket access.
+The daemon used a private user/mount/network/PID/IPC namespace, private temporary socket and data-root, private devpts, vfs, and a delegated transient user cgroup.
+Direct run in this private daemon without adaptation hit a Docker AppArmor profile access error. The apparmor=unconfined flag below overrides only the private container's Docker AppArmor policy. Single-GID mapping required devpts mounted inside the private mount namespace with gid=0. This run used the stock runtime, the image's default command and default seccomp; it did not use a privileged container.
+Verified docker command (the source devpts exists only in the private namespace):
+docker load < bolt-diamond-amd64.tar
+docker run --rm --network none --mount type=bind,src=/run/bolt-user/pts,dst=/dev/pts --security-opt=apparmor=unconfined bolt-diamond:main-8967b2c
+
+Load:
+Loaded image: bolt-diamond:main-8967b2c
+
+Default Docker replay (repeated twice):
+PASS  scalar     64  shuffled   converted=1
+PASS  scalar     64  runs       converted=0
+PASS  projection 64  shuffled   converted=1
+PASS  projection 64  runs       converted=0
+PASS  blend      Og  shuffled   converted=1
+PASS  blend      Og  runs       converted=0
+PASS  blend      O2  shuffled   converted=0
+PASS  llvm-cxxfilt on held-out symbols, converted=0
+PASS  pngtest -Og on two LLVM documentation images
+PASS  pngtest -O2 on two LLVM documentation images
+
+Inside Docker:
+LLVM (http://llvm.org/):
+  LLVM version 24.0.0git
+  Optimized build with assertions.
+BOLT revision 8967b2cf0f306f1cbcc6fe22223fd40447972fc3
+
+  Registered Targets:
+    x86    - 32-bit X86: Pentium-Pro and above
+    x86-64 - 64-bit X86: EM64T and AMD64
+d9dc9abcc7a257e84c35c217f8b74636229f47fb8a11fb91fbceca56a131992e  /usr/bin/llvm-bolt
+a437d96c0390e024edb7ab0ddb5d2301c0856b6ad2d7c3a5816b6cd8958fa7c4  /usr/bin/llvm-objdump
+4c518a22ab8eee95c52e1c95cf25ed2a6ca6e17fa208b680339928325aaaeaee  /opt/bolt/replay.sh
+
+Image payload: 31 /opt/bolt/SHA256SUMS entries verified. The image includes 6 original ELF workloads, training profiles, two LLVM PNG inputs, held-out C++ symbols, and the replay script plus source material.
+PNG -Og checked for a single conversion in png_setup_paeth_row; -O2 checked for zero conversions with off/on-identical ELF. Both generated PNG outputs were compared to the originals on two inputs.
+Container device inventory showed no GPU device. Network device listing showed loopback only. Private daemon shutdown completed.
+
+Independent OCI verification:
+skopeo read config from docker-archive and copied to OCI, umoci performed a rootless unpack, bwrap --unshare-all used the read-only rootfs and minimal /dev, the image WorkingDir and Env, and the exact combined Entrypoint+Cmd.
+The independent replay returned 0 and its 10 rows matched the two Docker replays. Its in-image tool version and hashes matched Docker.
