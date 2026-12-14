@@ -1,6 +1,5 @@
-> 课程项目概览和离线交付包见[仓库 README](../README.md)。\
-> 代码、脚本与复现材料见[项目材料总索引](../ccfa-workfiles/ideas/bolt-diamond-cmov/materials-index.md)。\
-> 测量方法、结果与验证范围见[独立实验报告](../ccfa-workfiles/ideas/bolt-diamond-cmov/experiment-report.md)。
+> **课程项目 · 完整菱形分支优化**\
+> [运行测试](../README.md#运行-10-组测试) · [设计文档](../ccfa-workfiles/ideas/bolt-diamond-cmov/design.md) · [实验报告](../ccfa-workfiles/ideas/bolt-diamond-cmov/experiment-report.md) · [材料索引](../ccfa-workfiles/ideas/bolt-diamond-cmov/materials-index.md)
 
 # BOLT
 

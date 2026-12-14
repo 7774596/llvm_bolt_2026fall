@@ -1,33 +1,28 @@
-# LLVM BOLT 完整菱形分支 CMOV 优化（llvm_bolt_2026fall）
+# LLVM BOLT 完整菱形分支优化
 
-LLVM BOLT Full-Diamond CMOV Conversion
+当程序根据一个条件从两个寄存器中选值时，CPU 纠正一次预测错误的代价可能远高于赋值本身。本项目为 BOLT 增加了 `--cmov-conversion-diamond` 选项。它根据运行时采样，把难预测的跳转和两条赋值路径合并为条件移动指令。
 
-本课程项目扩展 BOLT 的 x86 CMOV 转换，在执行 profile 显示分支较难预测且满足安全条件时，将完整菱形分支改写为条件移动。
+在 LLVM 主线提交 `8967b2c` 上应用补丁后，乱序像素混合的用时缩短了 **71.34%**。在 libpng 的完整读写测试中，用时变化为 **−0.25%**，95% 置信区间包含零。[实验报告](ccfa-workfiles/ideas/bolt-diamond-cmov/experiment-report.md)解释了为什么同样消除一处跳转，收益却相差这么多。
 
-## 分支
+[设计文档](ccfa-workfiles/ideas/bolt-diamond-cmov/design.md) · [代码补丁](ccfa-workfiles/ideas/bolt-diamond-cmov/cmov-diamond.patch) · [改动报告](ccfa-workfiles/ideas/bolt-diamond-cmov/change-report.md) · [材料索引](ccfa-workfiles/ideas/bolt-diamond-cmov/materials-index.md)
 
-- `master` 保留原始 `llvm-project` 基线 `llvmorg-23.1.6`（`5b10d2d74929eae78912771222c9855af97496f4`）。
-- `feat/bolt-diamond-cmov` 是默认分支，包含完整代码改动、测试、文档与轻量实验证据。
+## 运行 10 组测试
 
-## 项目材料
-
-- **[项目材料总索引](ccfa-workfiles/ideas/bolt-diamond-cmov/materials-index.md)**
-- **[独立实验报告](ccfa-workfiles/ideas/bolt-diamond-cmov/experiment-report.md)**
-- [设计文档](ccfa-workfiles/ideas/bolt-diamond-cmov/design.md)
-- [完整改动报告](ccfa-workfiles/ideas/bolt-diamond-cmov/change-report.md)
-- [最终代码补丁](ccfa-workfiles/ideas/bolt-diamond-cmov/cmov-diamond.patch)
-
-[下载项目一完整提交包](https://github.com/7774596/llvm_bolt_2026fall/releases/tag/project1-final)（约 153 MiB）。包内含代码补丁、设计文档、两版预编译 `llvm-bolt`、Docker 镜像、一键测试脚本和原始实验数据。
-
-将 `bolt-diamond-project1-final.tar.gz` 和 `project1-final.sha256` 下载到同一目录。在可用 Docker 的 x86-64 Linux 主机上执行以下命令，全部通过时会看到 10 行 `PASS`。
+从[项目一 Release](https://github.com/7774596/llvm_bolt_2026fall/releases/tag/project1-r2) 下载 [完整提交包](https://github.com/7774596/llvm_bolt_2026fall/releases/download/project1-r2/bolt-diamond-project1-r2.tar.gz)和[校验文件](https://github.com/7774596/llvm_bolt_2026fall/releases/download/project1-r2/project1-r2.sha256)。在装有 Docker 的 x86-64 Linux 主机上进入下载目录，执行以下命令。
 
 ```bash
-sha256sum -c project1-final.sha256
-tar -xzf bolt-diamond-project1-final.tar.gz
+sha256sum -c project1-r2.sha256
+tar -xzf bolt-diamond-project1-r2.tar.gz
 cd bolt-diamond-submission/ccfa-workfiles/ideas/bolt-diamond-cmov
 docker load -i build/main-8967b2c/delivery/bolt-diamond-amd64.tar
 docker run --rm --network none bolt-diamond:main-8967b2c
 ```
+
+镜像自带 BOLT、负载和采样文件。脚本会重新生成开启和关闭优化的两个版本，运行程序并核对结果。输出 **10 行 `PASS`** 且退出码为 0，表示所有测试通过。[容器说明](ccfa-workfiles/ideas/bolt-diamond-cmov/container/README.md)列出了每组测试应该改写或保留的分支。
+
+## 源码版本
+
+`master` 保留 LLVM `llvmorg-23.1.6` 的原始源码，默认分支 `feat/bolt-diamond-cmov` 在此基础上加入优化、测试和文档。同一份补丁也在[选定的 LLVM 主线提交](ccfa-workfiles/ideas/bolt-diamond-cmov/build/upstream-check/review.md)上编译并通过测试。提交包提供两个版本的预编译工具和镜像。
 
 ---
 

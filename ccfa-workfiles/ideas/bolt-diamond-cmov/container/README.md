@@ -1,49 +1,69 @@
-# Diamond CMOV 实验镜像
+# 用 Docker 验证 BOLT 的菱形分支优化
 
-冻结版本归档位于 `build/delivery/bolt-diamond-amd64.tar`，主线快照归档位于 `build/main-8967b2c/delivery/bolt-diamond-amd64.tar`。在有 Docker 的 x86-64 Linux 主机加载后，默认命令会使用已采集的 LBR profile 重写二进制并运行正确性测试。回放仅需 CPU。
+## 运行主线版
 
-在项目的 `ccfa-workfiles/ideas/bolt-diamond-cmov` 目录可以直接加载并运行镜像。
+从 [GitHub Releases](https://github.com/7774596/llvm_bolt_2026fall/releases/latest) 下载并解压完整提交包。镜像内已有 `llvm-bolt`、测试程序、输入数据和实测的分支采样文件。只需一台装有 Docker 的 x86-64 Linux 主机，测试全程使用 CPU，可离线运行。
+
+在解压得到的 `bolt-diamond-submission/` 目录执行以下命令。第一行进入项目目录，后文的命令都从这个目录运行。
 
 ```bash
-(cd build/delivery && sha256sum -c SHA256SUMS)
-docker load --input build/delivery/bolt-diamond-amd64.tar
-docker run --rm --network none bolt-diamond:23.1.6-v2
-docker run --rm bolt-diamond:23.1.6-v2 llvm-bolt --version
+cd ccfa-workfiles/ideas/bolt-diamond-cmov
 (cd build/main-8967b2c/delivery && sha256sum -c SHA256SUMS)
 docker load -i build/main-8967b2c/delivery/bolt-diamond-amd64.tar
 docker run --rm --network none bolt-diamond:main-8967b2c
 ```
 
-默认回放覆盖五个负载、十组配置。标量选择、向量投影和 32 位像素混合均使用开关关闭和开启的 BOLT 重写同一输入，再运行两种测试分布和两个种子，检查原始程序及两份重写结果。`llvm-cxxfilt` 使用 20,000 个留出的 LLVM 符号，逐字节比较原始程序与两份重写结果的标准输出。libpng 1.6.37 载入与宿主机实验相同的照片训练 profile，使用另两张 LLVM 文档插图测试 PNG 往返。它的 `-Og` 构建命中 `png_setup_paeth_row`，`-O2` 构建跳过，两组都逐字节比较输出图像。命中的目标检查 pass 计数及反汇编中的 CMOV，跳过的目标逐字节比较完整 ELF。容器内的 `/opt/bolt/SHA256SUMS` 记录工具、输入 ELF、profile 和源文件的哈希。回放输出用于验证功能和选择条件，性能数据见宿主机上的配对实验。
+**成功时会看到 10 行 `PASS`，退出码为 0。** 最后一行为 `PASS  pngtest -O2 on two LLVM documentation images`。如果想核对工具版本，运行 `docker run --rm --network none bolt-diamond:main-8967b2c llvm-bolt --version`，输出中的 BOLT 提交号以 `8967b2c` 开头。
 
-镜像包含 `llvm-bolt`、`llvm-objdump`、测试程序及源代码、实测 fdata、BusyBox、运行时动态库和许可证。两个标签各自包含对应 LLVM 版本编译的 BOLT 与 llvm-objdump。构建脚本会将 BusyBox 与运行时库的 Ubuntu 包名、版本写入镜像内 `/opt/bolt/packages.tsv`，许可证放在 `/usr/share/doc` 和 `/usr/share/common-licenses`。
+## 这 10 组测试检查什么
 
-## 2026-12-10 主线镜像验收
+容器启动后自动运行 [`/opt/bolt/replay.sh`](replay.sh)。脚本先根据 `/opt/bolt/SHA256SUMS` 校验工具和测试文件，再用同一份程序和采样数据运行两次 BOLT。两次都开启 `--cmov-conversion`，第二次额外开启 `--cmov-conversion-diamond`。脚本会执行原程序和两个改写版本，比较三者的输出。
 
-从课程提交包提取主线镜像，使用 Docker 28.2.2 实际加载并运行镜像自带的默认命令。回放打印十行 `PASS`，最后一行为 `PASS  pngtest -O2 on two LLVM documentation images`，退出码为 0。上面的简短命令供有可用 Docker daemon 的 x86-64 Linux 主机使用。
+| 负载 | 组数 | 预期结果 |
+| --- | ---: | --- |
+| 标量选择、列投影 | 4 | 两个程序各测两组。用乱序输入采样时，BOLT 改写一处跳转。用连续段输入采样时，BOLT 保留原跳转。 |
+| 像素混合（32 位选值） | 3 | `-Og` 下同样按输入顺序区分改写和跳过。`-O2` 下编译器已经生成 CMOV，BOLT 跳过。 |
+| `llvm-cxxfilt` | 1 | BOLT 跳过改写。对 20,000 个未参与采样的符号，三份程序的解码输出逐字节相同。 |
+| libpng 1.6.37 | 2 | `-Og` 下改写 `png_setup_paeth_row` 中的一处跳转，`-O2` 下跳过。用两张 LLVM 文档插图做完整读写，重编码后的文件与原程序的输出逐字节相同。 |
 
-本机账号无法连接共享 Docker socket，验收使用临时私有 daemon 与系统 runc。用户命名空间只映射单个 GID，且无法读取宿主 AppArmor 配置，因此这次容器运行额外挂载私有命名空间的 `/dev/pts`，并仅对该容器指定 `--security-opt=apparmor=unconfined`。上述两个参数属于本次私有环境的运行条件。另从镜像归档独立读取配置，在隔离的 OCI 根文件系统中执行其默认命令，也通过十组测试。[Docker 实跑记录](../build/delivery/project1-check-2026-12-10/docker.log) · [独立回放输出](../build/delivery/project1-check-2026-12-10/oci-replay.log)
+前七组测试还会分别用两个随机种子生成乱序和连续段输入，核对计算结果，再通过反汇编或转换计数判断 BOLT 是否按预期改写。输出中的 `converted=0` 表示预期保留原代码。对所有跳过改写的情况，脚本还会逐字节比较开关两种设置生成的完整可执行文件。
 
-## 从宿主机构建归档
+容器验证的是选值结果和转换条件。不同负载节省了多少时间、完整 PNG 读写使用了哪些测试照片，见[实验报告](../experiment-report.md)。
 
-构建脚本使用 Ubuntu 22.04 x86-64、静态 BusyBox、GNU tar、Python 3、umoci、skopeo 和 bubblewrap。需要已有 BOLT 可执行文件、对应负载的输入 ELF、实测 profile 和符号语料，以及宿主机用户命名空间支持。在已有实验结果的项目目录可以直接重建归档。
+主线镜像在 Docker 28.2.2 和独立解包的 OCI 环境中均通过了十组测试。Docker 测试使用私有守护进程，受用户命名空间和宿主机权限限制，额外挂载了私有 `/dev/pts`，并仅为该容器设置了 `--security-opt=apparmor=unconfined`。具体运行条件见 [Docker 测试输出](../build/delivery/project1-check-2026-12-10/docker.log)和 [OCI 测试输出](../build/delivery/project1-check-2026-12-10/oci-replay.log)。
+
+## 对照 LLVM 23.1.6
+
+固定版镜像使用 `llvmorg-23.1.6` 编译的工具，测试程序、输入和采样数据与主线版相同。
 
 ```bash
+(cd build/delivery && sha256sum -c SHA256SUMS)
+docker load -i build/delivery/bolt-diamond-amd64.tar
+docker run --rm --network none bolt-diamond:23.1.6-v2
+```
+
+## 从提交包重建镜像
+
+[构建脚本](build.sh)使用 Ubuntu 22.04 x86-64 上的静态 BusyBox、GNU tar、Python 3、umoci、skopeo 和 bubblewrap。宿主机需支持非特权用户命名空间。脚本直接读取提交包中的工具和实验文件，构建时无需连接镜像仓库或 Docker 守护进程。
+
+下面两条命令分别生成主线版和固定版镜像。输出目录必须尚未创建，重复构建时请换一个目录名。
+
+```bash
+BOLT_BIN=build/main-8967b2c/obj/bin BOLT_IMAGE_TAG=main-8967b2c \
+  bash container/build.sh build/main-8967b2c/delivery-rebuilt
+
 bash container/build.sh build/delivery-rebuilt
 ```
 
-可通过 `BOLT_BIN`、`SELECT_PROFILES`、`BLEND_PROFILES`、`CXXFILT_PROFILES`、`PNG_PROFILES` 指定工具和实验目录。默认分别为 `build/llvm-x86/bin`、`build/experiment`、`build/blend-round2`、`build/experiment-cxxfilt`、`build/experiment-libpng-source`。输出路径应为新目录。构建器将 rootfs 写为 OCI 镜像，导出为 Docker archive 后回读归档，在独立用户、网络及进程命名空间中运行默认回放，保存镜像配置、清单、归档哈希和运行日志。构建过程无需连接注册表或 Docker daemon。
+加载自行构建的镜像时，将上方 `docker load` 命令中的 `delivery` 改为 `delivery-rebuilt`。使用其他工具或实验数据时，可以按下表指定路径。
 
-## 针对主线快照独立打包
+| 环境变量 | 默认值 | 用途 |
+| --- | --- | --- |
+| `BOLT_BIN` | `build/llvm-x86/bin` | 提供 `llvm-bolt` 和 `llvm-objdump` |
+| `BOLT_IMAGE_TAG` | `23.1.6-v2` | 指定 `bolt-diamond` 的镜像标签 |
+| `SELECT_PROFILES` | `build/experiment` | 标量选择和列投影 |
+| `BLEND_PROFILES` | `build/blend-round2` | 像素混合 |
+| `CXXFILT_PROFILES` | `build/experiment-cxxfilt` | 符号解码程序、采样文件和测试符号 |
+| `PNG_PROFILES` | `build/experiment-libpng-source` | 两种编译配置的 PNG 程序、采样文件和许可证 |
 
-同一个构建器支持单独指定工具目录和镜像标签。下例使用 GitHub `main` 的快照 `8967b2cf0f306f1cbcc6fe22223fd40447972fc3`。先将 `main_bin` 设为该快照应用本补丁后编出的工具目录，其中需要有 `llvm-bolt` 和 `llvm-objdump`。
-
-```bash
-main_bin=/path/to/patched-main-build/bin
-BOLT_BIN="$main_bin" BOLT_IMAGE_TAG=main-8967b2c \
-  bash container/build.sh build/main-8967b2c/delivery-rebuilt
-docker load -i build/main-8967b2c/delivery-rebuilt/bolt-diamond-amd64.tar
-docker run --rm --network none bolt-diamond:main-8967b2c
-```
-
-两种镜像使用相同的输入 ELF 和实采 profile。默认标签 `23.1.6-v2` 对应冻结版本，环境变量 `BOLT_IMAGE_TAG` 更改本次导出的 `bolt-diamond` 镜像标签。
+脚本将 OCI 镜像导出为 `bolt-diamond-amd64.tar`，再读回归档，在隔离环境中运行同一套测试。输出目录同时保存镜像配置、清单、`SHA256SUMS` 和 `replay.log`。镜像内的 `/opt/bolt/packages.tsv` 列出了 BusyBox 及运行库的 Ubuntu 包名和版本，许可证位于 `/usr/share/doc` 和 `/usr/share/common-licenses`。

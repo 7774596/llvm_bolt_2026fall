@@ -1,18 +1,45 @@
-# Upstream BOLT source comparison
+# 主线 BOLT 为什么会漏掉完整菱形
 
-On 2026-11-30 at 07:32 UTC GitHub advertised `8967b2cf0f306f1cbcc6fe22223fd40447972fc3` for `refs/heads/main`. The official commit patch reported the same SHA. The development and measurement baseline is `llvmorg-23.1.6` at `5b10d2d74929eae78912771222c9855af97496f4`. [Git ref](refs-main.txt) · [LLVM commit](https://github.com/llvm/llvm-project/commit/8967b2cf0f306f1cbcc6fe22223fd40447972fc3)
+项目以 [LLVM 主线提交 `8967b2c`](https://github.com/llvm/llvm-project/commit/8967b2cf0f306f1cbcc6fe22223fd40447972fc3) 为对照。在这个版本中，BOLT 已经能生成条件移动指令，但它只从一条分支路径中提取赋值。两条路径都要赋值时，原有的控制流匹配就会失败。
 
-The upstream BOLT pass at this SHA accepts a triangle. Its matcher requires one successor to also be a predecessor of the other. Its conversion path moves instructions from a single arm. A full diamond with two distinct register-writing arms and a separate shared join fails that predecessor test in both directions. The SHA-256 of the upstream implementation, `6701ad95f9bf7845062865d26bda938abe063e1797e71e5351790b195c7c902d`, also matches the unmodified implementation at the development baseline. [LLVM matcher, lines 64–91](https://github.com/llvm/llvm-project/blob/8967b2cf0f306f1cbcc6fe22223fd40447972fc3/bolt/lib/Passes/CMOVConversion.cpp#L64-L91) · [LLVM rewrite, lines 246–257](https://github.com/llvm/llvm-project/blob/8967b2cf0f306f1cbcc6fe22223fd40447972fc3/bolt/lib/Passes/CMOVConversion.cpp#L246-L257)
+## 从一条路径到两条路径
 
-The x86 builder can already construct 32- and 64-bit conditional moves. It takes an individual move and a condition code. The addition in this project recognizes the full CFG, chooses a safe assignment order for aliases and uses branch profile evidence to decide whether to rewrite. [LLVM x86 builder](https://github.com/llvm/llvm-project/blob/8967b2cf0f306f1cbcc6fe22223fd40447972fc3/bolt/lib/Target/X86/X86MCPlusBuilder.cpp#L1752-L1817)
+下面两段代码只差一个 `else`，它却改变了 BOLT 判断能否转换的依据。
 
-The BOLT pass manager registers `cmov-conversion`. The 51 C++ sources in `LLVMBOLTPasses` were searched for CMOV, conditional move, if-conversion, diamond, and hammock. The other pass with a conditional-move reference was tail duplication, which examines existing CMOVs during copy propagation. The manager, source list, header, X86 builder, and 51 pass sources are archived at this SHA. The review found no equivalent full-diamond register-select feature in this BOLT snapshot. It covers the registered pass sources and the specified integration points. It does not adjudicate unrelated LLVM IR or compiler backends, unmerged branches, or subsequent commits. [BOLT pass registration](https://github.com/llvm/llvm-project/blob/8967b2cf0f306f1cbcc6fe22223fd40447972fc3/bolt/lib/Rewrite/BinaryPassManager.cpp#L477-L478) · [BOLT pass library](https://github.com/llvm/llvm-project/blob/8967b2cf0f306f1cbcc6fe22223fd40447972fc3/bolt/lib/Passes/CMakeLists.txt) · [Tail duplication](https://github.com/llvm/llvm-project/blob/8967b2cf0f306f1cbcc6fe22223fd40447972fc3/bolt/lib/Passes/TailDuplication.cpp#L163-L180) · [Exact search hits](matches.txt)
+```c
+// 三角形
+if (cond)
+    dst = a;
 
-To repeat the source and patch checks in this directory, use the following commands. `git ls-remote` reports the ref at the time of invocation. The scripts request the archived SHA explicitly. The submitted patch (SHA-256 `5a4cea7605a49f0b2ed349e554cd722887415282f1b6b4baf3da8b41e1168349`) passed `git apply --check` against the affected paths in an isolated tree of the pinned upstream SHA. A separate assertions-enabled build of the patched commit reports LLVM 24.0.0git and passed the execution oracle and recorded-profile replays. [Main build and runtime evidence](../main-8967b2c/evidence/summary.json). [Patch check](apply-check.txt)
-
-```sh
-git ls-remote https://github.com/llvm/llvm-project.git refs/heads/main
-python3 snapshot.py
-sha256sum --check SHA256SUMS
-LC_ALL=C python3 check_patch.py
+// 完整菱形
+if (cond)
+    dst = a;
+else
+    dst = b;
 ```
+
+原有的 [`isIfThenSubgraph`](sources/bolt/lib/Passes/CMOVConversion.cpp#L64-L91) 要求两个分支目标之间有一条直接的边。
+
+第一段代码满足这个要求。条件为假时，程序直接到汇合块。条件为真时，程序先执行 `dst = a`，再进入同一个汇合块。赋值块到汇合块的这条边，正是 BOLT [把赋值改成条件移动](sources/bolt/lib/Passes/CMOVConversion.cpp#L246-L257)时要找的结构。
+
+加上 `else` 后，条件跳转的两个目标变成了两个并列的赋值块。它们各自通向第三个块，彼此之间没有直接的边，因此交换检查顺序也匹配不到。
+
+[本项目的补丁](../../cmov-diamond.patch)同时检查两条路径，找到共同的目标寄存器和汇合点，再根据采样决定是否改写。生成指令时复用已有的 [x86 指令构造器](sources/bolt/lib/Target/X86/X86MCPlusBuilder.cpp#L1752-L1817)。源和目标寄存器重合时，赋值顺序还会影响结果，具体处理见[改动报告](../../change-report.md)。
+
+## 如何核对上游实现
+
+[优化流程](sources/bolt/lib/Rewrite/BinaryPassManager.cpp#L477-L478)注册了 `cmov-conversion`。在 [`LLVMBOLTPasses` 的 51 个 C++ 源文件](sources/bolt/lib/Passes/CMakeLists.txt)中，按 `CMOV`、`conditional move`、`if-conversion`、`diamond` 和 `hammock` 等关键词[检索](matches.txt)，还能找到 [`TailDuplication`](sources/bolt/lib/Passes/TailDuplication.cpp#L163-L180)。它在复制传播时检查已有的条件移动指令。在这批源码中，没有找到其他能将完整菱形改成条件移动的优化。
+
+[主线提交号](refs-main.txt)与[上游提交文件](commit.patch)对应。主线和开发基线 `llvmorg-23.1.6` 的原始 `CMOVConversion.cpp` 逐字节相同。[补丁检查](apply-check.txt)和[两版源码的应用结果](../delivery/project1-check-2026-12-10/patch.log)可用于核对版本。
+
+从本文档所在的 `build/upstream-check/` 目录运行以下命令，即可离线校验上游源码，并在临时目录检查补丁是否适用。
+
+```bash
+sha256sum --quiet -c SHA256SUMS
+patch_file=$(realpath ../../cmov-diamond.patch)
+work=$(mktemp -d)
+cp -R sources/bolt "$work/"
+git -C "$work" apply --check "$patch_file"
+```
+
+如需从 LLVM 重新获取同一提交的源码，[`snapshot.py`](snapshot.py)按完整提交号下载文件并生成校验清单和检索结果。[`check_patch.py`](check_patch.py)还会访问上游确认新增测试文件的路径，并写入补丁检查结果。
